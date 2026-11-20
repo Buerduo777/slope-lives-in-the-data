@@ -1,4 +1,4 @@
-\begin{thebibliography}{39}
+\begin{thebibliography}{40}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -69,6 +69,13 @@ Mehdi Cherti, Romain Beaumont, Ross Wightman, Mitchell Wortsman, Gabriel
 Elvis Dohmatob, Yunzhen Feng, Pu~Yang, Francois Charton, and Julia Kempe.
 \newblock A tale of tails: Model collapse as a change of scaling laws.
 \newblock In \emph{International Conference on Machine Learning}, 2024.
+
+\bibitem[Gadre et~al.(2023)Gadre, Ilharco, Fang, Hayase, Smyrnis, Nguyen,
+  et~al.]{gadre2023datacomp}
+Samir~Yitzhak Gadre, Gabriel Ilharco, Alex Fang, Jonathan Hayase, Georgios
+  Smyrnis, Thao Nguyen, et~al.
+\newblock {DataComp}: In search of the next generation of multimodal datasets.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2023.
 
 \bibitem[Goyal et~al.(2024)Goyal, Maini, Lipton, Raghunathan, and
   Kolter]{goyal2024scaling}

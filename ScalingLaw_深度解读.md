@@ -4,6 +4,8 @@
 > *Scaling Laws for Neural Language Models*, OpenAI, arXiv:2001.08361 (2020-01)
 > 本地 PDF：`papers/01_原文/Kaplan2020_ScalingLawsForNeuralLanguageModels_原文_2001.08361.pdf`
 > 纯文本（可 grep）：`text/` 目录
+>
+> **后续版本说明（2026-11-20）**：这是最早的一份梳理。之后的结论以 `ScalingLaw_数据质量与斜率.html`（中文备忘录）和 `paper/The_Slope_Lives_in_the_Data.pdf`（英文论文）为准。主要的后续修正：①"重新加权后数据指数变为 α/(1+γ)"已由 Dohmatob et al. 2024 发表；②Besiroglu 2024 修正拟合后，"改进数据是否比扩大模型更划算"在 Chinchilla 数据上没有可靠依据，需要实测；③新增结论：小规模单点消融会系统性地淘汰改斜率的配方。
 
 ---
 
@@ -215,6 +217,7 @@ Hernandez & Brown 2020 在 ImageNet 上测得：达到 AlexNet 水平所需算�
 ### ② "最好的数据"是相对于算力预算而言的，没有绝对标准
 - 证据：Goyal（QQT）、Sorscher（最优剪枝随规模变化）。
 - 含义：数据质量的 scaling law 是存在的，但它是**数据质量 × 重复次数 × 算力**的三方耦合，而不是单独的一个维度。
+- 后续结论：既然最优配方随规模变化，只在一个小规模上比较 loss 就会系统性地淘汰改斜率的配方（见论文第 7 节"Ablation bias"）。DataDecide 2025 测得小规模排名约 80% 正确，因为大多数配方只改截距。
 
 ### ③ 系数对实验流程极其敏感
 - 证据：Kaplan 到 Chinchilla 的反转，全是学习率调度、参数怎么算、warmup 这类细节导致的（Porian、Pearce）。
@@ -289,6 +292,11 @@ Hernandez & Brown 2020 在 ImageNet 上测得：达到 AlexNet 水平所需算�
 | | Penedo 2024 FineWeb | 工业界的数据过滤实践 |
 | | Villalobos 2022 | 数据墙 |
 | | Shumailov 2023 | 合成数据导致模型崩溃 |
+| | Bansal 2022 | 翻译任务：噪声与回译对指数的影响 |
+| | Cherti 2023 | CLIP：换数据源会改变指数，且因任务而异 |
+| | Gadre 2023 DataComp | 过滤策略的排名在不同规模之间基本一致 |
+| | Abbas 2023 SemDeDup | 语义去重 |
+| | Isik 2024 | 下游任务 scaling 与分布对齐 |
 | 05_算法 | Hernandez & Brown 2020 | 算法效率每 16 个月翻倍 |
 | | **Ho 2024** | 算力与算法各自的贡献约为 2:1 |
 | | Tay 2022 | 不同架构的 scaling 斜率不同 |
@@ -296,3 +304,8 @@ Hernandez & Brown 2020 在 ImageNet 上测得：达到 AlexNet 水平所需算�
 | 06_涌现 | Wei 2022 / Schaeffer 2023 | 涌现能力是真的，还是评估指标造成的假象 |
 | | Ruan 2024 | 从 loss 预测下游能力 |
 | 07_推理算力 | Snell 2024 | 测试时算力 scaling |
+| 08_相关工作核查 | **Dohmatob 2024** | 已发表 α/(1+γ) 公式（推论 2.3） |
+| | Maloney 2022 / Caballero 2022 | 可解模型；折线型 scaling law |
+| | Xie 2023 DoReMi / Chen 2023 Skill-it | 数据配比与技能顺序的优化 |
+| | Jain 2024 | 真实数据与替代数据的混合 |
+| | **Magnusson 2025 DataDecide** | 小规模排名约 80% 正确；作者承认预测不了交叉 |
