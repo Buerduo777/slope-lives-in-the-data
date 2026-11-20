@@ -2,27 +2,27 @@
 
 ## Layout
 - `main.tex`, `refs.bib`, `main.bbl`: paper source. arXiv does not run BibTeX, so `main.bbl` (real BibTeX output) is shipped with the source. Regenerate it after any change to citations.
-- `arxiv_submission.tar.gz`: ready-to-upload bundle (tex + bbl + bib + figure PDFs)
+- `arxiv_submission.tar.gz`: ready-to-upload bundle (tex + bbl + bib + figure PDFs, plus code and results as arXiv ancillary files under `anc/`)
+- `arxiv_metadata.txt`: title, abstract (1917 characters, within arXiv's 1920 limit) and suggested categories for the arXiv form
 - `figures/`: figures (PDF for the paper, PNG for preview)
-- `code/theory_sim.py`: exact expected-loss computations for the decoupled quanta model
-- `code/sparse_parity.py`: multitask sparse parity experiment (many MLPs trained in parallel on one GPU)
+- `code/theory_sim.py`: exact expected-loss computations (binomial counts) for the decoupled quanta model
+- `code/sparse_parity.py`: multitask sparse parity experiment (many MLPs trained in parallel on one GPU). Checkpoints are selected on a validation set; test error is reported at the selected checkpoint, with final-checkpoint and test-selected errors recorded for comparison.
 - `code/make_figures.py`: builds all figures and `results/summary.json`
 - `code/make_bbl.py`: legacy fallback that writes `main.bbl` without BibTeX (superseded; use `bibtex`)
-- `results/`: raw JSON outputs (`main.json`, `capped4000.json`, `capsweep_*.json`, `diag_*.json`, `theory.json`, `summary.json`)
+- `results/`: raw JSON outputs (`exp_v2.json`: all 205 main and cap-sweep models; `diag_v2_*.json`: width, steps and weight-decay diagnostics; `theory.json`; `summary.json`). `results/archive_v1/` holds superseded first-round runs (test-set checkpoint selection).
 
-## Reproduce (about 40 minutes on one 8 GB laptop GPU)
+## Reproduce (about 70 minutes on one 8 GB laptop GPU)
 ```bash
 python -m venv .venv && .venv/bin/pip install numpy scipy matplotlib torch
 PY=.venv/bin/python
-$PY code/theory_sim.py results/theory.json
-COMMON="--n_bits 16 --alpha 0.5 --steps 30000 --eval_every 1000"
-$PY code/sparse_parity.py --out results/main.json $COMMON --gamma_flat 0.1 --gamma_conc 1.0 --cap 1500 \
-    --conditions natural,flat,concentrated,capped --Ds 2000,4000,8000,16000,32000,64000,128000 --seeds 2
-$PY code/sparse_parity.py --out results/capped4000.json $COMMON --cap 4000 --conditions capped \
-    --Ds 2000,4000,8000,16000,32000,64000,128000 --seeds 2
-for c in 1000 1500 2000 2500 3000 4000 6000 8000; do
-  $PY code/sparse_parity.py --out results/capsweep_$c.json $COMMON --cap $c --conditions capped --Ds 128000 --seeds 2
-done
+$PY code/theory_sim.py results/theory.json                       # CPU, a few minutes
+# main experiment: 5 conditions x 7 sizes x 5 seeds, plus the cap sweep at D=128k (205 models, ~50 min)
+$PY code/sparse_parity.py --out results/exp_v2.json --sweep_caps 1000,2000,2500,3000,6000,8000
+# diagnostics for the cap-1500 condition (3 seeds each)
+DIAG="--conditions natural,capped1500 --Ds 32000,128000 --seeds 3"
+$PY code/sparse_parity.py --out results/diag_v2_width2048.json $DIAG --width 2048
+$PY code/sparse_parity.py --out results/diag_v2_steps120k.json $DIAG --steps 120000 --eval_every 4000
+$PY code/sparse_parity.py --out results/diag_v2_wd3e-2.json $DIAG --wd 3e-2
 $PY code/make_figures.py .
 ```
 

@@ -7,16 +7,20 @@ Model (Michaud et al. 2023, Hutter 2021, Dohmatob et al. 2024):
   * a skill is learned iff it is seen at least tau times in training
   * test loss = total test mass of unlearned skills
 
-With a training set of D i.i.d. draws from q, the count of skill k is
-Binomial(D, q_k) ~ Poisson(D q_k), so the *expected* test loss is exactly
-  E[L] = sum_k p_k * P(Poisson(D q_k) < tau).
-No Monte Carlo sampling is needed.
+With a training set of exactly D i.i.d. draws from q, the count of skill k is
+Binomial(D, q_k). By linearity of expectation the expected test loss is exactly
+  E[L] = sum_k p_k * P(Binomial(D, q_k) < tau),
+with no Monte Carlo sampling and no Poisson approximation. The only
+truncation is at k > K: those skills have expected count <= 7.3 (i.i.d.) or
+<= 32 (capped pools up to S = 8e9) against tau = 100, so by a Chernoff bound
+their chance of being learned is below 1e-15, and they are treated as never
+learned.
 """
 import json
 import sys
 import numpy as np
 from scipy.special import zeta
-from scipy.stats import poisson
+from scipy.stats import binom
 
 K = 1_000_000          # explicit skills; mass beyond K is added analytically (always unlearned in our D range)
 TAU = 100              # exposures needed to learn a skill
@@ -37,7 +41,7 @@ D_MAX = 3e8
 
 def expected_loss_iid(D, gamma):
     q = zipf(gamma + 1)
-    return float(np.sum(p * poisson.cdf(TAU - 1, D * q)) + P_BEYOND)
+    return float(np.sum(p * binom.cdf(TAU - 1, int(round(D)), q)) + P_BEYOND)
 
 
 def expected_loss_oracle(D):
@@ -49,13 +53,13 @@ def expected_loss_oracle(D):
 def expected_loss_capped(S, m):
     """Draw a raw pool of S natural samples (q = p), keep at most m copies per
     skill. Returns (training-set size, expected loss).  Uses expectations."""
-    lam = S * p
-    # E[min(Poisson(lam), m)] = sum_{j<m} P(X>j)
-    kept = np.zeros_like(lam)
+    S = int(round(S))
+    # pool count X_k ~ Binomial(S, p_k);  E[min(X_k, m)] = sum_{j<m} P(X_k > j)
+    kept = np.zeros_like(p)
     for j in range(m):
-        kept += poisson.sf(j, lam)
+        kept += binom.sf(j, S, p)
     D_kept = float(kept.sum()) + S * P_BEYOND   # skills beyond K: all samples kept (S*p_K << m)
-    loss = float(np.sum(p * poisson.cdf(TAU - 1, lam)) + P_BEYOND)  # learned iff pool count >= tau
+    loss = float(np.sum(p * binom.cdf(TAU - 1, S, p)) + P_BEYOND)  # learned iff pool count >= tau
     return D_kept, loss
 
 
@@ -78,7 +82,7 @@ def fit_slope(xs, ys):
 
 if __name__ == "__main__":
     out = {"alpha": ALPHA, "tau": TAU, "K": K}
-    Ds = np.logspace(3, np.log10(D_MAX), 34)
+    Ds = np.round(np.logspace(3, np.log10(D_MAX), 34))
     gammas = [0.05, 0.1, 0.2, 0.3, 0.5, 0.8]
     curves = {}
     for g in gammas:
@@ -95,26 +99,36 @@ if __name__ == "__main__":
         y = np.array(curves[str(g)])
         sel = (Ds >= 1e6) & (Ds <= D_MAX)
         slopes[str(g)] = {"fit": fit_slope(Ds[sel], y[sel]), "theory": ALPHA / (1 + g)}
-    sel = (Ds >= 1e5) & (Ds <= D_MAX)
+    sel = (Ds >= 1e5) & (Ds <= 3e7)   # keep D/tau well below K (beyond it every explicit skill is learned)
     slopes["oracle"] = {"fit": fit_slope(Ds[sel], np.array(oracle)[sel]), "theory": ALPHA}
     out["slopes"] = slopes
 
-    # crossovers: numeric (exact expectation) vs closed form
-    fine = np.logspace(3, np.log10(D_MAX), 111)
+    # crossovers: exact expectation, located by bisection, vs closed form
+    fine = np.round(np.logspace(3, np.log10(D_MAX), 111))
     nat = np.array([expected_loss_iid(D, ALPHA) for D in fine])
     cross = {}
     for g in [0.05, 0.1, 0.2]:
         y = np.array([expected_loss_iid(D, g) for D in fine])
         better = y < nat
         ups = np.where(better[1:] & ~better[:-1])[0]
-        idx = int(ups[-1]) + 1 if len(ups) else None   # last switch to "flat is better"
-        cross[str(g)] = {"numeric": float(fine[idx]) if idx is not None else None,
+        if not len(ups):
+            cross[str(g)] = {"numeric": None, "closed_form": crossover_closed_form(g)}
+            continue
+        i = int(ups[-1])          # last switch: flat worse at fine[i], better at fine[i+1]
+        lo, hi = np.log(fine[i]), np.log(fine[i + 1])
+        for _ in range(30):
+            mid = 0.5 * (lo + hi)
+            if expected_loss_iid(np.exp(mid), g) < expected_loss_iid(np.exp(mid), ALPHA):
+                hi = mid
+            else:
+                lo = mid
+        cross[str(g)] = {"numeric": float(np.exp(hi)), "bracket": [float(fine[i]), float(fine[i + 1])],
                          "closed_form": crossover_closed_form(g)}
     out["crossover"] = cross
 
     # optimal Zipf gamma as a function of D
     gam_grid = np.round(np.arange(0.02, 1.01, 0.02), 2)
-    Dopt = np.logspace(3, np.log10(D_MAX), 12)
+    Dopt = np.round(np.logspace(3, np.log10(D_MAX), 12))
     gstar = []
     for D in Dopt:
         losses = [expected_loss_iid(D, g) for g in gam_grid]
@@ -122,7 +136,7 @@ if __name__ == "__main__":
     out["gamma_star"] = {"D": Dopt.tolist(), "gamma": gstar}
 
     # head capping (dedup) from a natural pool
-    pools = np.logspace(4, 10.5, 27)
+    pools = np.round(np.logspace(4, 10.5, 27))
     capped = [expected_loss_capped(S, TAU) for S in pools]
     out["capped"] = {"S": pools.tolist(), "D_kept": [c[0] for c in capped], "loss": [c[1] for c in capped]}
 

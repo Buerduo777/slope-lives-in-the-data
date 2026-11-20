@@ -11,6 +11,7 @@ from scipy.optimize import minimize
 
 ROOT = Path(sys.argv[1])
 RES, FIG = ROOT / "results", ROOT / "figures"
+FIG.mkdir(exist_ok=True)
 
 # validated categorical palette (slots 1-3) + neutral reference
 BLUE, ORANGE, AQUA, GRAY = "#2a78d6", "#eb6834", "#1baf7a", "#8f8d86"
@@ -104,30 +105,34 @@ summary["compute"] = {"s0": s0, "s1": s1, "crossover_flops": cross, "multiplier_
                       "leverage": (a_ / b0) ** 2, "beta_over_alpha": ratio.tolist()}
 
 # ------------------------------------------------------------------ experiment
-mp = RES / "main.json"
-if mp.exists():
-    ex = json.load(open(mp))
+xp = RES / "exp_v2.json"
+if xp.exists():
+    ex = json.load(open(xp))
     p = np.array(ex["p_test"])
     a = ex["args"]
-    runs = [r for r in ex["runs"] if r["cond"] != "capped"]
-    low_cap = [dict(r, cond="capped_low") for r in ex["runs"] if r["cond"] == "capped"]
-    cap_m = None
-    if (RES / "capped4000.json").exists():
-        c4 = json.load(open(RES / "capped4000.json"))
-        cap_m = c4["args"]["cap"]
-        runs += c4["runs"]
-    conds = ["natural", "flat", "concentrated"] + (["capped"] if cap_m else [])
+    R = ex["runs"]
+    KEY = "sel_err"                       # test error at the checkpoint selected on the validation set
+    nseed = len(set(r["seed"] for r in R))
+    Dmain = sorted(int(x) for x in a["Ds"].split(","))
+    MAIN_CAP, LOW_CAP = 4000, 1500
+    cname = {"natural": "natural", "flat": "flat", "concentrated": "concentrated",
+             "capped": f"capped{MAIN_CAP}", "capped_low": f"capped{LOW_CAP}"}
+
+    def runs_of(c):
+        return [r for r in R if r["cond"] == cname[c] and r["D"] in Dmain]
+
+    conds = ["natural", "flat", "concentrated", "capped"]
     ccol = {"natural": GRAY, "flat": BLUE, "concentrated": ORANGE, "capped": AQUA}
     clab = {"natural": rf"natural ($\gamma=\alpha={a['alpha']}$)", "flat": rf"flat ($\gamma={a['gamma_flat']}$)",
-            "concentrated": rf"concentrated ($\gamma={a['gamma_conc']}$)", "capped": rf"capped ($m={cap_m}$)"}
+            "concentrated": rf"concentrated ($\gamma={a['gamma_conc']}$)", "capped": rf"capped ($m={MAIN_CAP}$)"}
 
     # neural learning curve per subtask, fitted on NATURAL runs only (task level):
     # err(c) = 0.5 * (1 - sigmoid((ln c - ln tau50) / w)), least squares on per-task test error
     cs, es = [], []
-    for r in runs:
-        if r["cond"] == "natural":
-            cs += r["task_counts"]; es += r["task_err"]
+    for r in runs_of("natural"):
+        cs += r["task_counts"]; es += r["sel_task_err"]
     cs = np.maximum(np.array(cs, float), 0.5); es = np.array(es)
+
     def sse(t):
         e = 0.5 * (1 - 1 / (1 + np.exp(-(np.log(cs) - t[0]) / (abs(t[1]) + 1e-3))))
         return np.sum((e - es) ** 2)
@@ -139,66 +144,122 @@ if mp.exists():
         learned = 1 / (1 + np.exp(-(np.log(c) - ltau) / w))
         return 0.5 * np.sum(p * (1 - learned))
 
-    summary["experiment"] = {"tau50": float(np.exp(ltau)), "w": float(w), "cap_m": cap_m}
+    def by_D(rs, key):
+        Dset = sorted(set(r["D"] for r in rs))
+        vals = [[r[key] for r in rs if r["D"] == D] for D in Dset]
+        return np.array(Dset, float), vals
+
+    RANGES = [(2000, 128000), (4000, 128000), (8000, 128000), (4000, 64000), (16000, 128000)]
+
+    def fit_range(Dset, mean, lo, hi):
+        m = (Dset >= lo) & (Dset <= hi)
+        return slope(Dset[m], mean[m])[0]
+
+    summary["experiment"] = {"tau50": float(np.exp(ltau)), "w": float(w), "cap_main": MAIN_CAP, "cap_low": LOW_CAP,
+                             "n_seeds": nseed, "metric": KEY, "fit_ranges": RANGES}
     fig, ax = plt.subplots(1, 3, figsize=(7.0, 2.6), gridspec_kw={"width_ratios": [1.35, 1, 1]})
     stats = {}
     for c in conds + ["capped_low"]:
-        rs = [r for r in runs if r["cond"] == c] if c != "capped_low" else low_cap
-        Dset = sorted(set(r["D"] for r in rs))
-        mean = np.array([np.mean([r["best_err"] for r in rs if r["D"] == D]) for D in Dset])
-        lo = np.array([np.min([r["best_err"] for r in rs if r["D"] == D]) for D in Dset])
-        hi = np.array([np.max([r["best_err"] for r in rs if r["D"] == D]) for D in Dset])
-        pred = np.array([np.mean([pred_err(r["task_counts"]) for r in rs if r["D"] == D]) for D in Dset])
-        nlearn = np.array([np.mean([np.sum(np.array(r["task_err"]) < 0.1) for r in rs if r["D"] == D]) for D in Dset])
-        Dset = np.array(Dset, float)
+        rs = runs_of(c)
+        Dset, vals = by_D(rs, KEY)
+        mean = np.array([np.mean(v) for v in vals]); lo = np.array([min(v) for v in vals]); hi = np.array([max(v) for v in vals])
         fit = Dset >= 4000
         sl, ic = slope(Dset[fit], mean[fit])
-        rng = np.random.default_rng(0)
-        boot = [slope(Dset[fit], np.array([rng.choice([r["best_err"] for r in rs if r["D"] == D]) for D in Dset])[fit])[0]
-                for _ in range(1000)]
+        seeds = sorted(set(r["seed"] for r in rs))
+        per_seed = []
+        for s_ in seeds:
+            ys = np.array([[r[KEY] for r in rs if r["D"] == D and r["seed"] == s_][0] for D in Dset])
+            per_seed.append(slope(Dset[fit], ys[fit])[0])
+        proto = {}
+        for key in ["sel_err", "final_err", "oracle_err"]:
+            _, v2 = by_D(rs, key)
+            m2 = np.array([np.mean(v) for v in v2])
+            proto[key] = {"err_mean": m2.tolist(), "slope": slope(Dset[fit], m2[fit])[0]}
+        gap = np.array([np.mean([r["sel_err"] - r["oracle_err"] for r in rs if r["D"] == D]) for D in Dset])
+        pred = np.array([np.mean([pred_err(r["task_counts"]) for r in rs if r["D"] == D]) for D in Dset])
+        nlearn = np.array([np.mean([np.sum(np.array(r["sel_task_err"]) < 0.1) for r in rs if r["D"] == D]) for D in Dset])
         stats[c] = {"D": Dset.tolist(), "err_mean": mean.tolist(), "err_lo": lo.tolist(), "err_hi": hi.tolist(),
-                    "pred": pred.tolist(), "n_learned": nlearn.tolist(), "slope": sl,
-                    "slope_ci": [float(np.percentile(boot, 2.5)), float(np.percentile(boot, 97.5))],
-                    "pred_slope": slope(Dset[fit], pred[fit])[0],
+                    "n_learned": nlearn.tolist(), "slope": sl, "slope_per_seed": per_seed,
+                    "slope_by_range": [fit_range(Dset, mean, l_, h_) for l_, h_ in RANGES],
+                    "protocols": proto, "sel_minus_oracle": gap.tolist(),
+                    "pred": pred.tolist(), "pred_slope": slope(Dset[fit], pred[fit])[0],
                     "pred_log_rmse": float(np.sqrt(np.mean((np.log(pred) - np.log(mean)) ** 2)))}
         if c == "capped_low":
             continue
         ax[0].fill_between(Dset, lo, hi, color=ccol[c], alpha=0.15, lw=0)
         ax[0].loglog(Dset, mean, "o", color=ccol[c], ms=4)
-        ax[0].loglog(Dset[fit], np.exp(ic) * Dset[fit] ** (-sl), color=ccol[c], label=(f"capped m={cap_m}" if c == "capped" else c) + f": {sl:.2f}")
+        ax[0].loglog(Dset[fit], np.exp(ic) * Dset[fit] ** (-sl), color=ccol[c],
+                     label=(f"capped m={MAIN_CAP}" if c == "capped" else c) + f": {sl:.2f}")
         ax[1].semilogx(Dset, nlearn, "o-", color=ccol[c], ms=4, label=clab[c])
     ax[0].set_xlabel("training-set size $D$"); ax[0].set_ylabel("test error (weighted by $p$)")
     ax[0].legend(fontsize=5.6, loc="upper right", title="data exponent", title_fontsize=5.6)
-    ax[0].set_title("points: mean of 2 seeds; lines: power-law fits ($D \\geq 4000$)", fontsize=6.5, color=INK2)
+    ax[0].set_title(f"points: mean of {nseed} seeds; lines: power-law fits ($D \\geq 4000$)", fontsize=6.5, color=INK2)
     ax[1].set_xlabel("training-set size $D$"); ax[1].set_ylabel("subtasks learned (error < 0.1)")
     ax[1].legend(fontsize=5.6, loc="upper left")
 
-    # cap sweep at the largest D
-    sweep = sorted(RES.glob("capsweep_*.json"), key=lambda f: int(f.stem.split("_")[1]))
-    if sweep:
-        ms, me, mlo, mhi = [], [], [], []
-        for f in sweep:
-            sw = json.load(open(f)); e = [r["best_err"] for r in sw["runs"]]
-            ms.append(sw["args"]["cap"]); me.append(np.mean(e)); mlo.append(min(e)); mhi.append(max(e))
-        Dsw = json.load(open(sweep[0]))["runs"][0]["D"]
-        nat_big = stats["natural"]["err_mean"][stats["natural"]["D"].index(float(Dsw))]
-        ax[2].fill_between(ms, mlo, mhi, color=AQUA, alpha=0.15, lw=0)
-        ax[2].plot(ms, me, "o-", color=AQUA, ms=4, label="capped")
-        ax[2].axhline(nat_big, color=GRAY, lw=1.4, label="natural (no cap)")
-        ax[2].axvline(np.exp(ltau), color=INK2, lw=0.8)
-        ax[2].text(np.exp(ltau) * 1.06, nat_big * 1.6, "threshold fitted\non natural runs", fontsize=5.5, color=INK2)
-        ax[2].set_xscale("log"); ax[2].set_yscale("log")
-        ax[2].set_xticks([500, 1000, 2000, 4000, 8000]); ax[2].set_xticklabels(["500", "1k", "2k", "4k", "8k"])
-        ax[2].xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
-        ax[2].set_xlabel(f"per-task cap $m$  (D = {Dsw:,})"); ax[2].set_ylabel("test error")
-        ax[2].legend(fontsize=5.6, loc="upper right")
-        summary["experiment"]["cap_sweep"] = {"D": Dsw, "m": ms, "err": me, "lo": mlo, "hi": mhi, "natural": nat_big}
+    # cap sweep at the largest D (includes the m=1500 and m=4000 runs of the main series)
+    Dsw = int(a["sweep_D"])
+    sw = [r for r in R if r["cond"].startswith("capped") and r["D"] == Dsw]
+    ms = sorted(set(r["cap"] for r in sw))
+    me = [float(np.mean([r[KEY] for r in sw if r["cap"] == m_])) for m_ in ms]
+    mlo = [float(min(r[KEY] for r in sw if r["cap"] == m_)) for m_ in ms]
+    mhi = [float(max(r[KEY] for r in sw if r["cap"] == m_)) for m_ in ms]
+    nat_big = stats["natural"]["err_mean"][stats["natural"]["D"].index(float(Dsw))]
+    ax[2].fill_between(ms, mlo, mhi, color=AQUA, alpha=0.15, lw=0)
+    ax[2].plot(ms, me, "o-", color=AQUA, ms=4, label="capped")
+    ax[2].axhline(nat_big, color=GRAY, lw=1.4, label="natural (no cap)")
+    ax[2].axvline(np.exp(ltau), color=INK2, lw=0.8)
+    ax[2].text(np.exp(ltau) * 1.06, nat_big * 1.6, "threshold fitted\non natural runs", fontsize=5.5, color=INK2)
+    ax[2].set_xscale("log"); ax[2].set_yscale("log")
+    ax[2].set_xticks([500, 1000, 2000, 4000, 8000]); ax[2].set_xticklabels(["500", "1k", "2k", "4k", "8k"])
+    ax[2].xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+    ax[2].set_xlabel(f"per-task cap $m$  (D = {Dsw:,})"); ax[2].set_ylabel("test error")
+    ax[2].legend(fontsize=5.6, loc="upper right")
+    # crossing of the capped curve with natural sampling (log-linear interpolation in m)
+    cross_m = None
+    for i in range(len(ms) - 1):
+        if (me[i] - nat_big) > 0 >= (me[i + 1] - nat_big):
+            f_ = (np.log(me[i]) - np.log(nat_big)) / (np.log(me[i]) - np.log(me[i + 1]))
+            cross_m = float(np.exp(np.log(ms[i]) + f_ * (np.log(ms[i + 1]) - np.log(ms[i]))))
+    summary["experiment"]["cap_sweep"] = {"D": Dsw, "m": ms, "err": me, "lo": mlo, "hi": mhi, "natural": nat_big,
+                                          "crossing_m": cross_m}
     fig.tight_layout(); fig.savefig(FIG / "fig_experiment.pdf"); fig.savefig(FIG / "fig_experiment.png", dpi=160)
     summary["experiment"]["conditions"] = stats
     summary["experiment"]["theory_asymptotic"] = {
         "natural": a["alpha"] / (1 + a["alpha"]), "flat": a["alpha"] / (1 + a["gamma_flat"]),
         "concentrated": a["alpha"] / (1 + a["gamma_conc"]), "capped_ceiling": a["alpha"]}
     summary["experiment"]["seconds"] = ex["seconds"]
+
+    # the most frequent subtask under the low cap: fixed count, changing error
+    low = runs_of("capped_low")
+    head = []
+    for D in Dmain:
+        rr = [r for r in low if r["D"] == D]
+        head.append({"D": D, "count": [r["task_counts"][0] for r in rr],
+                     "err_mean": float(np.mean([r["sel_task_err"][0] for r in rr])),
+                     "err_lo": float(min(r["sel_task_err"][0] for r in rr)),
+                     "err_hi": float(max(r["sel_task_err"][0] for r in rr)),
+                     "median_count": float(np.median(rr[0]["task_counts"])),
+                     "n_at_cap": int(np.sum(np.array(rr[0]["task_counts"]) >= LOW_CAP))})
+    mono = True
+    for s_ in sorted(set(r["seed"] for r in low)):
+        cnt = np.array([[r for r in low if r["D"] == D and r["seed"] == s_][0]["task_counts"] for D in Dmain])
+        mono &= bool(np.all(np.diff(cnt, axis=0) >= 0))
+    summary["experiment"]["low_cap_head_task"] = head
+    summary["experiment"]["low_cap_counts_monotone_in_D"] = mono
+
+    # diagnostics (validation-selected, 3 seeds): width, steps, weight decay
+    diag = {}
+    for f in sorted(RES.glob("diag_v2_*.json")):
+        dj = json.load(open(f)); da = dj["args"]
+        rows = {}
+        for c_, D in sorted(set((r["cond"], r["D"]) for r in dj["runs"])):
+                v = [r[KEY] for r in dj["runs"] if r["cond"] == c_ and r["D"] == D]
+                base = [r[KEY] for r in R if r["cond"] == c_ and r["D"] == D]
+                rows[f"{c_}@{D}"] = {"mean": float(np.mean(v)), "lo": float(min(v)), "hi": float(max(v)),
+                                     "baseline_mean": float(np.mean(base)) if base else None}
+        diag[f.stem] = {"width": da["width"], "steps": da["steps"], "wd": da["wd"], "seeds": da["seeds"], "rows": rows}
+    summary["experiment"]["diagnostics"] = diag
 
 json.dump(summary, open(RES / "summary.json", "w"), indent=1, default=float)
 print(json.dumps(summary, indent=1, default=float)[:6000])
