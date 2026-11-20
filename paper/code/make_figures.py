@@ -261,5 +261,45 @@ if xp.exists():
         diag[f.stem] = {"width": da["width"], "steps": da["steps"], "wd": da["wd"], "seeds": da["seeds"], "rows": rows}
     summary["experiment"]["diagnostics"] = diag
 
+    # ------------------------------------------------------------------ figure 1: the ranking flips with scale
+    INK = "#2b2a27"
+
+    def errs_at(cond, D):
+        return np.array([r[KEY] for r in R if r["cond"] == cond and r["D"] == D])
+
+    nat_mean = np.array([errs_at("natural", D).mean() for D in Dmain])
+    fig, ax = plt.subplots(figsize=(4.9, 2.95))
+    nat_rel = [100 * (errs_at("natural", D) / m_ - 1) for D, m_ in zip(Dmain, nat_mean)]
+    ax.fill_between(Dmain, [x.min() for x in nat_rel], [x.max() for x in nat_rel], color=GRAY, alpha=0.18, lw=0)
+    ax.plot(Dmain, np.zeros(len(Dmain)), color=GRAY, lw=1.6, label="natural sampling (baseline)")
+    flip = {}
+    for cond, name, col in [("concentrated", "concentrated", ORANGE), ("flat", "flat", BLUE),
+                            (cname["capped"], "capped", AQUA)]:
+        rel = [100 * (errs_at(cond, D) / m_ - 1) for D, m_ in zip(Dmain, nat_mean)]
+        mean = np.array([x.mean() for x in rel])
+        ax.fill_between(Dmain, [x.min() for x in rel], [x.max() for x in rel], color=col, alpha=0.15, lw=0)
+        ax.plot(Dmain, mean, "o-", color=col, lw=1.6, ms=4.5, mec="white", mew=0.8, label=name)
+        flip[name] = mean.tolist()
+        ax.annotate(f"{mean[-1]:+.0f}%  {name}".replace("-", "−"), (Dmain[-1], mean[-1]), xytext=(7, 0),
+                    textcoords="offset points", va="center", ha="left", fontsize=6.6, color=INK)
+        ax.annotate(f"{mean[0]:+.0f}%".replace("-", "−"), (Dmain[0], mean[0]), xytext=(-6, 0),
+                    textcoords="offset points", va="center", ha="right", fontsize=6.6, color=INK)
+    ax.annotate("0%  natural", (Dmain[-1], 0), xytext=(7, 0), textcoords="offset points", va="center",
+                ha="left", fontsize=6.6, color=INK)
+    for x_, t_ in [(Dmain[0], "recipes are\nchosen here"), (Dmain[-1], "and used\nhere")]:
+        ax.annotate(t_, (x_, 1.0), xycoords=("data", "axes fraction"), xytext=(0, 4), textcoords="offset points",
+                    ha="center", va="bottom", fontsize=6.2, color=INK2)
+        ax.axvline(x_, color=INK2, lw=0.6, ls=(0, (2, 2)), zorder=0)
+    ax.set_xscale("log")
+    ax.set_xticks(Dmain); ax.set_xticklabels([f"{D // 1000}k" for D in Dmain])
+    ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+    ax.set_xlim(1350, 190000); ax.set_ylim(-47, 42)
+    ax.set_xlabel("training-set size $D$")
+    ax.set_ylabel("test error relative to\nnatural sampling (%)")
+    ax.text(1500, -44, "lower is better", fontsize=6.0, color=INK2, ha="left", va="bottom")
+    ax.legend(fontsize=6.0, loc="lower left", bbox_to_anchor=(0.0, 0.06), handlelength=1.6)
+    fig.tight_layout(); fig.savefig(FIG / "fig_rankflip.pdf"); fig.savefig(FIG / "fig_rankflip.png", dpi=180)
+    summary["experiment"]["relative_to_natural_pct"] = {"D": Dmain, **flip}
+
 json.dump(summary, open(RES / "summary.json", "w"), indent=1, default=float)
 print(json.dumps(summary, indent=1, default=float)[:6000])
