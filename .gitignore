@@ -1,0 +1,18 @@
+# environments and downloaded sources
+.venv/
+papers/
+text/
+# LaTeX build artifacts
+paper/build/
+paper/main.aux
+paper/main.blg
+paper/main.fdb_latexmk
+paper/main.fls
+paper/main.log
+paper/main.out
+paper/main.pdf
+paper/main.synctex.gz
+# generated bundles (rebuilt from source)
+paper/*.tar.gz
+paper/*.zip
+__pycache__/

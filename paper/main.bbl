@@ -1,0 +1,250 @@
+\begin{thebibliography}{38}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Abbas et~al.(2023)Abbas, Tirumala, Simig, Ganguli, and
+  Morcos]{abbas2023semdedup}
+Amro Abbas, Kushal Tirumala, D{\'a}niel Simig, Surya Ganguli, and Ari~S.
+  Morcos.
+\newblock {SemDeDup}: Data-efficient learning at web-scale through semantic
+  deduplication.
+\newblock \emph{arXiv preprint arXiv:2303.09540}, 2023.
+
+\bibitem[Bahri et~al.(2021)Bahri, Dyer, Kaplan, Lee, and
+  Sharma]{bahri2021explaining}
+Yasaman Bahri, Ethan Dyer, Jared Kaplan, Jaehoon Lee, and Utkarsh Sharma.
+\newblock Explaining neural scaling laws.
+\newblock \emph{arXiv preprint arXiv:2102.06701}, 2021.
+
+\bibitem[Bansal et~al.(2022)Bansal, Ghorbani, Garg, Zhang, Krikun, Cherry,
+  Neyshabur, and Firat]{bansal2022data}
+Yamini Bansal, Behrooz Ghorbani, Ankush Garg, Biao Zhang, Maxim Krikun, Colin
+  Cherry, Behnam Neyshabur, and Orhan Firat.
+\newblock Data scaling laws in {NMT}: The effect of noise and architecture.
+\newblock \emph{arXiv preprint arXiv:2202.01994}, 2022.
+
+\bibitem[Besiroglu et~al.(2024)Besiroglu, Erdil, Barnett, and
+  You]{besiroglu2024chinchilla}
+Tamay Besiroglu, Ege Erdil, Matthew Barnett, and Josh You.
+\newblock Chinchilla scaling: A replication attempt.
+\newblock \emph{arXiv preprint arXiv:2404.10102}, 2024.
+
+\bibitem[Brown et~al.(2020)]{brown2020language}
+Tom~B. Brown et~al.
+\newblock Language models are few-shot learners.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2020.
+
+\bibitem[Caballero et~al.(2022)Caballero, Gupta, Rish, and
+  Krueger]{caballero2022broken}
+Ethan Caballero, Kshitij Gupta, Irina Rish, and David Krueger.
+\newblock Broken neural scaling laws.
+\newblock \emph{arXiv preprint arXiv:2210.14891}, 2022.
+
+\bibitem[Chen et~al.(2023)Chen, Roberts, Bhatia, Wang, Zhang, Sala, and
+  R{\'e}]{chen2023skillit}
+Mayee~F. Chen, Nicholas Roberts, Kush Bhatia, Jue Wang, Ce~Zhang, Frederic
+  Sala, and Christopher R{\'e}.
+\newblock Skill-it! {A} data-driven skills framework for understanding and
+  training language models.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2023.
+
+\bibitem[Cherti et~al.(2023)Cherti, Beaumont, Wightman, Wortsman, Ilharco,
+  Gordon, Schuhmann, Schmidt, and Jitsev]{cherti2023reproducible}
+Mehdi Cherti, Romain Beaumont, Ross Wightman, Mitchell Wortsman, Gabriel
+  Ilharco, Cade Gordon, Christoph Schuhmann, Ludwig Schmidt, and Jenia Jitsev.
+\newblock Reproducible scaling laws for contrastive language-image learning.
+\newblock In \emph{IEEE/CVF Conference on Computer Vision and Pattern
+  Recognition}, 2023.
+
+\bibitem[{DeepSeek-AI}(2024)]{deepseek2024llm}
+{DeepSeek-AI}.
+\newblock {DeepSeek LLM}: Scaling open-source language models with longtermism.
+\newblock \emph{arXiv preprint arXiv:2401.02954}, 2024.
+
+\bibitem[Dohmatob et~al.(2024)Dohmatob, Feng, Yang, Charton, and
+  Kempe]{dohmatob2024tale}
+Elvis Dohmatob, Yunzhen Feng, Pu~Yang, Francois Charton, and Julia Kempe.
+\newblock A tale of tails: Model collapse as a change of scaling laws.
+\newblock In \emph{International Conference on Machine Learning}, 2024.
+
+\bibitem[Goyal et~al.(2024)Goyal, Maini, Lipton, Raghunathan, and
+  Kolter]{goyal2024scaling}
+Sachin Goyal, Pratyush Maini, Zachary~C. Lipton, Aditi Raghunathan, and J.~Zico
+  Kolter.
+\newblock Scaling laws for data filtering -- data curation cannot be compute
+  agnostic.
+\newblock In \emph{IEEE/CVF Conference on Computer Vision and Pattern
+  Recognition}, 2024.
+
+\bibitem[Gunasekar et~al.(2023)]{gunasekar2023textbooks}
+Suriya Gunasekar et~al.
+\newblock Textbooks are all you need.
+\newblock \emph{arXiv preprint arXiv:2306.11644}, 2023.
+
+\bibitem[Henighan et~al.(2020)]{henighan2020scaling}
+Tom Henighan et~al.
+\newblock Scaling laws for autoregressive generative modeling.
+\newblock \emph{arXiv preprint arXiv:2010.14701}, 2020.
+
+\bibitem[Hernandez et~al.(2021)Hernandez, Kaplan, Henighan, and
+  McCandlish]{hernandez2021transfer}
+Danny Hernandez, Jared Kaplan, Tom Henighan, and Sam McCandlish.
+\newblock Scaling laws for transfer.
+\newblock \emph{arXiv preprint arXiv:2102.01293}, 2021.
+
+\bibitem[Hernandez et~al.(2022)]{hernandez2022scaling}
+Danny Hernandez et~al.
+\newblock Scaling laws and interpretability of learning from repeated data.
+\newblock \emph{arXiv preprint arXiv:2205.10487}, 2022.
+
+\bibitem[Hestness et~al.(2017)Hestness, Narang, Ardalani, Diamos, Jun,
+  Kianinejad, Patwary, Yang, and Zhou]{hestness2017deep}
+Joel Hestness, Sharan Narang, Newsha Ardalani, Gregory Diamos, Heewoo Jun,
+  Hassan Kianinejad, Md. Mostofa~Ali Patwary, Yang Yang, and Yanqi Zhou.
+\newblock Deep learning scaling is predictable, empirically.
+\newblock \emph{arXiv preprint arXiv:1712.00409}, 2017.
+
+\bibitem[Ho et~al.(2024)Ho, Besiroglu, Erdil, Owen, Rahman, Guo, Atkinson,
+  Thompson, and Sevilla]{ho2024algorithmic}
+Anson Ho, Tamay Besiroglu, Ege Erdil, David Owen, Robi Rahman, Zifan~Carl Guo,
+  David Atkinson, Neil Thompson, and Jaime Sevilla.
+\newblock Algorithmic progress in language models.
+\newblock \emph{arXiv preprint arXiv:2403.05812}, 2024.
+
+\bibitem[Hoffmann et~al.(2022)Hoffmann, Borgeaud, Mensch,
+  et~al.]{hoffmann2022training}
+Jordan Hoffmann, Sebastian Borgeaud, Arthur Mensch, et~al.
+\newblock Training compute-optimal large language models.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2022.
+
+\bibitem[Hutter(2021)]{hutter2021learning}
+Marcus Hutter.
+\newblock Learning curve theory.
+\newblock \emph{arXiv preprint arXiv:2102.04074}, 2021.
+
+\bibitem[Isik et~al.(2024)Isik, Ponomareva, Hazimeh, Paparas, Vassilvitskii,
+  and Koyejo]{isik2024scaling}
+Berivan Isik, Natalia Ponomareva, Hussein Hazimeh, Dimitris Paparas, Sergei
+  Vassilvitskii, and Sanmi Koyejo.
+\newblock Scaling laws for downstream task performance of large language
+  models.
+\newblock \emph{arXiv preprint arXiv:2402.04177}, 2024.
+
+\bibitem[Jain et~al.(2024)Jain, Montanari, and Sasoglu]{jain2024scaling}
+Ayush Jain, Andrea Montanari, and Eren Sasoglu.
+\newblock Scaling laws for learning with real and surrogate data.
+\newblock \emph{arXiv preprint arXiv:2402.04376}, 2024.
+
+\bibitem[Kaplan et~al.(2020)Kaplan, McCandlish, Henighan, Brown, Chess, Child,
+  Gray, Radford, Wu, and Amodei]{kaplan2020scaling}
+Jared Kaplan, Sam McCandlish, Tom Henighan, Tom~B. Brown, Benjamin Chess, Rewon
+  Child, Scott Gray, Alec Radford, Jeffrey Wu, and Dario Amodei.
+\newblock Scaling laws for neural language models.
+\newblock \emph{arXiv preprint arXiv:2001.08361}, 2020.
+
+\bibitem[Maloney et~al.(2022)Maloney, Roberts, and Sully]{maloney2022solvable}
+Alexander Maloney, Daniel~A. Roberts, and James Sully.
+\newblock A solvable model of neural scaling laws.
+\newblock \emph{arXiv preprint arXiv:2210.16859}, 2022.
+
+\bibitem[Michaud et~al.(2023)Michaud, Liu, Girit, and
+  Tegmark]{michaud2023quantization}
+Eric~J. Michaud, Ziming Liu, Uzay Girit, and Max Tegmark.
+\newblock The quantization model of neural scaling.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2023.
+
+\bibitem[Muennighoff et~al.(2023)Muennighoff, Rush, Barak, Le~Scao, Piktus,
+  Tazi, Pyysalo, Wolf, and Raffel]{muennighoff2023scaling}
+Niklas Muennighoff, Alexander~M. Rush, Boaz Barak, Teven Le~Scao, Aleksandra
+  Piktus, Nouamane Tazi, Sampo Pyysalo, Thomas Wolf, and Colin Raffel.
+\newblock Scaling data-constrained language models.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2023.
+
+\bibitem[Pearce and Song(2024)]{pearce2024reconciling}
+Tim Pearce and Jinyeop Song.
+\newblock Reconciling {K}aplan and {C}hinchilla scaling laws.
+\newblock \emph{arXiv preprint arXiv:2406.12907}, 2024.
+
+\bibitem[Penedo et~al.(2024)]{penedo2024fineweb}
+Guilherme Penedo et~al.
+\newblock The {FineWeb} datasets: Decanting the web for the finest text data at
+  scale.
+\newblock \emph{arXiv preprint arXiv:2406.17557}, 2024.
+
+\bibitem[Porian et~al.(2024)Porian, Wortsman, Jitsev, Schmidt, and
+  Carmon]{porian2024resolving}
+Tomer Porian, Mitchell Wortsman, Jenia Jitsev, Ludwig Schmidt, and Yair Carmon.
+\newblock Resolving discrepancies in compute-optimal scaling of language
+  models.
+\newblock \emph{arXiv preprint arXiv:2406.19146}, 2024.
+
+\bibitem[Rosenfeld et~al.(2020)Rosenfeld, Rosenfeld, Belinkov, and
+  Shavit]{rosenfeld2019constructive}
+Jonathan~S. Rosenfeld, Amir Rosenfeld, Yonatan Belinkov, and Nir Shavit.
+\newblock A constructive prediction of the generalization error across scales.
+\newblock In \emph{International Conference on Learning Representations}, 2020.
+
+\bibitem[Schaeffer et~al.(2023)Schaeffer, Miranda, and
+  Koyejo]{schaeffer2023emergent}
+Rylan Schaeffer, Brando Miranda, and Sanmi Koyejo.
+\newblock Are emergent abilities of large language models a mirage?
+\newblock \emph{arXiv preprint arXiv:2304.15004}, 2023.
+
+\bibitem[Sharma and Kaplan(2020)]{sharma2020neural}
+Utkarsh Sharma and Jared Kaplan.
+\newblock A neural scaling law from the dimension of the data manifold.
+\newblock \emph{arXiv preprint arXiv:2004.10802}, 2020.
+
+\bibitem[Shumailov et~al.(2023)Shumailov, Shumaylov, Zhao, Gal, Papernot, and
+  Anderson]{shumailov2023curse}
+Ilia Shumailov, Zakhar Shumaylov, Yiren Zhao, Yarin Gal, Nicolas Papernot, and
+  Ross Anderson.
+\newblock The curse of recursion: Training on generated data makes models
+  forget.
+\newblock \emph{arXiv preprint arXiv:2305.17493}, 2023.
+
+\bibitem[Sorscher et~al.(2022)Sorscher, Geirhos, Shekhar, Ganguli, and
+  Morcos]{sorscher2022beyond}
+Ben Sorscher, Robert Geirhos, Shashank Shekhar, Surya Ganguli, and Ari~S.
+  Morcos.
+\newblock Beyond neural scaling laws: Beating power law scaling via data
+  pruning.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2022.
+
+\bibitem[Tay et~al.(2022)]{tay2022scaling}
+Yi~Tay et~al.
+\newblock Scaling laws vs model architectures: How does inductive bias
+  influence scaling?
+\newblock \emph{arXiv preprint arXiv:2207.10551}, 2022.
+
+\bibitem[Villalobos et~al.(2022)Villalobos, Sevilla, Heim, Besiroglu, Hobbhahn,
+  and Ho]{villalobos2022will}
+Pablo Villalobos, Jaime Sevilla, Lennart Heim, Tamay Besiroglu, Marius
+  Hobbhahn, and Anson Ho.
+\newblock Will we run out of data? {A}n analysis of the limits of scaling
+  datasets in machine learning.
+\newblock \emph{arXiv preprint arXiv:2211.04325}, 2022.
+
+\bibitem[Wei et~al.(2022)]{wei2022emergent}
+Jason Wei et~al.
+\newblock Emergent abilities of large language models.
+\newblock \emph{arXiv preprint arXiv:2206.07682}, 2022.
+
+\bibitem[Xie et~al.(2023)Xie, Pham, Dong, Du, Liu, Lu, Liang, Le, Ma, and
+  Yu]{xie2023doremi}
+Sang~Michael Xie, Hieu Pham, Xuanyi Dong, Nan Du, Hanxiao Liu, Yifeng Lu, Percy
+  Liang, Quoc~V. Le, Tengyu Ma, and Adams~Wei Yu.
+\newblock {DoReMi}: Optimizing data mixtures speeds up language model
+  pretraining.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2023.
+
+\bibitem[Ye et~al.(2024)Ye, Liu, Sun, Zhou, Zhan, and Qiu]{ye2024data}
+Jiasheng Ye, Peiju Liu, Tianxiang Sun, Yunhua Zhou, Jun Zhan, and Xipeng Qiu.
+\newblock Data mixing laws: Optimizing data mixtures by predicting language
+  modeling performance.
+\newblock \emph{arXiv preprint arXiv:2403.16952}, 2024.
+
+\end{thebibliography}

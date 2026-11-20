@@ -1,0 +1,369 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\definecolor{clay}{RGB}{140,51,26}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=clay,urlcolor=blue]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Deff}{D_{\mathrm{eff}}}
+\newcommand{\E}{\mathbb{E}}
+
+\title{\textbf{The Slope Lives in the Data}\\[4pt]
+\large How the training distribution, not data cleanliness, sets the exponent of neural scaling laws}
+\author{Ziyin Hu\\ \small Independent Researcher \\ \small \texttt{email@example.com}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Neural scaling laws are usually measured with the data distribution held fixed, so everything about the data is absorbed into fitted constants. We argue that this hides the most consequential variable in scaling. On a log--log plot, any intervention either shifts the intercept of a scaling law, a one-time constant-factor gain, or changes its slope, a gain that compounds with scale. We give a simple criterion for telling them apart. An intervention changes the slope if and only if the \emph{effective exchange rate} between raw and useful data varies with scale. Applying this criterion organizes evidence from a dozen studies across language modeling, translation and vision--language learning. Generic cleaning and filtering mostly move intercepts, while changes to the \emph{shape} of the training distribution move exponents. We then analyze a quanta (Zipf-skill) model in which training and test distributions are decoupled, and prove four results. (i) Flattening the training distribution steepens the data exponent from $\alpha/(1+\alpha)$ towards $\alpha$ (the exponent formula is due to \citet{dohmatob2024tale}), and below a closed-form crossover scale it makes loss worse. (ii) No allocation can push the data exponent above the skill-frequency exponent $\alpha$. Per-skill capping, an idealization of semantic deduplication, reaches $\alpha$ for every cap at or above the learning threshold; any cap below it makes loss \emph{increase} with data. (iii) The loss-optimal training exponent falls monotonically with the data budget, from $0.64$ at $D=10^3$ to $0.08$ at $D=3\times10^8$. (iv) Under Chinchilla's functional form, the two exponents' leverage on compute scaling is exactly $(\alpha/\beta)^2$. On both published fits of the Chinchilla data, each $+0.01$ in either exponent is worth $1.3$--$1.4\times$ compute between $10^{18}$ and $10^{26}$ FLOPs, while a fixed-fraction filter is worth the same constant factor at every scale. Whether improving data pays more than scaling models has no firm support in the Chinchilla data: the original fit says yes, the corrected fit says no, and in the latter the two exponents differ by only $0.02$. In multitask sparse-parity experiments with neural networks, the measured data exponents follow the predicted ordering: capped $0.45$, flat $0.37$, natural $0.30$, concentrated $0.24$. The flat curriculum shows the predicted crossover, and per-skill capping above the learning threshold reduces error by $42\%$ at the largest scale. Capping below the threshold makes error \emph{increase} with data, a ``cap cliff'' predicted by the theory. The experiments also show that the learning threshold is not intrinsic to a skill: it depends on the rest of the training set. We close with falsifiable predictions and a protocol for auditing the slope of a data recipe.
+\end{abstract}
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+
+The scaling laws of \citet{kaplan2020scaling} established that the test loss of language models falls as a power law in parameters $N$, data $D$ and compute $C$, across many orders of magnitude. The regularity was precise enough that the authors compared it to the ideal gas law, which holds ``independent of most of the details of its microscopic constituents.'' The analogy also holds a warning. $PV = nRT$ is universal only after the identity of the gas has been absorbed into a constant. In \citet{kaplan2020scaling}, the training data was a single corpus (WebText2), the metric was in-distribution cross-entropy, and the authors note that the fitted constants ``depend on the vocabulary size and tokenization and hence do not have a fundamental meaning.'' The data was not ignored. It was \emph{frozen}.
+
+This paper asks what happens when the data is unfrozen. Specifically: \emph{does data quality move a scaling law up and down, or does it change its slope?}
+
+The distinction matters because the two kinds of gain behave very differently at scale. An intercept shift is a constant compute multiplier: a recipe that is worth $3\times$ compute at $10^{20}$ FLOPs is still worth $3\times$ at $10^{26}$. A slope change compounds: its value is invisible at small scale and grows without bound. \citet{hestness2017deep}, the first cross-domain study of scaling, already observed that ``improved model architectures and optimizers can improve the power-law intercept, but not the exponent,'' and that the exponent is a property of the problem domain. If architectures mostly move intercepts, the exponent must come from somewhere else. Our thesis is that \textbf{the slope lives in the data}. More precisely, it lives in how the training distribution allocates samples across the frequency spectrum of what is to be learned, relative to the target distribution.
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item \textbf{An exchange-rate criterion} (Section~\ref{sec:criterion}). If an intervention multiplies effective data by a scale-independent factor, it can only shift the intercept. It changes the exponent if and only if the multiplier itself scales with $D$. We use this criterion to organize evidence from a dozen prior studies spanning four domains (Table~\ref{tab:evidence}).
+\item \textbf{Slope theory in a decoupled quanta model} (Section~\ref{sec:theory}). Starting from the result of \citet{dohmatob2024tale} that training on a Zipf tail of exponent $\gamma$ yields data exponent $\alpha/(1+\gamma)$, we derive: a closed-form crossover scale below which flatter curricula are \emph{worse} (Proposition~\ref{prop:crossover}); an allocation-independent ceiling on the data exponent, equal to the skill-frequency exponent $\alpha$ (Proposition~\ref{prop:bound}); attainment of that ceiling by per-skill capping with any fixed cap (Proposition~\ref{prop:cap}); and a scale-dependent optimal curriculum. To our knowledge these pre-asymptotic and capacity-bound results have not been stated before.
+\item \textbf{Transmission to compute} (Section~\ref{sec:compute}). Under Chinchilla's functional form, the leverage of the data exponent on the compute exponent is exactly $(\alpha/\beta)^2$ times that of the parameter exponent. On both published Chinchilla fits, $+0.01$ in either exponent is worth $1.3$--$1.4\times$ compute over $10^{18}$--$10^{26}$ FLOPs, and the two fits disagree on which exponent falls more slowly, so whether data or parameters pay more must be measured. We also show how the compute-optimal allocation exponents reported by DeepSeek \citep{deepseek2024llm} imply that higher-quality data has a larger $\beta/\alpha$.
+\item \textbf{Neural-network evidence} (Section~\ref{sec:experiments}). In multitask sparse parity, we vary only the training distribution. The measured data exponents follow the predicted ordering, the predicted crossover appears, and the cap cliff appears, with error rising with data when the cap is below the learning threshold.
+\item \textbf{Falsifiable predictions and a slope-audit protocol} for large-scale data work (Section~\ref{sec:predictions}).
+\end{enumerate}
+
+We are explicit about what is new. Several ingredients are known: the intercept/slope distinction \citep{hestness2017deep}, the dependence of exponents on data structure \citep{sharma2020neural,bahri2021explaining,maloney2022solvable,michaud2023quantization}, the tail-reweighting exponent \citep{dohmatob2024tale}, and data pruning beyond power laws \citep{sorscher2022beyond}. What we add is a single criterion that unifies these results, quantitative statements about the regime practitioners actually operate in, and a ceiling that says how much any data reallocation can possibly buy.
+
+%=====================================================================
+\section{Background: what the classical scaling laws hold fixed}
+\label{sec:background}
+%=====================================================================
+
+\citet{hoffmann2022training} fit
+\begin{equation}
+L(N,D) = E + \frac{A}{N^{\alpha}} + \frac{B}{D^{\beta}},
+\label{eq:chinchilla}
+\end{equation}
+obtaining $E = 1.69$, $\alpha = 0.34$, $\beta = 0.28$ on MassiveText. A replication that refit the same data found $\alpha = 0.348$ and $\beta = 0.366$ \citep{besiroglu2024chinchilla}; even the ordering of the two exponents is uncertain. With $C \approx 6ND$, minimizing \eqref{eq:chinchilla} at fixed $C$ gives
+\begin{equation}
+N_{\mathrm{opt}} \propto C^{\beta/(\alpha+\beta)}, \quad D_{\mathrm{opt}} \propto C^{\alpha/(\alpha+\beta)}, \quad L - E \propto C^{-\alpha\beta/(\alpha+\beta)} .
+\label{eq:allocation}
+\end{equation}
+Compute is therefore not a third independent resource. It is the budget for the product $ND$, and the question ``is progress driven by compute or by data?'' becomes a question about allocation. That allocation has itself proved fragile. \citet{kaplan2020scaling} found $N_{\mathrm{opt}} \propto C^{0.73}$, which motivated training GPT-3 at about 1.7 tokens per parameter \citep{brown2020language}. \citet{hoffmann2022training} found exponents near $0.5$ (about 20 tokens per parameter). The discrepancy has since been traced to methodological details: learning-rate schedules not matched to run length, the counting of embedding parameters, small-scale fits, and untuned warmup and optimizer settings \citep{pearce2024reconciling,porian2024resolving,besiroglu2024chinchilla}. The \emph{form} of scaling laws is robust, but their \emph{constants} depend heavily on procedure.
+
+Data enters all of these fits only through the constants $(E, A, B, \alpha, \beta)$. Historically this has been a large hidden term. \citet{ho2024algorithmic} estimate that slightly under two thirds of the effective-compute growth in language modeling from 2014 to 2023 came from physical compute. The remainder came from ``algorithmic'' progress, a category that includes data-quality improvements but does not measure them separately.
+
+%=====================================================================
+\section{An exchange-rate criterion for slope changes}
+\label{sec:criterion}
+%=====================================================================
+
+Consider the data term of \eqref{eq:chinchilla}, $B D^{-\beta}$. Model a data intervention as a map from raw data quantity $D$ to effective data quantity $\Deff(D)$.
+
+\begin{definition}[Effective exchange rate]
+An intervention has exchange-rate exponent $\kappa$ if $\Deff(D) = c\, D^{\kappa}$ asymptotically, for some constant $c>0$.
+\end{definition}
+
+\begin{proposition}[Intercept vs.\ slope]
+\label{prop:criterion}
+Under an intervention with exchange-rate exponent $\kappa$, the data term becomes $B c^{-\beta} D^{-\kappa\beta}$. If $\kappa = 1$, only the coefficient changes: the data exponent is unchanged for every $c$. The data exponent changes, to $\kappa\beta$, if and only if $\kappa \neq 1$.
+\end{proposition}
+
+The proof is immediate, but the proposition gives a practical diagnostic. \emph{Ask whether the value of a token under the intervention depends on how many tokens there are.} Removing a fixed fraction of i.i.d.\ noise, applying a fixed quality threshold, or improving tokenization multiplies the value of every token by a constant ($\kappa = 1$). These are intercept interventions. By contrast, an intervention whose benefit grows with scale ($\kappa > 1$) or decays with scale ($\kappa < 1$) changes the slope. Examples of the first are selection that becomes more aggressive as the pool grows, or allocation that reaches deeper into the tail as data grows. Examples of the second are repetition, or synthetic data whose diversity saturates.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Evidence organized by the exchange-rate criterion. ``Slope'' refers to the exponent of loss or error vs.\ data or compute, measured on a fixed evaluation distribution.}
+\label{tab:evidence}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{5.4cm}@{}}
+\toprule
+Intervention & Intercept & Slope & Evidence \\
+\midrule
+Architecture / optimizer changes & improves & $\approx$ unchanged & Four domains \citep{hestness2017deep}; NMT \citep{bansal2022data}. Exceptions exist for some architectures \citep{tay2022scaling}. \\
+I.i.d.\ noise; standard filtering & shifts & $\approx$ unchanged & NMT: ``data scaling exponents are minimally impacted'' \citep{bansal2022data}. \\
+Distribution shift at test time & shifts & $\approx$ unchanged & Transfer is a constant loss offset \citep{kaplan2020scaling}. \\
+Back-translated (synthetic) data & --- & \textbf{worse} & Exponent ``significantly'' degraded \citep{bansal2022data}; tail narrowing \citep{dohmatob2024tale,shumailov2023curse}. \\
+Data source (WIT vs.\ LAION) & changes & \textbf{task-dependent} & WIT steeper for classification ($0.16$ vs.\ $0.11$), LAION steeper for retrieval ($0.19$ vs.\ $0.10$ on Flickr30K) \citep{cherti2023reproducible}. \\
+Higher-quality LLM corpus & changes & \textbf{$\beta/\alpha$ larger} & Allocation exponent shifts with quality \citep{deepseek2024llm}; Section~\ref{sec:compute}. \\
+Repetition & --- & \textbf{decays} & Utility half-life \citep{goyal2024scaling}; diminishing returns after about 4 epochs \citep{muennighoff2023scaling}; disproportionate harm \citep{hernandez2022scaling}. \\
+Scale-adaptive pruning & --- & \textbf{steeper}, possibly exponential & Theory and vision experiments \citep{sorscher2022beyond}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:evidence} shows a consistent split. Interventions whose effect is a fixed per-token discount leave the exponent alone. This holds even for i.i.d.\ noise, which \citet{bansal2022data} found can be ``compensated for by adding more data.'' Interventions that change the \emph{shape} of the training distribution, or how that shape evolves with scale, move the exponent. The cleanest example is \citet{cherti2023reproducible}: the same two corpora have opposite slope advantages on different tasks. This shows that the exponent is not an intrinsic property of a dataset. It is a property of the dataset \emph{relative to the target}.
+
+%=====================================================================
+\section{Slope theory in a decoupled quanta model}
+\label{sec:theory}
+%=====================================================================
+
+\subsection{Setup}
+We adopt the quanta model \citep{michaud2023quantization}, which is closely related to the learning-curve models of \citet{hutter2021learning} and \citet{dohmatob2024tale}. Capabilities decompose into discrete skills $k = 1, 2, \ldots$ used at test time with Zipfian frequencies
+\begin{equation}
+p_k = \frac{k^{-(1+\alpha)}}{\zeta(1+\alpha)}, \qquad \alpha > 0 .
+\end{equation}
+A skill is learned once it has been observed $\tau$ times during training. Test loss is the total test mass of unlearned skills. In the original model the training and test distributions coincide. \citet{michaud2023quantization} then obtain $L(N) \propto N^{-\alpha}$ (each skill costs a fixed number of parameters) and $L(D) \propto D^{-\alpha/(1+\alpha)}$. All results in this section are exact statements about this model. Section~\ref{sec:compute} does not rely on them.
+
+We \emph{decouple} the two distributions. Training draws $D$ i.i.d.\ samples from $q$, while evaluation always uses $p$. Data curation is exactly the choice of $q$. We write $T(n) = \sum_{k>n} p_k \approx n^{-\alpha}/(\alpha\,\zeta(1+\alpha))$ for the tail mass.
+
+\subsection{Reweighting the tail}
+
+Let $q_k \propto k^{-(1+\gamma)}$ with $\gamma > 0$. Skill $k$ is learned once $D q_k \ge \tau$. Hence $n(D) = (D/(\tau\zeta(1+\gamma)))^{1/(1+\gamma)}$ skills are learned, and
+\begin{equation}
+L_\gamma(D) \approx T\big(n(D)\big) = \frac{1}{\alpha\zeta(1+\alpha)} \left(\frac{D}{\tau\,\zeta(1+\gamma)}\right)^{-\alpha/(1+\gamma)} .
+\label{eq:Lgamma}
+\end{equation}
+The exponent $\alpha/(1+\gamma)$ is the result of \citet[Corollary 2.3]{dohmatob2024tale}, stated there for synthetic data whose tail is narrower than the natural one. In our language, the exchange-rate exponent is $\kappa = (1+\alpha)/(1+\gamma)$. A training distribution flatter than the target ($\gamma < \alpha$) steepens the slope, and a more concentrated one ($\gamma > \alpha$, as with repetition, templated synthetic data or back-translation) flattens it. Asymptotic statements hide the normalization $\zeta(1+\gamma)$, however, and that normalization governs the regime practitioners actually operate in.
+
+\begin{proposition}[Crossover]
+\label{prop:crossover}
+For $0<\gamma<\alpha$, the flattened curriculum is worse than the natural one ($\gamma=\alpha$) below, and better above,
+\begin{equation}
+\ln D^\ast = \frac{(1+\alpha)\ln\!\big(\tau\zeta(1+\gamma)\big) - (1+\gamma)\ln\!\big(\tau\zeta(1+\alpha)\big)}{\alpha - \gamma}.
+\label{eq:crossover}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Equate \eqref{eq:Lgamma} for $\gamma$ and for $\alpha$, take logarithms, and solve for $\ln D$.
+\end{proof}
+Since $\zeta(1+\gamma) \approx 1/\gamma$ for small $\gamma$, flattening dilutes the head skills, so they are learned later. The flatter the curriculum, the larger the early penalty and the later the crossover. A data recipe that looks worse in small-scale ablations can therefore be the better recipe at scale. This is a concrete mechanism for the observation of \citet{goyal2024scaling} that ``data curation cannot be compute agnostic,'' and for the finding of \citet{sorscher2022beyond} that the optimal pruning strategy reverses with dataset size.
+
+\subsection{A ceiling for every allocation}
+
+\begin{proposition}[Capacity ceiling]
+\label{prop:bound}
+For any training distribution $q$ and $D$ i.i.d.\ samples, the expected test loss satisfies $\E[L] \ge T(D/\tau)$, where $T$ is extended to real arguments by linear interpolation. Consequently no curation can make the data exponent exceed $\alpha$. In the quanta model, $\alpha$ is also the parameter exponent, because each skill costs a fixed number of parameters.
+\end{proposition}
+\begin{proof}
+Let $X_k \sim \mathrm{Binomial}(D, q_k)$ be the number of samples of skill $k$, and let $\pi_k = \Pr[X_k \ge \tau]$. By Markov's inequality $\pi_k \le D q_k/\tau$, so $\sum_k \pi_k \le D/\tau$. The expected loss is $\sum_k p_k (1-\pi_k)$. Because $p$ is decreasing, minimizing over $\pi \in [0,1]^\infty$ subject to $\sum_k \pi_k \le D/\tau$ sets $\pi_k = 1$ on the first $\lfloor D/\tau\rfloor$ skills. The minimum is $T(D/\tau) \propto D^{-\alpha}$.
+\end{proof}
+The bound is attained by an ``oracle'' allocation that gives exactly $\tau$ samples to each of the top $D/\tau$ skills. Natural sampling falls short of it because it over-samples the head. Skill 1 receives $D p_1 \gg \tau$ samples, and the fraction of samples spent beyond what learning requires tends to one as $D$ grows. In this model the data exponent can rise from $\alpha/(1+\alpha)$ to at most $\alpha$.
+
+\begin{remark}[Which $\alpha$?]
+The ceiling is set by the skill-frequency exponent $\alpha$. Equating it with the fitted parameter exponent of language models would predict $\beta < \alpha$. This holds for the original Chinchilla fit ($0.28 < 0.34$) and fails for the other two published fits: the corrected Chinchilla fit ($0.366 > 0.348$; \citealp{besiroglu2024chinchilla}) and \citet{kaplan2020scaling} ($0.095 > 0.076$). We therefore do not equate the two. The final prediction in Section~\ref{sec:predictions} gives a direct test: measure $\alpha$ from the frequency spectrum of a corpus and compare it with the measured $\beta$.
+\end{remark}
+
+\subsection{Capping attains the ceiling}
+
+The oracle requires knowing skill identities. A practical approximation is \emph{per-skill capping}: draw a natural pool of size $S$, and keep at most $m$ examples of each skill (or semantic cluster). This is an idealized form of semantic deduplication \citep{abbas2023semdedup}.
+
+\begin{proposition}[Capping]
+\label{prop:cap}
+With cap $m \ge \tau$ applied to a natural pool of size $S$, the learned skills are those with pool count at least $\tau$, so $n \approx (S/(\tau\zeta(1+\alpha)))^{1/(1+\alpha)}$. The retained training set has size
+\begin{equation}
+D_{\mathrm{kept}} = \sum_k \min(X_k, m) = \Theta(n), \qquad D_{\mathrm{kept}} \approx \tau n\Big(1+\frac{1}{\alpha}\Big) \text{ for } m=\tau,
+\end{equation}
+which is linear in $n$. Hence $L \propto D_{\mathrm{kept}}^{-\alpha}$: the ceiling exponent is attained for every fixed $m \ge \tau$, and $m$ only affects the constant.
+\end{proposition}
+\begin{proof}
+Skills with $X_k \ge \tau$ number about $n$ and contribute between $\tau$ and $m$ each, hence $\Theta(n)$ in total (exactly $\tau n$ when $m=\tau$). The remaining skills contribute $\sum_{k > n} S p_k = S\,T(n) \approx \tau\zeta(1+\alpha) n^{1+\alpha}\cdot n^{-\alpha}/(\alpha\zeta(1+\alpha)) = \tau n/\alpha$. The loss is $T(n)$ with $n \propto D_{\mathrm{kept}}$.
+\end{proof}
+
+Capping converts pool size into training efficiency. The loss is still governed by the pool exponent $\alpha/(1+\alpha)$ as a function of $S$, but training compute scales with $D_{\mathrm{kept}}$, against which the exponent is $\alpha$. This is the quanta-model version of the requirement in \citet{sorscher2022beyond} that the pool grow faster than the kept set. It also predicts that a \emph{fixed} deduplication cap changes the slope rather than only the intercept, because the waste it removes grows with scale ($\kappa > 1$).
+
+\begin{corollary}[The cap cliff]
+\label{cor:cliff}
+If $m < \tau$, no capped skill can ever be learned. As the pool grows, every skill eventually hits the cap, so the loss tends to its maximum. More data makes the model \emph{worse}.
+\end{corollary}
+The asymmetry matters in practice. A cap just above the learning threshold is close to optimal, while a cap just below it is catastrophic. The threshold $\tau$ depends on the model and, as our experiments show (Section~\ref{sec:experiments}), on the composition of the training set. Caps therefore have to be calibrated in situ; a cap that works at one model scale need not transfer to another.
+
+\subsection{The optimal curriculum flattens with scale}
+Within the Zipf family, minimizing \eqref{eq:Lgamma} over $\gamma$ is equivalent to maximizing $n(D)$. This does not depend on the test exponent $\alpha$ as long as skill order is preserved. Using $\zeta(1+\gamma)\approx 1/\gamma$, the stationarity condition is $(1+\gamma)/\gamma \approx \ln(\gamma D/\tau)$, so the optimal $\gamma^\ast(D)$ decreases roughly like $1/\ln(D/\tau)$. Larger budgets call for flatter training distributions. We verify this with exact expectations in Section~\ref{sec:exact}.
+
+\subsection{Exact finite-sample check}
+\label{sec:exact}
+Because skill counts are binomial, the expected loss can be evaluated in closed form, with no Monte Carlo noise, using the Poisson approximation to the binomial:
+\begin{equation}
+\E[L] = \sum_k p_k \Pr\big[\mathrm{Poisson}(Dq_k) < \tau\big].
+\end{equation} We use $\alpha = 0.3$ and $\tau = 100$, with $K = 10^6$ explicit skills. The test mass beyond $K$ is included analytically and is never learned in the range shown: $D q_K \le 7.3 \ll \tau$ for every $\gamma$. Figure~\ref{fig:theory} shows the results.
+\begin{itemize}
+\item \textbf{Slopes.} Fitted data exponents over $D \in [10^6, 3\times 10^8]$ match $\alpha/(1+\gamma)$ to numerical precision for all $\gamma \in \{0.05, 0.1, 0.2, 0.3, 0.5, 0.8\}$. Once the head skills are learned, the sum over skills is an Euler--Maclaurin-exact integral of a scale-free integrand. The oracle allocation has fitted exponent $0.300$, which is $\alpha$.
+\item \textbf{Crossovers.} The numerically located crossovers are $2.17\times10^6$, $2.45\times10^5$ and $3.92\times10^4$ for $\gamma = 0.05$, $0.1$ and $0.2$. Equation~\eqref{eq:crossover} gives $2.15\times10^6$, $2.45\times10^5$ and $3.83\times10^4$, within $2.5\%$.
+\item \textbf{Optimal curriculum.} Over a grid of $\gamma \in [0.02, 1]$, the loss-minimizing $\gamma^\ast$ falls monotonically from $0.64$ at $D = 10^3$ to $0.08$ at $D = 3\times10^8$. It is \emph{more} concentrated than the test distribution ($\gamma^\ast > \alpha$) at small budgets and flatter at large ones.
+\item \textbf{Capping.} With cap $m=\tau$ applied to natural pools, loss vs.\ retained data has fitted exponent $0.29998$ over $D_{\mathrm{kept}} \in [10^5, 2\times10^7]$. Local exponents rise from $0.298$ to $0.30000$, approaching the ceiling $\alpha$ from above the oracle curve. Natural i.i.d.\ sampling has exponent $0.231$.
+\end{itemize}
+The appearance of $\gamma^\ast > \alpha$ at small $D$ reproduces, within the model, the observation of \citet{sorscher2022beyond} that easy (head) examples should be kept when data is scarce and hard (tail) examples when it is abundant.
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_theory.pdf}
+\caption{Exact expected test loss in the decoupled quanta model ($\alpha=0.3$, $\tau=100$). \textbf{Left:} Zipf training distributions with different $\gamma$, compared with the oracle bound of Proposition~\ref{prop:bound}. Flatter curricula start worse and cross over. \textbf{Middle:} the optimal training exponent $\gamma^\ast$ decreases with the data budget. \textbf{Right:} per-skill capping attains the ceiling exponent $\alpha$ as a function of retained data (Proposition~\ref{prop:cap}).}
+\label{fig:theory}
+\end{figure}
+
+%=====================================================================
+\section{From data exponents to compute exponents}
+\label{sec:compute}
+%=====================================================================
+
+By \eqref{eq:allocation}, the compute exponent is $s = \alpha\beta/(\alpha+\beta)$, which is always below $\min(\alpha,\beta)$. The weaker of the two exponents limits it.
+
+\begin{proposition}[Leverage]
+\label{prop:leverage}
+$\displaystyle \frac{\partial s/\partial \beta}{\partial s/\partial \alpha} = \left(\frac{\alpha}{\beta}\right)^{2}.$
+\end{proposition}
+\begin{proof}
+$\partial s/\partial\beta = \alpha^2/(\alpha+\beta)^2$ and $\partial s/\partial\alpha = \beta^2/(\alpha+\beta)^2$.
+\end{proof}
+This proposition and everything below use only the Chinchilla functional form and published fits, not the quanta model. Table~\ref{tab:exchange} converts exponent gains into compute for both published fits of the Chinchilla data.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Compute-equivalent value of a $+0.01$ gain in each exponent, accumulated from $10^{18}$ to $10^{26}$ FLOPs: the factor $10^{8\,\Delta s/s}$ by which baseline compute must grow to match the improved reducible loss at $10^{26}$ FLOPs.}
+\label{tab:exchange}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Fit & $(\alpha,\beta)$ & $s$ & slower exponent & $(\alpha/\beta)^2$ & $+0.01$ in $\beta$ \;/\; $+0.01$ in $\alpha$ \\
+\midrule
+Chinchilla original \citep{hoffmann2022training} & $(0.340, 0.280)$ & $0.154$ & $\beta$ (data) & $1.47$ & $1.43\times$ \;/\; $1.28\times$ \\
+Chinchilla corrected \citep{besiroglu2024chinchilla} & $(0.348, 0.366)$ & $0.178$ & $\alpha$ (parameters) & $0.90$ & $1.28\times$ \;/\; $1.31\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three conclusions follow. First, on both fits, a gain of $0.01$ in either exponent is worth $1.3$--$1.4\times$ compute over this range, and gains compound: $0.05$ is worth roughly $3.4$--$6.0\times$. Second, a fixed-fraction filter is worth the same constant factor at every scale, so any slope gain eventually overtakes it. On the original fit, raising $\beta$ from $0.28$ to $0.34$ ($s$ from $0.154$ to $0.170$) overtakes a fixed $3\times$ intercept gain near $3\times10^{22}$ FLOPs and is worth $7.2\times$ compute at $10^{26}$ FLOPs (Figure~\ref{fig:compute}, left). This happens above the scale at which most data ablations are run, which is why they systematically undervalue slope interventions. Third, which exponent is the better target depends on the fit: $\beta$ on the original fit (leverage $1.47$), $\alpha$ on the corrected one ($0.90$), where the two exponents differ by only $0.018$. The judgement that improving data pays more than scaling models therefore has no firm support in the Chinchilla data, and has to be measured for each training setup. This concerns only the rate at which each loss term falls. It says nothing about whether high-quality data is running out \citep{villalobos2022will}.
+
+\paragraph{Reading data quality off allocation exponents.} \eqref{eq:allocation} gives $a = \beta/(\alpha+\beta)$ for the model-allocation exponent, hence $\beta/\alpha = a/(1-a)$. \citet{deepseek2024llm} fit $a$ on three corpora of increasing quality and obtain $a = 0.450$, $0.524$, $0.578$. Under the Chinchilla form these imply $\beta/\alpha = 0.82$, $1.10$, $1.37$ (Figure~\ref{fig:compute}, right). Higher-quality data therefore has a data term that falls faster relative to the parameter term, which is a slope effect. The authors themselves suggest that allocation exponents could serve as an indirect measure of data quality. Proposition~\ref{prop:criterion} explains why this works: allocation exponents depend on $\beta/\alpha$, and $\beta$ is not changed by intercept-only interventions. We caution that these are three points from one organization, and that the separate values of $\alpha$ and $\beta$ were not reported.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_compute.pdf}
+\caption{\textbf{Left:} reducible loss vs.\ compute for the Chinchilla baseline ($s=0.154$), a fixed $3\times$ intercept improvement, and a slope improvement, $\beta$ from $0.28$ to $0.34$ ($s=0.170$). \textbf{Right:} $\beta/\alpha$ implied by the allocation exponents of \citet{deepseek2024llm}, for corpora ordered by the quality ranking reported there.}
+\label{fig:compute}
+\end{figure}
+
+%=====================================================================
+\section{Experiments: multitask sparse parity}
+\label{sec:experiments}
+%=====================================================================
+
+We test the predictions with neural networks in the multitask sparse parity setting of \citet{michaud2023quantization}. There are $T$ subtasks, each a $k$-sparse parity over $n$ random bits, and a one-hot control prefix identifies the subtask. Test subtasks follow $p_t \propto t^{-(1+\alpha)}$. We vary \emph{only} the training distribution.
+
+\paragraph{Setup.} We use $T=128$ subtasks, $n=16$ bits, $k=3$ and $\alpha=0.5$. Each model is a one-hidden-layer ReLU MLP of width 512, trained with AdamW (learning rate $10^{-3}$, weight decay $10^{-3}$, batch size 2048) for 30{,}000 steps. Training-set sizes are $D \in \{2, 4, 8, 16, 32, 64, 128\}\times10^3$, with two seeds per configuration. Every 1{,}000 steps we evaluate on 512 fresh samples per subtask. The metric is the $p$-weighted test error, taking the best checkpoint as in the early-stopping protocol of \citet{kaplan2020scaling}. The training conditions are \emph{natural} ($q=p$, i.e.\ $\gamma=\alpha=0.5$), \emph{flat} ($\gamma=0.1$), \emph{concentrated} ($\gamma=1.0$) and \emph{capped}. In the capped condition we take a natural pool and keep at most $m$ examples per subtask, choosing the pool size so that exactly $D$ examples remain. All models are trained in parallel with batched matrix multiplications on a single laptop GPU; details are in Appendix~\ref{app:details}.
+
+\paragraph{Is the threshold a property of the skill?} The quanta model assumes that whether a skill is learned depends only on its own count. To test this, we fit a per-subtask learning curve $e(c) = \tfrac12\big(1-\sigma((\ln c - \ln\tau_{50})/w)\big)$ to the per-subtask errors of the natural condition alone, and compare it with the other conditions.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_experiment.pdf}
+\caption{Multitask sparse parity. \textbf{Left:} $p$-weighted test error vs.\ training-set size under four training distributions, all evaluated on the same test distribution. Lines are power-law fits over the fitted range; shaded bands show the range across seeds. \textbf{Middle:} number of subtasks learned (test error $<0.1$). \textbf{Right:} the cap cliff. Test error at $D=128{,}000$ as a function of the per-subtask cap $m$ (two seeds; the band shows their range), compared with uncapped natural sampling. The vertical line marks the threshold $\tau_{50}\approx 555$ fitted on natural runs; the cliff lies about $5\times$ higher.}
+\label{fig:experiment}
+\end{figure}
+
+\paragraph{Exponents follow the predicted order.} Fitting $D\ge 4000$ (Figure~\ref{fig:experiment}, left), the data exponents with 95\% bootstrap intervals over seeds are:
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Training distribution & measured exponent & asymptotic theory & subtasks learned at $D{=}128$k \\
+\midrule
+capped ($m=4000$) & $\mathbf{0.452}$ $[0.442, 0.461]$ & $\le \alpha = 0.500$ & 27.0 \\
+flat ($\gamma=0.1$) & $0.370$ $[0.365, 0.375]$ & $0.455$ & 14.5 \\
+natural ($\gamma=\alpha$) & $0.299$ $[0.293, 0.305]$ & $0.333$ & 12.0 \\
+concentrated ($\gamma=1.0$) & $0.241$ $[0.234, 0.248]$ & $0.250$ & 10.5 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The ordering matches the theory exactly, and the confidence intervals do not overlap. The measured exponents fall below their asymptotic values, as expected over two decades of data with $T=128$ subtasks, and the closest agreement is for the concentrated curriculum. Capping is the only intervention that approaches the ceiling. At $D=128{,}000$ it lowers the error from $0.066$ (natural) to $0.038$, a $42\%$ reduction, and more than doubles the number of subtasks learned.
+
+\paragraph{The crossover appears.} The flat curriculum is worse than natural sampling at small $D$ (error $0.298$ vs.\ $0.223$ at $D=2000$) and better at large $D$ ($0.058$ vs.\ $0.066$ at $D=128{,}000$), crossing between $D=32{,}000$ and $64{,}000$. This is the behavior predicted by Proposition~\ref{prop:crossover}. A small-scale ablation would have rejected the curriculum that is better at scale.
+
+\paragraph{The cap cliff appears, and the threshold is not intrinsic.} With $m=1500$, error \emph{increases} with data, from $0.105$ at $D=32{,}000$ to $0.248$ at $D=128{,}000$, as Corollary~\ref{cor:cliff} predicts when $m<\tau$. Sweeping $m$ at $D=128{,}000$ (Figure~\ref{fig:experiment}, right) shows a sharp transition. Error is $0.334$ at $m=1000$, $0.159$ at $m=2000$, $0.054$ at $m=3000$ and $0.038$ at $m=4000$; it then rises slowly towards the uncapped value ($0.044$ at $m=8000$). The capped curve crosses natural sampling near $m\approx2800$. However, the learning curve fitted on natural runs puts the threshold at only $\tau_{50}\approx555$. In the capped dataset, a subtask needs about five times more examples to be learned than in the natural one. This is not a capacity or optimization artifact: neither a $4\times$ wider network nor $4\times$ more steps nor stronger weight decay removes it (Appendix~\ref{app:details}). The same count-only model also mispredicts the magnitudes of the exponents (it predicts them too steep by $0.07$--$0.23$), although it gets their order right. We conclude that the effective threshold depends on the composition of the whole training set. A plausible mechanism is that in a dataset made of many small per-skill pools, memorizing the examples competes with finding the rule. This is consistent with the disproportionate harm of repeated data reported by \citet{hernandez2022scaling}. The practical consequence is that caps must be calibrated in situ, at the target model scale.
+
+%=====================================================================
+\section{Predictions and a slope-audit protocol}
+\label{sec:predictions}
+%=====================================================================
+
+The framework makes predictions that can be checked with moderate compute.
+
+\begin{enumerate}
+\item \textbf{Fixed-ratio filtering is intercept-only.} A quality filter that keeps a constant fraction of the corpus at every scale should leave the fitted data exponent unchanged within error. This holds when evaluation is on a fixed external benchmark, not on the filtered corpus's own validation split.
+\item \textbf{Fixed-cap semantic deduplication is a slope intervention.} Capping each semantic cluster at a constant number of examples should increase the data exponent, with the gain growing with corpus size (Proposition~\ref{prop:cap}). This holds only if the cap exceeds the in-situ learning threshold; below it, more data hurts (Corollary~\ref{cor:cliff}).
+\item \textbf{Tail up-weighting has a crossover.} Up-weighting rare but valuable content (e.g.\ by temperature-flattening a domain or cluster mixture) should hurt in small-scale ablations and help beyond a crossover scale that moves later the more aggressive the flattening is (Proposition~\ref{prop:crossover}).
+\item \textbf{The optimal mixture flattens with scale.} Mixture weights tuned at small scale \citep{xie2023doremi,ye2024data} should systematically under-weight tail domains when transferred to large scale.
+\item \textbf{Synthetic data is judged by its slope.} Synthetic data that narrows the tail lowers the exponent \citep{dohmatob2024tale}. A single-scale ablation cannot detect this; fitting the exponent can.
+\item \textbf{Allocation reveals quality.} Under a fixed training procedure, a better corpus has a larger compute-optimal model-allocation exponent $a$ \citep{deepseek2024llm}.
+\item \textbf{Frequency structure predicts the data exponent.} If the skill-frequency exponent $\alpha$ of a corpus can be estimated independently, for example from the rank--frequency spectrum of semantic clusters, the model predicts $\beta \approx \alpha/(1+\alpha)$ for natural sampling and $\beta \le \alpha$ under any reallocation. Testing this would settle the quantitative mapping that current fits leave open (Section~\ref{sec:theory}).
+\end{enumerate}
+
+\paragraph{Slope audit.} To evaluate a data recipe:
+(1) fix an external evaluation distribution that is never filtered;
+(2) train models at three or more data scales spanning at least $1.5$ decades, tuning hyperparameters at each scale \citep{porian2024resolving};
+(3) fit $L(D) = E + B D^{-\beta}$ with $E$ shared across recipes evaluated on the same benchmark;
+(4) report $\beta$ with confidence intervals, together with the crossover scale against the baseline recipe.
+A recipe with a better intercept and the same $\beta$ is a one-time gain. A recipe with a larger $\beta$ is worth more the larger the eventual training run.
+
+%=====================================================================
+\section{Limitations}
+%=====================================================================
+
+The quanta model is a caricature. Real skills are not independent, are not learned at a sharp threshold, and do not come with labels. Proposition~\ref{prop:bound} assumes that the target skill ordering is known; with misordered priorities, flattening can waste data on irrelevant tails. Equating the skill-frequency exponent with the fitted parameter exponent predicts $\beta<\alpha$, which fails on two of three published fits (Remark~1). Our compute conversions in Section~\ref{sec:compute} therefore use only the Chinchilla functional form, not the quanta model. The threshold model has no cost for memorization, whereas repeated data actively harms capacity \citep{hernandez2022scaling}. Our own experiments show that the effective threshold depends on the composition of the training set (about $5\times$ higher in capped data), so a count-only model predicts the order of the exponents but not their magnitudes. Exponential scaling via pruning \citep{sorscher2022beyond} lies outside the model and requires a different mechanism. Our neural experiments are small, use a synthetic task, and cover about two decades of data. Finally, the evidence in Table~\ref{tab:evidence} comes from heterogeneous settings, and the large-language-model evidence on slopes (DeepSeek) consists of three points. Large-scale tests of the predictions in Section~\ref{sec:predictions} are needed before the framework can guide practice.
+
+%=====================================================================
+\section{Related work}
+%=====================================================================
+
+\paragraph{Scaling laws.} Power-law learning curves were documented across domains by \citet{hestness2017deep} and \citet{rosenfeld2019constructive}, and made predictive for language models by \citet{kaplan2020scaling} and \citet{hoffmann2022training}. They have been extended to other modalities \citep{henighan2020scaling}, transfer \citep{hernandez2021transfer}, broken power laws \citep{caballero2022broken}, and downstream tasks \citep{isik2024scaling}. The relationship between loss scaling and emergent capabilities remains contested \citep{wei2022emergent,schaeffer2023emergent}.
+
+\paragraph{Where exponents come from.} Exponents have been tied to the intrinsic dimension of the data manifold \citep{sharma2020neural}, to resolution- and variance-limited regimes \citep{bahri2021explaining}, to power-law spectra of data features \citep{maloney2022solvable}, and to Zipfian skill or feature frequencies \citep{hutter2021learning,michaud2023quantization}. All of these locate the exponent in the statistics of the data, which motivates our title.
+
+\paragraph{Data quality and curation.} Data pruning can beat power laws \citep{sorscher2022beyond}. Curation must be compute-aware \citep{goyal2024scaling}. Repeated data has diminishing \citep{muennighoff2023scaling} or harmful \citep{hernandez2022scaling} effects. Synthetic data can narrow tails and collapse scaling \citep{shumailov2023curse,dohmatob2024tale}. Surrogate data can be mixed optimally \citep{jain2024scaling}. Mixture weights can be optimized \citep{xie2023doremi,ye2024data,chen2023skillit}. High-quality curated or synthetic corpora yield large intercept gains \citep{gunasekar2023textbooks,penedo2024fineweb}, and semantic deduplication saves compute \citep{abbas2023semdedup}. Our contribution is a unifying criterion that separates intercept effects from slope effects across this literature, together with ceiling and pre-asymptotic results that quantify how much reallocation can deliver.
+
+%=====================================================================
+\section{Conclusion}
+%=====================================================================
+
+The classical scaling laws are exact because they hold the data fixed. Unfreezing it shows two kinds of data work. One kind, cleaning, filtering and fixed-ratio quality thresholds, moves the line down once. The other kind reshapes how training samples are spread across the long tail of what must be learned. It changes the slope, it is bounded (in the quanta model) by the frequency structure of what is to be learned, it looks worse before it looks better, and its value grows with every order of magnitude of scale. \citet{kaplan2020scaling} hoped for a ``statistical mechanics'' beneath the ``thermodynamics'' of scaling. A large part of it, we suggest, is the frequency structure of the data. As the supply of high-quality human text approaches its limits \citep{villalobos2022will}, the exchange rate of data, rather than its quantity, will increasingly set the pace of progress. The slope lives in the data.
+
+\section*{Acknowledgments}
+The author used Claude (Anthropic), an AI assistant, for literature search, derivations, experiment code and drafting. The author reviewed all content and takes full responsibility for it.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\section{Experimental details}
+\label{app:details}
+
+\paragraph{Task.} Subtask $t$ is the parity of a fixed random subset $S_t$ of $k=3$ out of $n=16$ bits. The subsets are drawn once with seed 0 and shared by all runs. The input is the concatenation of a one-hot subtask indicator (128 dimensions) and the bits encoded as $\pm1$ (16 dimensions). The label is the parity bit, trained with binary cross-entropy.
+
+\paragraph{Training distributions.} For the i.i.d.\ conditions, subtask ids are sampled from $q_t \propto t^{-(1+\gamma)}$ restricted to $t\le T$, and bits are uniform. For the capped condition, the per-subtask counts are $c_t = \min(S p_t, m)$, rounded to integers that sum exactly to $D$; the pool size $S$ is found by bisection. Datasets are fixed per (condition, $D$, seed) and reused across epochs.
+
+\paragraph{Optimization.} All $M$ models in a sweep are stored as stacked weight tensors and trained simultaneously with \texttt{torch.bmm}. Each model samples its own minibatches (with replacement) from its own training set. Weights are initialized from $\mathcal{N}(0, 1/\text{fan-in})$ and biases at zero.
+
+\paragraph{Evaluation.} Evaluation uses a fixed set of 512 fresh inputs per subtask, shared by all models. We record per-subtask error and loss, and keep the checkpoint with the lowest $p$-weighted error. Because the same rule is applied to every condition, comparisons across conditions are unaffected by the small optimistic bias of selecting checkpoints on the evaluation set.
+
+\paragraph{Diagnostics for the capped condition.} Our first capped run used $m=1500$. At large $D$ it degraded: error \emph{rose} with $D$. We ruled out three alternative explanations before attributing this to $m<\tau$. Width 2048 instead of 512 did not prevent the degradation at $D=128{,}000$, and neither did $4\times$ more training steps (120{,}000) at width 1024. Stronger weight decay ($3\times10^{-2}$) did not help either. Raising the cap to $m \ge 3000$ restored learning (Figure~\ref{fig:experiment}, right). The results of these diagnostic runs (one seed each) are included with the code.
+
+\paragraph{Compute.} The main sweep (42 i.i.d.\ models), the capped sweep (14 models) and the cap sweep (16 models) each take roughly 3--12 minutes on one NVIDIA RTX 2000 Ada laptop GPU (8\,GB). Code to reproduce all results and figures is provided with the paper.
+
+\end{document}

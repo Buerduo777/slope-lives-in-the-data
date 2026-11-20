@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scaling Law：一条直线背后被冻结的变量</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#faf9f5; --bg-2:#f0eee6; --card:#ffffff;
+  --ink:#141413; --ink-2:#5e5d59; --muted:#898781;
+  --line:#e8e6dc; --grid:#e8e6dc; --axis:#c3c2b7;
+  --clay:#c96442; --clay-soft:#f5e6dd;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --ref:#a3a19a;
+  --code:#f0eee6;
+  --serif: "Iowan Old Style","Charter","Georgia","Songti SC","Noto Serif CJK SC","Source Han Serif SC",serif;
+  --sans: system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  --mono: ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --bg:#262624; --bg-2:#30302e; --card:#30302e;
+    --ink:#faf9f5; --ink-2:#c3c2b7; --muted:#9a988f;
+    --line:#3e3e38; --grid:#3a3a36; --axis:#55544f;
+    --clay:#d97757; --clay-soft:#3d2c24;
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70; --ref:#77756e;
+    --code:#1f1e1d;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:var(--clay);text-decoration:none;border-bottom:1px solid transparent}
+a:hover{border-bottom-color:var(--clay)}
+.layout{display:grid;grid-template-columns:240px minmax(0,760px);gap:56px;max-width:1100px;margin:0 auto;padding:0 28px}
+nav.toc{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:56px 0 40px;font-size:13.5px;line-height:1.6}
+nav.toc .brand{font-family:var(--serif);font-size:15px;color:var(--ink);margin-bottom:18px;display:flex;align-items:center;gap:8px}
+nav.toc .brand svg{flex:none}
+nav.toc ol{list-style:none;margin:0;padding:0}
+nav.toc li{margin:0}
+nav.toc a{display:block;color:var(--ink-2);padding:4px 0 4px 12px;border-left:2px solid var(--line);border-bottom:none}
+nav.toc a:hover{color:var(--ink)}
+nav.toc a.active{color:var(--ink);border-left-color:var(--clay)}
+nav.toc .grp{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+main{padding:56px 0 120px;min-width:0}
+.eyebrow{font-size:13px;color:var(--clay);letter-spacing:.04em;margin-bottom:14px}
+h1{font-family:var(--serif);font-weight:500;font-size:38px;line-height:1.25;letter-spacing:-.01em;margin:0 0 20px}
+.lede{font-family:var(--serif);font-size:19.5px;line-height:1.75;color:var(--ink-2);margin:0 0 36px}
+h2{font-family:var(--serif);font-weight:500;font-size:30px;line-height:1.35;margin:64px 0 8px;padding-top:12px}
+h2 .num{color:var(--clay);margin-right:10px}
+h3{font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.45;margin:52px 0 10px}
+h4{font-size:15.5px;font-weight:600;margin:28px 0 6px}
+.part{font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:96px 0 -64px;padding-top:24px;border-top:1px solid var(--line)}
+p{margin:0 0 16px}
+strong{font-weight:600}
+em{font-style:normal;background:linear-gradient(transparent 62%,var(--clay-soft) 62%)}
+ul,ol{padding-left:22px;margin:0 0 16px}
+li{margin:4px 0}
+code{font-family:var(--mono);font-size:.88em;background:var(--code);padding:1px 6px;border-radius:5px}
+pre{font-family:var(--mono);font-size:14px;line-height:1.7;background:var(--code);border-radius:12px;padding:18px 20px;overflow:auto;margin:0 0 20px}
+blockquote{margin:20px 0;padding:4px 0 4px 20px;border-left:3px solid var(--clay);font-family:var(--serif);font-size:17.5px;color:var(--ink-2)}
+blockquote .src{display:block;font-family:var(--sans);font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0 22px;line-height:1.6}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--ink-2);font-size:13px;border-bottom:1px solid var(--axis)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.callout{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin:28px 0}
+.callout.clay{background:var(--clay-soft);border-color:transparent}
+.callout h4{margin-top:0}
+.callout ol,.callout ul{margin-bottom:0}
+.tag{display:inline-block;font-size:11.5px;line-height:1;padding:5px 8px;border-radius:999px;margin-right:6px;vertical-align:2px;white-space:nowrap;border:1px solid var(--line);color:var(--ink-2);background:var(--card)}
+.tag.paper{border-color:transparent;background:var(--bg-2)}
+.tag.derive{border-color:var(--clay);color:var(--clay);background:transparent}
+.tag.demo{border-style:dashed}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0 26px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tile .lab{font-size:12.5px;color:var(--ink-2);line-height:1.4}
+.tile .val{font-size:26px;font-weight:600;line-height:1.3;margin-top:6px}
+.tile .sub{font-size:12px;color:var(--muted);line-height:1.45;margin-top:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;font-size:15px;line-height:1.7}
+.card .k{font-family:var(--serif);font-size:17px;margin-bottom:6px}
+.card p:last-child{margin-bottom:0}
+figure{margin:28px 0 30px;padding:0}
+figure .ft{font-size:15px;font-weight:600;margin-bottom:2px}
+figure .fs{font-size:13px;color:var(--ink-2);margin-bottom:10px;line-height:1.6}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--ink-2);margin:4px 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{display:inline-block;width:16px;height:2px;border-radius:2px}
+.legend i.box{width:10px;height:10px;border-radius:3px}
+.chart{position:relative;width:100%;font-family:var(--sans)}
+.chart svg{display:block;overflow:visible}
+.chart text{font-family:var(--sans)}
+.tt{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:12.5px;line-height:1.5;box-shadow:0 6px 20px rgba(20,20,19,.10);opacity:0;transition:opacity .08s;white-space:nowrap;z-index:5}
+.tt .hd{color:var(--muted);font-size:11.5px;margin-bottom:3px}
+.tt .row{display:flex;align-items:center;gap:8px}
+.tt .row b{font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+.tt .row span{color:var(--ink-2)}
+.tt .row i{display:inline-block;width:12px;height:2px;border-radius:2px}
+details.tbl{margin-top:6px;font-size:13px}
+details.tbl summary{cursor:pointer;color:var(--muted);list-style:none;display:inline-block}
+details.tbl summary::before{content:"▸ ";}
+details.tbl[open] summary::before{content:"▾ ";}
+details.tbl table{font-size:13px;margin-top:8px}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0 8px;font-size:14px}
+.ctrl label{color:var(--ink-2)}
+.ctrl input[type=range]{flex:1;min-width:180px;accent-color:var(--clay)}
+.ctrl output{font-family:var(--mono);font-size:14px;min-width:4.5em}
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0 4px}
+.readout .tile .val{font-size:21px}
+.formula{font-family:var(--serif);font-size:19px;text-align:center;margin:18px 0 22px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;line-height:1.9}
+.formula sup,.formula sub{font-size:.7em}
+.yes{color:var(--clay);font-weight:500} .no{color:var(--muted)}
+.papers{columns:2;column-gap:28px;font-size:13.5px;line-height:1.55}
+.papers .g{break-inside:avoid;margin-bottom:18px}
+.papers .g b{display:block;font-size:12px;letter-spacing:.06em;color:var(--clay);margin-bottom:4px;font-weight:600}
+.papers .g div{color:var(--ink-2);margin:3px 0}
+.papers code{font-size:11.5px;background:none;padding:0;color:var(--muted)}
+footer{margin-top:90px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.7}
+@media (max-width:960px){
+  .layout{grid-template-columns:1fr;gap:0}
+  nav.toc{display:none}
+  h1{font-size:33px}
+  .grid2{grid-template-columns:1fr}
+  .papers{columns:1}
+}
+@media print{nav.toc{display:none}.layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<nav class="toc" aria-label="目录">
+  <div class="brand">
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--clay)" d="M12 2l1.8 6.2L20 6l-4.2 4.9L22 12l-6.2 1.1L20 18l-6.2-2.2L12 22l-1.8-6.2L4 18l4.2-4.9L2 12l6.2-1.1L4 6l6.2 2.2z"/></svg>
+    Scaling Law 研究笔记
+  </div>
+  <ol>
+    <li><a href="#tldr">要点</a></li>
+    <div class="grp">Part I · 原文与前提</div>
+    <li><a href="#s1">1 原文说了什么</a></li>
+    <li><a href="#s2">2 前提条件</a></li>
+    <li><a href="#s3">3 算力还是数据</a></li>
+    <div class="grp">Part II · 数据质量与斜率</div>
+    <li><a href="#s4">4 为什么斜率才重要</a></li>
+    <li><a href="#s5">5 核心视角：有效兑换率</a></li>
+    <li><a href="#s6">6 反面证据：多数只改截距</a></li>
+    <li><a href="#s7">7 斜率从哪里来</a></li>
+    <li><a href="#s8">8 机制一：重塑频率分布</a></li>
+    <li><a href="#s9">9 机制二：与任务的匹配</a></li>
+    <li><a href="#s10">10 机制三：传导到算力斜率</a></li>
+    <li><a href="#s11">11 机制四：自适应选择</a></li>
+    <li><a href="#s12">12 机制五：重复与衰减</a></li>
+    <li><a href="#s13">13 测量陷阱</a></li>
+    <li><a href="#s14">14 证据矩阵</a></li>
+    <li><a href="#s15">15 可以怎么做</a></li>
+    <div class="grp">附录</div>
+    <li><a href="#s16">论文清单</a></li>
+  </ol>
+</nav>
+
+<main>
+<div class="eyebrow">研究笔记 · 2026 年 11 月 · 基于 40 篇论文原文</div>
+<h1>Scaling Law：一条直线背后被冻结的变量</h1>
+<p class="lede">Kaplan 等人 2020 年画出的那条 log-log 直线精确得像一条自然定律。但它是在数据分布、架构、训练配方、评估指标全部固定的条件下测出来的。这份笔记先梳理原文和后来的修正，然后集中回答一个问题：<strong>数据质量究竟只是把这条线往下平移，还是能改变它的斜率？</strong></p>
+
+<div class="callout" style="border-color:var(--clay)">
+  <h4>修订说明（2026 年 11 月 20 日）</h4>
+  <p style="margin-bottom:8px">本备忘录已与英文论文《The Slope Lives in the Data》同步，主要修订三处：</p>
+  <ul>
+    <li><strong>前人工作：</strong>第 8 节的公式 α/(1+γ) 已由 Dohmatob et al. 2024（推论 2.3）发表，现已注明出处，不再算作本文推演。</li>
+    <li><strong>数字更正：</strong>原来的"β 提到 0.36、约 13 倍算力"改为"β 从 0.28 提到 0.34、约 7.2 倍算力"，并新增一张在两组公开拟合下都成立的换算表：任一指数每提高 0.01，约等于 1.3 到 1.4 倍算力（第 10 节）。</li>
+    <li><strong>"改进数据是否更划算"的判断更正：</strong>Besiroglu et al. 2024 对 Chinchilla 数据的修正拟合给出 α = 0.348、β = 0.366。原始拟合下数据项下降得更慢，修正拟合下则是参数项更慢，而且两个指数只差 0.018。所以"改进数据比扩大模型回报更高"在 Chinchilla 数据上没有可靠依据，必须实测。理论模型里的技能频率指数也因此不能等同于大模型的参数指数，第 10 节的算力换算只依赖 Chinchilla 公式本身。</li>
+  </ul>
+</div>
+
+<div class="callout clay" id="tldr">
+  <h4>四个要点</h4>
+  <ol>
+    <li><strong>算力不是独立变量。</strong>训练算力 C ≈ 6·N·D（N 是参数量，D 是训练 token 数）。所以真正的问题是：同样的算力，应该给更大的模型还是更多的数据？这个答案 2022 年被 Chinchilla 推翻过，原因全是实验细节。</li>
+    <li><strong>数据质量没有被忽略，而是被冻结进了公式的常数和指数。</strong>原文从头到尾只用了一份数据集。</li>
+    <li><strong>大多数数据清洗只平移直线。</strong>能改变斜率的，是训练数据里各种模式的出现频率，以及它们和目标任务的匹配程度。判断标准是：数据的"有效兑换率"会不会随规模变化（第 5 节）。</li>
+    <li><strong>斜率的改进会随规模越滚越大。</strong>在两组公开的 Chinchilla 拟合下，任一指数每提高 0.01，在 10¹⁸ 到 10²⁶ FLOPs 之间都约等于 1.3 到 1.4 倍算力，而且可以叠加：提高 0.05 约等于 3.4 到 6 倍。按固定比例过滤，在任何规模下都只值一个固定倍数。</li>
+  </ol>
+</div>
+
+<p style="font-size:13.5px;color:var(--ink-2)">文中标签：<span class="tag paper">论文结论</span>直接出自原文　<span class="tag derive">推演</span>基于论文模型的推导，不是论文本身的结论　<span class="tag demo">示意</span>参数为说明而设</p>
+
+<!-- ========================= PART I ========================= -->
+<div class="part">Part I · 原文与它的前提</div>
+
+<h2 id="s1"><span class="num">1</span>原文说了什么</h2>
+<p>原文是 Kaplan, McCandlish, Henighan, Brown, Chess, Child, Gray, Radford, Wu, <strong>Amodei</strong> 写的《Scaling Laws for Neural Language Models》（OpenAI，arXiv:2001.08361）。核心是三条幂律和一个联合公式：</p>
+<pre>L(N)     = (N_c / N)^0.076      数据无限、训练到收敛，只受参数量限制
+L(D)     = (D_c / D)^0.095      模型足够大、提前停止，只受数据量限制
+L(C_min) = (C_c / C_min)^0.050  算力最优分配时，只受算力限制
+
+L(N, D)  = [ (N_c/N)^(α_N/α_D) + D_c/D ]^α_D</pre>
+<p>直观地说，<strong>参数量翻一倍，loss 只降到原来的 0.95 倍</strong>（2<sup>−0.076</sup>）。进步非常平滑，也非常昂贵。原文的主要结论是：性能主要取决于规模，几乎不受模型形状影响；三个因素各自遵循幂律；过拟合程度只取决于 N<sup>0.74</sup>/D；给定算力时<strong>应该主要把模型做大</strong>（N ∝ C<sup>0.73</sup>）。最后一条直接决定了 GPT-3 的设计：175B 参数只训练了 300B token。</p>
+<blockquote>One might interpret these relations as analogues of the ideal gas law, which relates the macroscopic properties of a gas in a universal way, independent of most of the details of its microscopic constituents.<span class="src">Kaplan et al. 2020, §8</span></blockquote>
+<p>这个比喻很关键：PV = nRT 很精确，但常数 R 取决于你用的是什么气体。scaling law 里的常数也一样，取决于你用的是什么数据。原文 §6.3 还预言，在大约 10¹² 参数、10¹² token、loss ≈ 1.7 的位置，算力曲线会撞上数据曲线，规律必然失效。作者推测这个交点就是"这份数据里可靠信息的上限"。</p>
+
+<h3>来龙去脉</h3>
+<table>
+  <tr><th>年份</th><th>工作</th><th>意义</th></tr>
+  <tr><td>2015</td><td>Deep Speech 2（百度，<strong>Dario Amodei 一作</strong>）</td><td>在语音识别上反复看到"越大越好，而且很平滑"</td></tr>
+  <tr><td>2017</td><td>Hestness et al.（百度）</td><td>在 4 个领域都观察到幂律学习曲线；发现<strong>架构只改截距，不改指数</strong></td></tr>
+  <tr><td>2020</td><td>Kaplan et al.（OpenAI）</td><td>在语言模型上把规律做到 7 个数量级</td></tr>
+  <tr><td>2020</td><td>Sharma &amp; Kaplan</td><td>提出<strong>指数 ≈ 4 / 数据的内在维度</strong></td></tr>
+  <tr><td>2022</td><td>Chinchilla（DeepMind）</td><td>推翻了算力的分配结论</td></tr>
+  <tr><td>2022–24</td><td>Sorscher, DeepSeek, Goyal…</td><td>数据质量开始进入公式</td></tr>
+</table>
+
+<h2 id="s2"><span class="num">2</span>前提条件：这条线成立在哪些"冻结"上</h2>
+<table>
+  <tr><th>维度</th><th>原文设置</th><th>被冻结的是什么</th></tr>
+  <tr><td>数据</td><td><strong>只有 WebText2</strong>（Reddit 外链中 karma ≥ 3 的网页，229 亿 token）</td><td>数据质量和分布：一个固定值</td></tr>
+  <tr><td>指标</td><td>同分布测试集上的交叉熵 loss</td><td>loss 和"能力"之间的关系</td></tr>
+  <tr><td>架构</td><td>decoder-only Transformer</td><td>归纳偏置</td></tr>
+  <tr><td>配方</td><td>Adam，固定 2.5×10⁵ 步，cosine 衰减</td><td>⚠ 后来证明会导致系统性偏差</td></tr>
+  <tr><td>计数</td><td>只算非 embedding 参数</td><td>⚠ 同上</td></tr>
+  <tr><td>规模</td><td>N ≤ 1.5B，D ≤ 22B token</td><td>外推跨了好几个数量级</td></tr>
+  <tr><td>复用</td><td>基本只训一个 epoch</td><td>默认"每个 token 都同样新鲜"</td></tr>
+</table>
+<p>原文自己也写道：常数 N<sub>c</sub>、D<sub>c</sub> "依赖于词表和分词方式，因此不具有根本意义"。<strong>所有没被当作变量测量的东西，都被吸收进了这些常数。</strong></p>
+
+<h2 id="s3"><span class="num">3</span>算力还是数据？</h2>
+<p>原文定义 C ≈ 6ND，所以算力本身不产生能力，它只决定你能负担多大的 N×D。L(C) 那条线，是每个算力预算下把 N 和 D 调到最优之后连成的包络线。真正的问题是怎么分配：</p>
+<table>
+  <tr><th></th><th class="n">N<sub>opt</sub> ∝ C<sup>a</sup></th><th class="n">D<sub>opt</sub> ∝ C<sup>b</sup></th><th>每参数 token 数</th></tr>
+  <tr><td>Kaplan 2020</td><td class="n">0.73</td><td class="n">0.27</td><td>随算力增加而减少（GPT-3 约 1.7）</td></tr>
+  <tr><td>Chinchilla 2022</td><td class="n">≈ 0.50</td><td class="n">≈ 0.50</td><td>恒定约 20</td></tr>
+</table>
+<p>Kaplan 为什么错了？原因全是实验细节：<strong>学习率调度没有随训练长度调整</strong>（Chinchilla §2）；<strong>只算了非 embedding 参数，而且实验规模太小</strong>（Pearce &amp; Song 2024）；<strong>最后一层的算力、warmup 长度、优化器超参没有随规模调整</strong>（Porian et al. 2024，修正后在 Kaplan 自己的数据上复现出了 Chinchilla 的结论）。这说明<em>幂律的形状很稳定，但系数对实验流程非常敏感</em>。</p>
+
+<p>从历史贡献看（Ho et al. 2024，Epoch AI，统计了 200 多个语言模型）：</p>
+<div class="tiles">
+  <div class="tile"><div class="lab">同等性能所需算力减半周期</div><div class="val">≈ 8 个月</div><div class="sub">95% 置信区间 5–14 个月，比摩尔定律更快</div></div>
+  <div class="tile"><div class="lab">2014–2023 有效算力增长</div><div class="val">≈ 220 亿倍</div><div class="sub">物理算力约 100 万倍 × 算法进步约 2.2 万倍</div></div>
+  <div class="tile"><div class="lab">物理算力的贡献（对数尺度）</div><div class="val">略少于 ⅔</div><div class="sub">剩下约 ⅓ 来自算法，其中混着数据质量的改进</div></div>
+</div>
+<p>所以算力确实是大头，但不是绝大多数。另外约三分之一的进步藏在常数里，数据质量就是其中一个从没被单独计量的部分。</p>
+
+<!-- ========================= PART II ========================= -->
+<div class="part">Part II · 深入：数据质量如何改变斜率</div>
+
+<h2 id="s4"><span class="num">4</span>为什么斜率才重要</h2>
+<p>在 log-log 坐标上，可约 loss（总 loss 减去理论下限）可以写成 <code>k · C<sup>−s</sup></code>。任何一项改进，要么改变 k（<strong>截距</strong>，直线整体平移），要么改变 s（<strong>斜率</strong>，直线的倾角）。两者在小规模时很难区分，但在大规模时差别非常大：</p>
+
+<figure>
+  <div class="ft">截距改进是固定倍数，斜率改进会随规模越滚越大</div>
+  <div class="fs"><span class="tag derive">推演</span>基线用 Chinchilla 原始拟合参数（α=0.34，β=0.28，算力指数 0.154）。"截距改进"相当于固定 3 倍算力；"斜率改进"把数据指数 β 从 0.28 提到 0.34，算力指数从 0.154 变成 0.170。纵轴是可约 loss，以 10¹⁸ FLOPs 处的基线为 1。</div>
+  <div class="legend" id="lg1"></div>
+  <div class="chart" id="c1"></div>
+  <details class="tbl" id="t1"><summary>查看数据表</summary></details>
+</figure>
+<div class="tiles" id="tiles1"></div>
+<p>这里的关键是，截距改进（换架构、调超参、一次性清洗数据）提供的收益是<strong>一个常数</strong>，模型做得再大也还是 3 倍。斜率改进在小规模时几乎看不出来，甚至会落后，但它会一直累积。<strong>如果数据质量能改变斜率，它的价值会随着行业的规模化不断放大。</strong></p>
+
+<h2 id="s5"><span class="num">5</span>核心视角：数据的"有效兑换率"</h2>
+<p>判断一种数据改进会不会改变斜率，有一个很简单的数学判据。设 Chinchilla 形式里的数据项为 <code>B / D<sup>β</sup></code>。如果某种改进让每个 token 的价值变成 c 倍，也就是有效数据量 D<sub>eff</sub> = c·D，那么：</p>
+<div class="formula">B / (c·D)<sup>β</sup> = (B / c<sup>β</sup>) / D<sup>β</sup>　→　<strong>只改系数，斜率 β 不变</strong></div>
+<p>只有当有效兑换率<strong>本身随规模变化</strong>，也就是 D<sub>eff</sub> = c·D<sup>κ</sup> 且 κ ≠ 1 时，斜率才会变成 κβ：</p>
+<div class="formula">D<sub>eff</sub> ∝ D<sup>κ</sup>　⟹　数据项 ∝ D<sup>−κβ</sup>　·　κ &gt; 1 斜率变陡，κ &lt; 1 斜率变缓</div>
+<div class="callout">
+  <h4>这个判据给出的分类 <span class="tag derive">推演</span></h4>
+  <ul>
+    <li><strong>只改截距：</strong>固定比例的噪声、固定标准的过滤、更好的分词。这些改进都让每个 token 的价值变成固定的 c 倍。</li>
+    <li><strong>让斜率变陡（κ &gt; 1）：</strong>数据池越大，挑得越狠（Sorscher）；规模越大，越能把稀有的技能补足（第 8 节）。数据越多，每个 token 平均越值钱。</li>
+    <li><strong>让斜率变缓（κ &lt; 1）：</strong>重复、模板化的合成数据、回译。数据越多，新增的信息越少，相当于分布在收缩。</li>
+  </ul>
+</div>
+<p>下面每一节都用这个视角来看。</p>
+
+<h2 id="s6"><span class="num">6</span>先摆反面证据：多数"质量"只改截距</h2>
+<p>为了诚实，先看不支持"质量改变斜率"的证据。这些证据很扎实。</p>
+<p><span class="tag paper">论文结论</span><strong>Hestness et al. 2017：</strong>"更好的架构和优化器可以改善幂律的截距，但不能改善指数。同一领域的模型表现出相同的学习曲线陡峭度。"他们测到的指数是<strong>领域的属性</strong>：</p>
+<table>
+  <tr><th>领域（Hestness 2017）</th><th class="n">泛化误差指数 β<sub>g</sub></th></tr>
+  <tr><td>词级语言模型</td><td class="n">−0.066</td></tr>
+  <tr><td>字符级语言模型</td><td class="n">−0.094</td></tr>
+  <tr><td>机器翻译</td><td class="n">−0.128</td></tr>
+  <tr><td>语音识别</td><td class="n">−0.299</td></tr>
+  <tr><td>图像分类（top-1）</td><td class="n">−0.309</td></tr>
+</table>
+<p><span class="tag paper">论文结论</span><strong>Bansal et al. 2022（机器翻译）：</strong>系统地改变架构、过滤数据、加入独立同分布的合成噪声，"数据缩放指数受到的影响都很小，说明略差的架构或训练数据可以靠增加数据量来弥补"。<strong>唯一的例外是回译数据，它会显著拉低指数。</strong></p>
+<p><span class="tag paper">论文结论</span><strong>Kaplan 2020 §3.2.2：</strong>迁移到其他文本分布时，loss 的变化相当于<strong>一个常数偏移</strong>，斜率基本相同。</p>
+<p>这些结论和第 5 节的判据完全一致：随机噪声相当于把每个 token 的价值打一个固定折扣，所以只平移直线。<strong>大部分"把数据洗干净"的工作，收益都是一次性的。</strong>问题在于，什么样的数据差异不只是折扣？Bansal 的回译例外就是第一条线索。</p>
+
+<h2 id="s7"><span class="num">7</span>斜率从哪里来：理论视角</h2>
+<p>如果架构改变不了斜率，那斜率是由什么决定的？几条独立的理论线索指向同一个答案：<strong>数据本身的统计结构</strong>。</p>
+<div class="grid2">
+  <div class="card"><div class="k">数据流形的维度</div><p><span class="tag paper">论文结论</span>Sharma &amp; Kaplan 2020：神经网络在做内在维度为 d 的数据流形上的回归，因此 <strong>α ≈ 4/d</strong>。他们独立测量了 d，验证了这个预测。数据的结构越规整、内在维度越低，曲线就越陡。</p></div>
+  <div class="card"><div class="k">技能 quanta 与 Zipf 分布</div><p><span class="tag paper">论文结论</span>Michaud et al. 2023：能力由离散的 quanta（最小的技能单元）组成，它们在数据中的使用频率 p<sub>k</sub> ∝ k<sup>−(α+1)</sup>。模型按频率从高到低依次学会它们，于是 <strong>L(N) ∝ N<sup>−α</sup>，L(D) ∝ D<sup>−α/(α+1)</sup></strong>。</p></div>
+  <div class="card"><div class="k">学习曲线理论</div><p><span class="tag paper">论文结论</span>Hutter 2021：如果特征的出现频率服从 Zipf 分布，学习曲线就自然是幂律，指数由 Zipf 分布的指数决定。</p></div>
+  <div class="card"><div class="k">两种机制</div><p><span class="tag paper">论文结论</span>Bahri et al. 2021 区分了两种情况：variance-limited（指数为 1，受采样噪声主导）和 resolution-limited（指数由数据流形决定）。大模型实际所处的是后者。</p></div>
+</div>
+<p>它们的共同点是：<strong>幂律是数据统计结构的投影</strong>。网络只是一个足够灵活的拟合器，斜率在数据里。Dario 在公开访谈中对幂律的直觉解释（"语言中的模式呈长尾分布，模型越大能抓住越多稀有的模式"）说的也是这件事。</p>
+
+<h2 id="s8"><span class="num">8</span>机制一：重塑频率分布</h2>
+<p>Michaud 的模型默认<strong>训练分布等于测试分布</strong>。但数据工程做的事，恰恰是让训练分布偏离网页的自然分布：上采样代码、数学、教科书，下采样重复的新闻和模板页面。把训练分布和测试分布拆开，就能直接算出数据配方怎么改变斜率。</p>
+<div class="callout">
+  <h4>推导 <span class="tag paper">前人结论</span></h4>
+  <p style="font-size:14px;color:var(--ink-2)">这个公式我们是独立推出的，之后核实发现 Dohmatob et al. 2024《A Tale of Tails》推论 2.3 已经发表过同一结果（他们从合成数据导致"尾部变窄"的角度提出）。我们的新内容是下面的交叉点、上限与封顶分析。</p>
+  <p>测试时第 k 个技能的出现频率是 p<sub>k</sub> ∝ k<sup>−(α+1)</sup>，这由任务决定。训练数据中它的频率是 q<sub>k</sub> ∝ k<sup>−(γ+1)</sup>，这由你的数据配方决定。按照 Michaud 的假设，一个技能在训练中被看到 τ 次就学会了，所以学会的技能数是 n ∝ D<sup>1/(γ+1)</sup>。测试 loss 等于没学会的技能的频率之和，约为 n<sup>−α</sup>。因此：</p>
+  <div class="formula" style="margin-bottom:6px">L<sub>test</sub>(D) ∝ D<sup>−α/(1+γ)</sup>　·　自然配比 γ = α 时就是 Michaud 的原式 D<sup>−α/(1+α)</sup></div>
+  <p style="margin-bottom:0">用第 5 节的语言说，有效兑换率的指数 κ = (1+α)/(1+γ)。<strong>训练分布比自然分布更平（γ &lt; α），斜率就更陡</strong>；最平的极限 γ → 0 时，数据侧的斜率会逼近参数侧的斜率 α。反过来，训练分布更集中（γ &gt; α），比如大量重复、模板化合成数据、回译，斜率就更缓。</p>
+</div>
+
+<figure>
+  <div class="ft">交互：调整训练分布的长尾指数 γ，观察斜率与代价</div>
+  <div class="fs"><span class="tag derive">推演</span><span class="tag demo">示意</span>测试分布指数取 α = 0.3，学会一个技能需要 τ = 100 次曝光。横轴是训练样本数，纵轴是测试 loss（未学会技能的频率之和，起点为 1）。</div>
+  <div class="ctrl">
+    <label for="gam">训练分布指数 γ</label>
+    <input type="range" id="gam" min="0.02" max="1" step="0.02" value="0.10" aria-describedby="gamhint">
+    <output id="gamv">0.10</output>
+    <span id="gamhint" style="font-size:12.5px;color:var(--muted)">γ &lt; 0.3 比自然分布更平；γ &gt; 0.3 更集中</span>
+  </div>
+  <div class="readout" id="ro2"></div>
+  <div class="legend" id="lg2"></div>
+  <div class="chart" id="c2"></div>
+  <details class="tbl" id="t2"><summary>查看数据表</summary></details>
+</figure>
+<p>拖动滑块会看到一个反直觉、但和多篇论文吻合的现象：<strong>更平的配方在小数据量时反而更差</strong>，因为高频的基础技能被稀释了，要更晚才能学会。它会在某个交叉点之后反超，然后一直领先下去。γ 越小，斜率越陡，交叉点也越晚。这意味着：</p>
+<ul>
+  <li><strong>最优数据配方随规模变化</strong>，不存在一个与规模无关的"最好配方"。Sorscher 的"数据少时留简单样本，数据多时留困难样本"和 Goyal 的"数据筛选不能与算力无关"，都是同一个现象（第 11、12 节）。</li>
+  <li><strong>在理论模型里，数据侧斜率的上限是 α。</strong>无论怎么调配方，数据侧的斜率都超不过技能频率指数 α。要突破这个上限，就得改变"可学习结构"本身（第 11 节），而不只是重新加权。注意：这里的 α 是技能频率指数，它是否等于大模型拟合出的参数指数，公开数据有矛盾（第 10 节）。</li>
+  <li><strong>让分布更集中会让斜率变缓</strong>，这和以下实证吻合：Bansal 发现回译拉低指数；Hernandez 2022 发现把 0.1% 的数据重复 100 次，800M 模型就退化到 400M 的水平；Shumailov 发现递归训练合成数据时，分布的尾部最先消失。</li>
+</ul>
+
+<h2 id="s9"><span class="num">9</span>机制二：质量是相对任务而言的</h2>
+<p>第 8 节的推导里有一个容易忽略的前提：斜率取决于训练分布 q 和<strong>目标分布 p 之间的关系</strong>。如果这是对的，同一对数据集在不同任务上应该呈现<strong>相反的斜率优势</strong>。Cherti et al. 2023 在 CLIP 上恰好测到了这一点：</p>
+<figure>
+  <div class="ft">同样两份数据，在不同任务上谁的斜率更陡并不一样</div>
+  <div class="fs"><span class="tag paper">论文结论</span>Cherti et al. 2023（OpenCLIP 可复现缩放律），在计算量-性能帕累托前沿上拟合的幂律指数绝对值（越大越陡）。WIT-400M 是 OpenAI 的私有数据，LAION 是公开网页抓取的数据。</div>
+  <div class="legend" id="lg3"></div>
+  <div class="chart" id="c3"></div>
+  <details class="tbl" id="t3"><summary>查看数据表</summary></details>
+</figure>
+<p>WIT 在 ImageNet 分类和鲁棒性上斜率更陡（0.16 对 0.11，0.24 对 0.13），LAION 在图文检索上斜率更陡（0.08 对 0.05，0.19 对 0.10）。<strong>斜率不是数据集的绝对属性，而是"训练分布 ↔ 目标任务"的相对属性。</strong>Isik et al. 2024 在语言模型上也发现，当预训练分布和下游任务对齐得不够时，增加预训练数据甚至会让下游表现波动或变差。</p>
+<p>这意味着"数据质量"不应该被定义成一个与任务无关的分数（比如"像不像维基百科"），而应该是<strong>相对于你关心的能力分布的覆盖结构</strong>。</p>
+
+<h2 id="s10"><span class="num">10</span>机制三：数据指数怎样传导到算力斜率</h2>
+<p>前面讲的都是数据轴上的斜率。我们最终关心的是算力轴上的斜率。从 Chinchilla 的形式 <code>L = E + A/N<sup>α</sup> + B/D<sup>β</sup></code> 和 C = 6ND 出发，求最优分配可得：</p>
+<div class="formula">N<sub>opt</sub> ∝ C<sup>β/(α+β)</sup>　　D<sub>opt</sub> ∝ C<sup>α/(α+β)</sup>　　L − E ∝ C<sup>−αβ/(α+β)</sup></div>
+<p>代入 Chinchilla 的 α = 0.34、β = 0.28，得到 a = 0.45、b = 0.55，和论文的拟合一致。算力斜率 αβ/(α+β) 总是小于 α 和 β 中较小的那个，也就是说，它<strong>受下降较慢的那个指数拖累</strong>。</p>
+<figure>
+  <div class="ft">算力斜率随数据指数 β 变化（α 固定为 0.34）</div>
+  <div class="fs"><span class="tag derive">推演</span>由 Chinchilla 函数形式解析推出。β 越接近并超过 α，算力斜率越高，但永远到不了 α。</div>
+  <div class="chart" id="c4"></div>
+  <details class="tbl" id="t4"><summary>查看数据表</summary></details>
+</figure>
+<p>对两个指数分别求偏导，两者的杠杆之比<strong>恰好是 (α/β)²</strong>。下面这张换算表只依赖 Chinchilla 公式和公开拟合，不依赖理论模型：<span class="tag derive">推演</span></p>
+<table>
+  <tr><th>拟合</th><th class="n">(α, β)</th><th class="n">算力指数</th><th>下降较慢的指数</th><th class="n">(α/β)²</th><th class="n">β +0.01</th><th class="n">α +0.01</th></tr>
+  <tr><td>Chinchilla 原始拟合</td><td class="n">(0.340, 0.280)</td><td class="n">0.154</td><td>β（数据）</td><td class="n">1.47</td><td class="n">1.43×</td><td class="n">1.28×</td></tr>
+  <tr><td>Besiroglu 修正拟合</td><td class="n">(0.348, 0.366)</td><td class="n">0.178</td><td>α（参数）</td><td class="n">0.90</td><td class="n">1.28×</td><td class="n">1.31×</td></tr>
+</table>
+<p style="font-size:13.5px;color:var(--ink-2)">后两列：指数提高 0.01 后，在 10¹⁸ 到 10²⁶ FLOPs 之间累积出的等效算力倍数。</p>
+<p>由此得出三条结论：</p>
+<ol>
+  <li><strong>两组拟合下，任一指数每提高 0.01，都约等于 1.3 到 1.4 倍算力</strong>，而且可以叠加：提高 0.05 约等于 3.4 到 6 倍。</li>
+  <li><strong>固定比例的过滤在任何规模下都只值一个固定倍数</strong>，任何斜率改进迟早会超过它。按原始拟合，β 从 0.28 提到 0.34，会在约 3×10²² FLOPs 处超过"固定 3 倍"的截距改进，到 10²⁶ FLOPs 时值 7.2 倍算力。这个交叉发生在大多数数据消融实验的规模之上，所以小规模实验会系统性地低估改变斜率的做法。</li>
+  <li><strong>该改进哪个指数，取决于拟合</strong>：原始拟合下是 β（杠杆 1.47），修正拟合下是 α（0.90），而且修正拟合中两个指数只差 0.018。<strong>所以"改进数据比扩大模型回报更高"这个判断，在 Chinchilla 数据上没有可靠依据，必须用自己的训练流程实测。</strong>注意，这里比较的只是两项 loss 下降的快慢，和"高质量数据会不会用完"（数据墙）是两回事。</li>
+</ol>
+
+<h4>DeepSeek 的实测，反推出来就是 β 的变化</h4>
+<p><span class="tag paper">论文结论</span>DeepSeek LLM（2024）表 4 用三份质量递增的数据拟合了最优分配指数，并给出结论："数据质量越高，增加的算力越应该分给模型。"由 a = β/(α+β) 可以反推 β/α = a/(1−a)：</p>
+<figure>
+  <div class="ft">数据质量越高，隐含的 β/α 越大</div>
+  <div class="fs"><span class="tag derive">推演</span>由 DeepSeek LLM 表 4 的模型分配指数 a（0.450 → 0.524 → 0.578）换算。数据按论文给出的质量顺序从低到高排列。</div>
+  <div class="chart" id="c5"></div>
+  <details class="tbl" id="t5"><summary>查看数据表</summary></details>
+</figure>
+<p>β/α 从 0.82 升到 1.37，意思是数据越好，<strong>数据项随 token 数下降得越快</strong>，所以需要的 token 更少，算力就转向模型。这是"质量改变斜率"在大语言模型上最直接的证据之一。DeepSeek 自己也提出，可以反过来<strong>用最优分配比例来评估数据质量</strong>。（需要注意：这只是三个数据点，而且没有公开各自的 α、β。）</p>
+
+<h2 id="s11"><span class="num">11</span>机制四：自适应选择，从幂律到指数</h2>
+<p>前面几种机制都只是在幂律家族内部调整指数。Sorscher et al. 2022（NeurIPS 最佳论文）给出了一个更激进的结果：</p>
+<p><span class="tag paper">论文结论</span>如果有一个好的样本难度指标，并且<strong>剪枝比例随原始数据量增加</strong>，那么误差随保留下来的数据量可以呈<strong>指数</strong>下降，而不是幂律。这在 teacher-student 感知机的理论中成立，在 CIFAR-10、SVHN、ImageNet 上也观察到了迹象。</p>
+<p>为什么能做到？随机采样时，新样本和已有样本越来越冗余，每个样本带来的信息越来越少，于是得到幂律。如果每一步都挑"当前最有信息量"的样本，并且数据池足够大，让你能挑得越来越狠，每个保留样本的信息量就能维持住。用第 5 节的话说，这是 κ 随规模持续增长。</p>
+<div class="callout">
+  <h4>四个条件，也就是四个难点</h4>
+  <ol>
+    <li><strong>数据池要远大于保留的数据</strong>：用规模换效率，数据池本身也得跟着扩大。</li>
+    <li><strong>难度指标要足够好</strong>：指标不完美时，指数优势最终会退化回幂律。他们在 ImageNet 上测了 10 种指标，大多数表现不佳，表现好的又都很耗算力。</li>
+    <li><strong>策略要随规模反转</strong>：数据少时留简单样本，数据多时留困难样本。这和第 8 节的交叉现象是同一件事。</li>
+    <li><strong>语言模型上的证据很有限</strong>：原文主要是视觉实验。SemDeDup（2023）在 LAION 上去掉 50% 的语义重复数据，性能几乎不变，这更像截距加效率的改进。</li>
+  </ol>
+</div>
+
+<h2 id="s12"><span class="num">12</span>机制五：重复会让斜率衰减</h2>
+<p>高质量数据总是稀缺的。真正训练时，好数据会被重复多次，而重复本身会改变斜率。</p>
+<p><span class="tag paper">论文结论</span>Goyal et al. 2024 把每个数据池的幂律指数 b 直接定义为这个数据池的<strong>效用</strong>，并引用 Cherti 的发现说明 OpenAI 过滤过的数据指数更好。他们假设<strong>效用随重复次数指数衰减</strong>：</p>
+<div class="formula">b<sub>k+1</sub> = b · (½)<sup>k/τ</sup>　　τ 是这个数据池的效用"半衰期"</div>
+<figure>
+  <div class="ft">每多重复一次，数据池的边际效用就降一档，最优的数据池会随预算更替</div>
+  <div class="fs"><span class="tag demo">示意</span>按 Goyal 2024 的衰减模型绘制。参数为示意值：高质量池 b=1.0、τ=2；中等池 b=0.6、τ=4；低质量池 b=0.35、τ=8。</div>
+  <div class="legend" id="lg6"></div>
+  <div class="chart" id="c6"></div>
+  <details class="tbl" id="t6"><summary>查看数据表</summary></details>
+</figure>
+<p>大语言模型上的对应证据：Muennighoff et al. 2023 发现，重复 4 个 epoch 以内几乎和新数据一样好，到了约 40 个 epoch，再加算力基本就没用了。Hernandez et al. 2022 发现，即便只有 0.1% 的数据被重复 100 次，也会造成不成比例的损伤，还会破坏 induction head 等内部机制。<strong>等到数据墙真的到来（Villalobos 估计在 2026 到 2032 年之间），重复带来的斜率衰减会成为主导因素。</strong></p>
+
+<h2 id="s13"><span class="num">13</span>四个测量陷阱</h2>
+<div class="grid2">
+  <div class="card"><div class="k">① 用自己的验证集衡量自己</div><p>清洗训练数据时，同分布的验证集和不可约 loss E 也一起变了。干净数据上的 loss 更低，并不代表模型更强。<strong>研究数据质量的斜率，必须用一套固定的外部评测。</strong></p></div>
+  <div class="card"><div class="k">② loss 的斜率不等于能力的斜率</div><p>Kaplan §8 自己就警告过。Wei 2022 提出了"涌现能力"，Schaeffer 2023 指出其中很多是不连续的评估指标造成的假象。Isik 2024 发现下游表现可能和上游 loss 走势不一致。</p></div>
+  <div class="card"><div class="k">③ 小规模拟合很脆弱</div><p>Kaplan 到 Chinchilla 的反转、Besiroglu 2024 复现 Chinchilla 时发现原拟合有问题，都说明了这一点。0.02 的指数差要跨好几个数量级才能可靠地测出来，<strong>每个规模都必须单独调好超参。</strong></p></div>
+  <div class="card"><div class="k">④ 不可约 loss 占了大头</div><p>Chinchilla 拟合的 E = 1.69，在 Chinchilla 自己的配置下约占总 loss 的 87%。E 本身就是数据的属性，噪声越多 E 越高。比较不同数据配方时，要把 E 和斜率分开拟合。</p></div>
+</div>
+
+<h2 id="s14"><span class="num">14</span>证据矩阵</h2>
+<table>
+  <tr><th>干预</th><th>截距</th><th>斜率</th><th>主要来源</th><th>证据强度</th></tr>
+  <tr><td>架构、优化器的常规改进</td><td class="yes">改善</td><td class="no">基本不变</td><td>Hestness 2017, Bansal 2022（Tay 2022 发现部分架构例外）</td><td>强</td></tr>
+  <tr><td>独立同分布噪声、常规过滤</td><td class="yes">改善</td><td class="no">基本不变</td><td>Bansal 2022</td><td>强（机器翻译）</td></tr>
+  <tr><td>换数据来源和分布</td><td class="yes">改变</td><td class="yes">改变，且因任务而异</td><td>Cherti 2023, DeepSeek 2024</td><td>中强</td></tr>
+  <tr><td>提高数据质量（大语言模型）</td><td class="yes">改善</td><td class="yes">β/α 上升</td><td>DeepSeek 2024</td><td>中（3 个点）</td></tr>
+  <tr><td>回译、模板化合成数据</td><td>—</td><td class="yes">变差</td><td>Bansal 2022, Shumailov 2023</td><td>中强</td></tr>
+  <tr><td>随规模自适应的剪枝</td><td>—</td><td class="yes">可达指数级</td><td>Sorscher 2022</td><td>理论强，大语言模型上弱</td></tr>
+  <tr><td>多轮重复</td><td>—</td><td class="yes">随轮数衰减</td><td>Goyal 2024, Muennighoff 2023, Hernandez 2022</td><td>强</td></tr>
+  <tr><td>"教科书级"数据</td><td class="yes">大幅改善</td><td class="no">未证实</td><td>Gunasekar 2023 (phi-1)</td><td>中（领域窄）</td></tr>
+  <tr><td>按技能频率重新加权</td><td>早期变差</td><td class="yes">理论上变陡，上限为技能频率指数 α</td><td>Dohmatob 2024（指数公式）；交叉点与上限为本文推演；小规模神经网络实验已验证排序</td><td>中（玩具任务）</td></tr>
+</table>
+
+<h2 id="s15"><span class="num">15</span>可以怎么做</h2>
+<ol>
+  <li><strong>把"有效兑换率指数 κ"当作数据质量的定义。</strong>不要给数据打一个静态的分数，而是在固定的外部评测上，用一组嵌套的数据子集训练小模型，测出 β（或 κ）。β 比 loss 更能说明一份数据的长期价值。</li>
+  <li><strong>让数据配方随规模变化。</strong>第 8、11、12 节都说明最优配方会随规模反转。预训练的数据配比应该是算力预算的函数，而不是一个常量。</li>
+  <li><strong>补齐长尾，而不只是删掉垃圾。</strong>删垃圾主要改截距。真正能改斜率的，是让稀有但重要的技能在训练分布里出现得更多（γ &lt; α）。代价是早期变慢，所以更适合大规模训练。</li>
+  <li><strong>警惕分布收缩。</strong>合成数据和重复采样的风险不只是平均质量下降，更在于尾部消失、γ 变大，斜率会悄悄变缓。评估合成数据时，要测它的斜率，而不只是测单点效果。</li>
+  <li><strong>按"每 0.01 指数约等于 1.3 到 1.4 倍算力"来给改进定价。</strong>一个能把某个指数提高 0.01 的改进，价值大约相当于在 8 个数量级上多 30% 到 40% 的算力。至于改哪个指数，先用自己的训练流程测出哪个下降得更慢：两组 Chinchilla 拟合在这一点上结论相反，不能直接套用。</li>
+  <li><strong>用最优分配比例反推数据质量。</strong>沿用 DeepSeek 的思路：同一套训练流程下，最优分配指数 a 越高，说明 β/α 越高，数据就越好。这是一个不依赖人工打分的质量指标。</li>
+</ol>
+<p>Kaplan 在原文结尾说，希望找到这些"热力学"规律背后的"统计力学"。现在看来，这套统计力学的很大一部分就是<strong>数据里模式的频率结构</strong>。原文没有把数据质量写进公式，是因为它被冻结成了常数，而它恰恰是最有可能改变斜率的那个变量。</p>
+
+<!-- ========================= APPENDIX ========================= -->
+<h2 id="s16"><span class="num">附</span>论文清单</h2>
+<p style="font-size:14px;color:var(--ink-2)">40 篇论文均已下载到 <code>papers/</code>，纯文本在 <code>text/</code>，可以直接用 grep 搜索。</p>
+<div class="papers">
+  <div class="g"><b>00 · 起源</b>
+    <div>Amodei 2015 · Deep Speech 2 <code>1512.02595</code></div>
+    <div>Hestness 2017 · Deep Learning Scaling is Predictable <code>1712.00409</code></div>
+    <div>Rosenfeld 2019 · Constructive Prediction of Generalization Error <code>1909.12673</code></div></div>
+  <div class="g"><b>01 · 原文</b>
+    <div><strong>Kaplan 2020 · Scaling Laws for Neural LMs</strong> <code>2001.08361</code></div>
+    <div>Brown 2020 · GPT-3 <code>2005.14165</code></div>
+    <div>Henighan 2020 · Autoregressive Generative Modeling <code>2010.14701</code></div>
+    <div>Hernandez 2021 · Scaling Laws for Transfer <code>2102.01293</code></div></div>
+  <div class="g"><b>02 · Chinchilla 与修正</b>
+    <div><strong>Hoffmann 2022 · Chinchilla</strong> <code>2203.15556</code></div>
+    <div>Besiroglu 2024 · Chinchilla Replication <code>2404.10102</code></div>
+    <div>Pearce &amp; Song 2024 · Reconciling Kaplan &amp; Chinchilla <code>2406.12907</code></div>
+    <div>Porian 2024 · Resolving Discrepancies <code>2406.19146</code></div>
+    <div>Sardana 2023 · Beyond Chinchilla-Optimal <code>2401.00448</code></div>
+    <div>Gadre 2024 · Over-training &amp; Downstream <code>2403.08540</code></div></div>
+  <div class="g"><b>03 · 理论解释</b>
+    <div><strong>Sharma &amp; Kaplan 2020 · Data Manifold Dimension</strong> <code>2004.10802</code></div>
+    <div>Bahri 2021 · Explaining Neural Scaling Laws <code>2102.06701</code></div>
+    <div>Hutter 2021 · Learning Curve Theory <code>2102.04074</code></div>
+    <div><strong>Michaud 2023 · Quantization Model</strong> <code>2303.13506</code></div></div>
+  <div class="g"><b>04 · 数据质量</b>
+    <div><strong>Sorscher 2022 · Beyond Neural Scaling Laws</strong> <code>2206.14486</code></div>
+    <div><strong>Bansal 2022 · Data Scaling in NMT: Noise &amp; Architecture</strong> <code>2202.01994</code></div>
+    <div><strong>Cherti 2023 · Reproducible Scaling Laws (CLIP)</strong> <code>2212.07143</code></div>
+    <div>Hernandez 2022 · Repeated Data <code>2205.10487</code></div>
+    <div>Muennighoff 2023 · Data-Constrained LMs <code>2305.16264</code></div>
+    <div>Gunasekar 2023 · Textbooks Are All You Need <code>2306.11644</code></div>
+    <div><strong>DeepSeek 2024 · DeepSeek LLM</strong> <code>2401.02954</code></div>
+    <div><strong>Goyal 2024 · Scaling Laws for Data Filtering</strong> <code>2404.07177</code></div>
+    <div>Isik 2024 · Downstream Scaling &amp; Alignment <code>2402.04177</code></div>
+    <div>Ye 2024 · Data Mixing Laws <code>2403.16952</code></div>
+    <div>Abbas 2023 · SemDeDup <code>2303.09540</code></div>
+    <div>Gadre 2023 · DataComp <code>2304.14108</code></div>
+    <div>Penedo 2024 · FineWeb <code>2406.17557</code></div>
+    <div>Villalobos 2022 · Will We Run Out of Data? <code>2211.04325</code></div>
+    <div>Shumailov 2023 · Curse of Recursion <code>2305.17493</code></div></div>
+  <div class="g"><b>05 · 算法与架构</b>
+    <div>Hernandez &amp; Brown 2020 · Algorithmic Efficiency <code>2005.04305</code></div>
+    <div><strong>Ho 2024 · Algorithmic Progress in LMs</strong> <code>2403.05812</code></div>
+    <div>Tay 2022 · Scaling Laws vs Architectures <code>2207.10551</code></div>
+    <div>Kumar 2024 · Scaling Laws for Precision <code>2411.04330</code></div></div>
+  <div class="g"><b>06 · 涌现与下游</b>
+    <div>Wei 2022 · Emergent Abilities <code>2206.07682</code></div>
+    <div>Schaeffer 2023 · Emergent Abilities a Mirage? <code>2304.15004</code></div>
+    <div>Ruan 2024 · Observational Scaling Laws <code>2405.10938</code></div></div>
+  <div class="g"><b>07 · 推理算力</b>
+    <div>Snell 2024 · Scaling Test-Time Compute <code>2408.03314</code></div></div>
+</div>
+
+<footer>
+标注为"推演"的内容是基于论文模型的数学推导，不代表原论文作者的结论；标注为"示意"的图表参数只用于说明机制。所有"论文结论"都已对照原文本核对过。Dario Amodei 的相关观点来自其公开访谈，未出现在上述论文中。
+</footer>
+</main>
+</div>
+
+<script>
+(function(){
+"use strict";
+const NS = "http://www.w3.org/2000/svg";
+const SUP = {"-":"⁻","0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹"};
+const pow10 = n => "10" + String(n).split("").map(c => SUP[c]).join("");
+function sci(x){ if(!isFinite(x)||x<=0) return String(x); const e=Math.floor(Math.log10(x)); const m=x/Math.pow(10,e); const ms=m.toFixed(1).replace(/\.0$/,""); return ms==="1" ? pow10(e) : ms+"×"+pow10(e); }
+const cv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function E(tag, attrs, parent, text){ const e=document.createElementNS(NS,tag); if(attrs) for(const k in attrs) e.setAttribute(k, attrs[k]); if(text!=null) e.textContent=text; if(parent) parent.appendChild(e); return e; }
+function H(tag, cls, parent, text){ const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; if(parent) parent.appendChild(e); return e; }
+
+function legend(id, items, box){
+  const el=document.getElementById(id); if(!el) return; el.textContent="";
+  items.forEach(it=>{ const s=H("span",null,el); const i=H("i",box?"box":null,s); i.style.background=cv(it.color); s.appendChild(document.createTextNode(it.name)); });
+}
+function table(id, headers, rows){
+  const d=document.getElementById(id); if(!d) return;
+  d.querySelectorAll("table").forEach(t=>t.remove());
+  const t=H("table",null,d); const tr=H("tr",null,t);
+  headers.forEach((h,i)=>{ const th=H("th",i?"n":null,tr,h); });
+  rows.forEach(r=>{ const tr2=H("tr",null,t); r.forEach((c,i)=>H("td",i?"n":null,tr2,c)); });
+}
+
+/* ---------- line chart ---------- */
+function lineChart(host, cfg){
+  host.textContent="";
+  const W=Math.max(320, host.clientWidth||680), Ht=cfg.height||320;
+  const m={t:14, r:cfg.right||24, b:46, l:58};
+  const fx=cfg.xLog? v=>Math.log10(v) : v=>v, fy=cfg.yLog? v=>Math.log10(v) : v=>v;
+  const [x0,x1]=cfg.xDomain.map(fx), [y0,y1]=cfg.yDomain.map(fy);
+  const pw=W-m.l-m.r, ph=Ht-m.t-m.b;
+  const X=v=>m.l+(fx(v)-x0)/(x1-x0)*pw;
+  const Y=v=>m.t+ph-(fy(v)-y0)/(y1-y0)*ph;
+  const svg=E("svg",{viewBox:`0 0 ${W} ${Ht}`, width:W, height:Ht, role:"img", "aria-label":cfg.aria||""}, host);
+  const cid="clip"+Math.random().toString(36).slice(2);
+  const defs=E("defs",null,svg); const cp=E("clipPath",{id:cid},defs); E("rect",{x:m.l,y:m.t-2,width:pw,height:ph+4},cp);
+  const muted=cv("--muted"), grid=cv("--grid"), axis=cv("--axis"), ink2=cv("--ink-2"), surf=cv("--bg");
+  cfg.yTicks.forEach(t=>{ const y=Y(t); E("line",{x1:m.l,x2:W-m.r,y1:y,y2:y,stroke:grid,"stroke-width":1},svg); E("text",{x:m.l-8,y:y+4,"text-anchor":"end","font-size":11.5,fill:muted,"style":"font-variant-numeric:tabular-nums"},svg,cfg.yFmt(t)); });
+  E("line",{x1:m.l,x2:W-m.r,y1:m.t+ph,y2:m.t+ph,stroke:axis,"stroke-width":1},svg);
+  cfg.xTicks.forEach(t=>{ const x=X(t); E("line",{x1:x,x2:x,y1:m.t+ph,y2:m.t+ph+4,stroke:axis},svg); E("text",{x:x,y:m.t+ph+18,"text-anchor":"middle","font-size":11.5,fill:muted},svg,cfg.xFmt(t)); });
+  if(cfg.xLabel) E("text",{x:m.l+pw,y:Ht-4,"text-anchor":"end","font-size":12,fill:ink2},svg,cfg.xLabel);
+  const g=E("g",{"clip-path":`url(#${cid})`},svg);
+  cfg.series.forEach(s=>{
+    const d=s.pts.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join("");
+    E("path",{d, fill:"none", stroke:cv(s.color), "stroke-width":2, "stroke-linejoin":"round","stroke-linecap":"round"}, g);
+  });
+  (cfg.marks||[]).forEach(mk=>{
+    const x=X(mk.x), y=Y(mk.y);
+    E("circle",{cx:x,cy:y,r:4.5,fill:cv(mk.color||"--ink-2"),stroke:surf,"stroke-width":2},svg);
+    const anchor=mk.anchor||"start"; const dx=anchor==="end"?-9:9;
+    E("text",{x:x+dx,y:y+(mk.dy||-8),"text-anchor":anchor,"font-size":12,fill:ink2},svg,mk.label);
+  });
+  // hover layer
+  const xs=cfg.series[0].pts.map(p=>p[0]);
+  const ch=E("line",{y1:m.t,y2:m.t+ph,stroke:axis,"stroke-width":1,opacity:0},svg);
+  const dots=cfg.series.map(s=>E("circle",{r:4.5,fill:cv(s.color),stroke:surf,"stroke-width":2,opacity:0},svg));
+  const tt=H("div","tt",host);
+  const ov=E("rect",{x:m.l,y:m.t,width:pw,height:ph,fill:"transparent",tabindex:0,style:"outline:none;cursor:crosshair","aria-label":(cfg.aria||"")+"，用左右方向键查看数值"},svg);
+  let cur=-1;
+  function show(i){
+    cur=Math.max(0,Math.min(xs.length-1,i)); const xv=xs[cur], x=X(xv);
+    ch.setAttribute("x1",x); ch.setAttribute("x2",x); ch.setAttribute("opacity",1);
+    tt.textContent=""; H("div","hd",tt,cfg.xName+"："+cfg.xFmtTip(xv));
+    const rows=cfg.series.map((s,k)=>({s,k,v:s.pts[cur][1]})).sort((a,b)=>b.v-a.v);
+    cfg.series.forEach((s,k)=>{ const v=s.pts[cur][1]; const y=Y(v); const vis=v>=cfg.yDomain[0]&&v<=cfg.yDomain[1]; dots[k].setAttribute("cx",x); dots[k].setAttribute("cy",y); dots[k].setAttribute("opacity",vis?1:0); });
+    rows.forEach(r=>{ const row=H("div","row",tt); const i=H("i",null,row); i.style.background=cv(r.s.color); H("b",null,row,cfg.yFmtTip(r.v)); H("span",null,row,r.s.name); });
+    tt.style.opacity=1;
+    const tw=tt.offsetWidth, th=tt.offsetHeight;
+    let left=x+14; if(left+tw>W) left=x-14-tw;
+    tt.style.left=left+"px"; tt.style.top=Math.max(0,m.t+8)+"px";
+  }
+  function hide(){ ch.setAttribute("opacity",0); dots.forEach(d=>d.setAttribute("opacity",0)); tt.style.opacity=0; }
+  ov.addEventListener("pointermove",e=>{ const r=svg.getBoundingClientRect(); const px=(e.clientX-r.left)*(W/r.width); const xv=x0+(px-m.l)/pw*(x1-x0); let best=0,bd=1e9; xs.forEach((v,i)=>{ const d=Math.abs(fx(v)-xv); if(d<bd){bd=d;best=i;} }); show(best); });
+  ov.addEventListener("pointerleave",hide);
+  ov.addEventListener("focus",()=>show(cur<0?Math.floor(xs.length/2):cur));
+  ov.addEventListener("blur",hide);
+  ov.addEventListener("keydown",e=>{ if(e.key==="ArrowRight"){show(cur+1);e.preventDefault();} if(e.key==="ArrowLeft"){show(cur-1);e.preventDefault();} });
+}
+
+/* ---------- column chart (grouped) ---------- */
+function colChart(host, cfg){
+  host.textContent="";
+  const W=Math.max(320, host.clientWidth||680), Ht=cfg.height||280;
+  const m={t:22,r:12,b:46,l:48};
+  const pw=W-m.l-m.r, ph=Ht-m.t-m.b;
+  const Y=v=>m.t+ph-v/cfg.yMax*ph;
+  const svg=E("svg",{viewBox:`0 0 ${W} ${Ht}`,width:W,height:Ht,role:"img","aria-label":cfg.aria||""},host);
+  const muted=cv("--muted"), grid=cv("--grid"), axis=cv("--axis"), ink=cv("--ink"), ink2=cv("--ink-2");
+  cfg.yTicks.forEach(t=>{ const y=Y(t); E("line",{x1:m.l,x2:W-m.r,y1:y,y2:y,stroke:grid},svg); E("text",{x:m.l-8,y:y+4,"text-anchor":"end","font-size":11.5,fill:muted,style:"font-variant-numeric:tabular-nums"},svg,cfg.yFmt(t)); });
+  const band=pw/cfg.cats.length, ns=cfg.series.length, bw=Math.min(24,(band*0.6-(ns-1)*2)/ns);
+  const tt=H("div","tt",host);
+  cfg.cats.forEach((c,ci)=>{
+    const gx=m.l+band*ci+band/2-(ns*bw+(ns-1)*2)/2;
+    cfg.series.forEach((s,si)=>{
+      const v=s.vals[ci], x=gx+si*(bw+2), y=Y(v), y0=Y(0), r=Math.min(4,(y0-y)/2);
+      const d=`M${x},${y0}V${y+r}Q${x},${y} ${x+r},${y}H${x+bw-r}Q${x+bw},${y} ${x+bw},${y+r}V${y0}Z`;
+      const p=E("path",{d,fill:cv(s.color)},svg);
+      E("text",{x:x+bw/2,y:y-6,"text-anchor":"middle","font-size":11.5,fill:ink,style:"font-variant-numeric:tabular-nums"},svg,cfg.vFmt(v));
+      const hit=E("rect",{x:x-3,y:m.t,width:bw+6,height:ph,fill:"transparent",tabindex:0,style:"outline:none"},svg);
+      const on=()=>{ p.setAttribute("opacity",.78); tt.textContent=""; H("div","hd",tt,c); const row=H("div","row",tt); const i=H("i",null,row); i.style.background=cv(s.color); H("b",null,row,cfg.vFmt(v)); H("span",null,row,s.name); tt.style.opacity=1; const tw=tt.offsetWidth; let left=x+bw+10; if(left+tw>W) left=x-10-tw; tt.style.left=left+"px"; tt.style.top=Math.max(0,y-10)+"px"; };
+      const off=()=>{ p.setAttribute("opacity",1); tt.style.opacity=0; };
+      hit.addEventListener("pointerenter",on); hit.addEventListener("pointerleave",off); hit.addEventListener("focus",on); hit.addEventListener("blur",off);
+    });
+    const lines=c.split("\n");
+    lines.forEach((ln,li)=>E("text",{x:m.l+band*ci+band/2,y:m.t+ph+18+li*15,"text-anchor":"middle","font-size":12,fill:ink2},svg,ln));
+  });
+  E("line",{x1:m.l,x2:W-m.r,y1:Y(0),y2:Y(0),stroke:axis},svg);
+}
+
+/* ---------- data ---------- */
+const logspace=(a,b,n)=>Array.from({length:n},(_,i)=>Math.pow(10,a+(b-a)*i/(n-1)));
+
+// Chart 1
+const ALPHA=0.34, B0=0.28, B1=0.34;
+const s0=ALPHA*B0/(ALPHA+B0), s1=ALPHA*B1/(ALPHA+B1);
+const C1=logspace(18,26,81);
+const base=C1.map(c=>[c,Math.pow(c/1e18,-s0)]);
+const icpt=C1.map(c=>[c,Math.pow(3*c/1e18,-s0)]);
+const slop=C1.map(c=>[c,Math.pow(c/1e18,-s1)]);
+const cross=1e18*Math.pow(10,Math.log10(3)*s0/(s1-s0));
+const mult26=Math.pow(10,8*s1/s0)/1e8;
+
+// Chart 2 quanta
+function zeta(s){ const N=4000; let sum=0; for(let k=1;k<N;k++) sum+=Math.pow(k,-s); return sum+Math.pow(N,1-s)/(s-1)+0.5*Math.pow(N,-s); }
+const A2=0.3, TAU=100, ZA=zeta(A2+1);
+function qLoss(D,g,zg){ const n=Math.pow(D/(TAU*zg),1/(g+1)); if(n<=1) return 1; return Math.min(1,Math.pow(n,-A2)/(A2*ZA)); }
+const D2=logspace(3,12,91);
+
+function render(){
+  // C1
+  legend("lg1",[{name:"基线（Chinchilla 参数）",color:"--ref"},{name:"截距改进：固定 3 倍算力",color:"--s2"},{name:"斜率改进：β 0.28 → 0.34",color:"--s1"}]);
+  lineChart(document.getElementById("c1"),{
+    series:[{name:"基线",color:"--ref",pts:base},{name:"截距改进 ×3",color:"--s2",pts:icpt},{name:"斜率改进",color:"--s1",pts:slop}],
+    xLog:true,yLog:true,xDomain:[1e18,1e26],yDomain:[0.025,1.1],
+    xTicks:[1e18,1e20,1e22,1e24,1e26],yTicks:[1,0.3,0.1,0.03],
+    xFmt:v=>pow10(Math.round(Math.log10(v))),yFmt:v=>String(v),
+    xFmtTip:v=>sci(v)+" FLOPs",yFmtTip:v=>v.toFixed(3),xName:"训练算力",
+    xLabel:"训练算力（FLOPs，对数）",height:330,
+    marks:[{x:cross,y:Math.pow(cross/1e18,-s1),label:"交叉点 ≈ "+sci(cross)+" FLOPs",color:"--ink-2",dy:30,anchor:"end"}],
+    aria:"截距改进与斜率改进对比折线图"
+  });
+  table("t1",["训练算力 (FLOPs)","基线","截距改进 ×3","斜率改进"],
+    [0,10,20,30,40,50,60,70,80].map(i=>[sci(C1[i]),base[i][1].toFixed(3),icpt[i][1].toFixed(3),slop[i][1].toFixed(3)]));
+  const t1=document.getElementById("tiles1"); t1.textContent="";
+  [["截距改进的等效算力","3×","在任何规模下都是 3 倍"],["斜率改进追上截距改进","≈ "+sci(cross),"FLOPs；在此之前截距改进领先"],["10²⁶ FLOPs 时斜率改进的等效算力","≈ "+mult26.toFixed(0)+"×","并且随规模继续增大"]].forEach(a=>{ const d=H("div","tile",t1); H("div","lab",d,a[0]); H("div","val",d,a[1]); H("div","sub",d,a[2]); });
+
+  // C2
+  drawQuanta();
+
+  // C3 Cherti
+  legend("lg3",[{name:"WIT-400M（OpenAI CLIP）",color:"--s1"},{name:"LAION-400M/2B（OpenCLIP）",color:"--s2"}],true);
+  const cats3=["ImageNet\n零样本分类","ImageNet\n鲁棒性","MS-COCO\n检索","Flickr30K\n检索"];
+  const wit=[0.16,0.24,0.05,0.10], lai=[0.11,0.13,0.08,0.19];
+  colChart(document.getElementById("c3"),{cats:cats3,series:[{name:"WIT-400M",color:"--s1",vals:wit},{name:"LAION",color:"--s2",vals:lai}],yMax:0.27,yTicks:[0,0.1,0.2],yFmt:v=>v.toFixed(1),vFmt:v=>v.toFixed(2),height:290,aria:"Cherti 2023 不同任务上的缩放指数"});
+  table("t3",["任务","WIT-400M |α|","LAION |α|"],cats3.map((c,i)=>[c.replace("\n"," "),wit[i].toFixed(2),lai[i].toFixed(2)]));
+
+  // C4 compute exponent vs beta
+  const bs=Array.from({length:61},(_,i)=>0.1+i*0.01);
+  const ce=bs.map(b=>[b,ALPHA*b/(ALPHA+b)]);
+  lineChart(document.getElementById("c4"),{
+    series:[{name:"算力斜率",color:"--s1",pts:ce}],
+    xLog:false,yLog:false,xDomain:[0.1,0.7],yDomain:[0,0.3],
+    xTicks:[0.1,0.2,0.3,0.4,0.5,0.6,0.7],yTicks:[0,0.1,0.2,0.3],
+    xFmt:v=>v.toFixed(1),yFmt:v=>v.toFixed(1),xFmtTip:v=>"β = "+v.toFixed(2),yFmtTip:v=>v.toFixed(3),xName:"数据指数",
+    xLabel:"数据指数 β",height:290,
+    marks:[{x:0.28,y:ALPHA*0.28/(ALPHA+0.28),label:"Chinchilla β=0.28 → 0.154",dy:-10,anchor:"end"},{x:0.34,y:0.17,label:"β=α → 0.170",dy:22,anchor:"start"}],
+    aria:"算力斜率随数据指数变化"
+  });
+  table("t4",["β","算力斜率 αβ/(α+β)"],[0,10,18,24,30,40,50,60].map(i=>[bs[i].toFixed(2),ce[i][1].toFixed(3)]));
+
+  // C5 DeepSeek
+  const aa=[0.450,0.524,0.578], ratio=aa.map(a=>a/(1-a));
+  const cats5=["DeepSeek\n早期数据","DeepSeek\n当前数据","OpenWebText2"];
+  colChart(document.getElementById("c5"),{cats:cats5,series:[{name:"隐含 β/α",color:"--s1",vals:ratio}],yMax:1.6,yTicks:[0,0.5,1,1.5],yFmt:v=>String(v),vFmt:v=>v.toFixed(2),height:260,aria:"DeepSeek 数据质量与隐含 β/α"});
+  table("t5",["数据","模型分配指数 a","隐含 β/α = a/(1−a)"],cats5.map((c,i)=>[c.replace("\n"," "),aa[i].toFixed(3),ratio[i].toFixed(2)]));
+
+  // C6 Goyal
+  const ks=Array.from({length:101},(_,i)=>i*0.1);
+  const pools=[{name:"高质量池（b=1.0, τ=2）",color:"--s1",b:1,t:2},{name:"中等池（b=0.6, τ=4）",color:"--s2",b:0.6,t:4},{name:"低质量池（b=0.35, τ=8）",color:"--s3",b:0.35,t:8}];
+  pools.forEach(p=>p.pts=ks.map(k=>[k,p.b*Math.pow(0.5,k/p.t)]));
+  legend("lg6",pools);
+  const k12=4*Math.log2(1/0.6), k23=8*Math.log2(0.6/0.35);
+  lineChart(document.getElementById("c6"),{
+    series:pools.map(p=>({name:p.name,color:p.color,pts:p.pts})),
+    xLog:false,yLog:false,xDomain:[0,10],yDomain:[0,1],
+    xTicks:[0,2,4,6,8,10],yTicks:[0,0.25,0.5,0.75,1],
+    xFmt:v=>String(v),yFmt:v=>v.toFixed(2),xFmtTip:v=>"已重复 "+v.toFixed(1)+" 次",yFmtTip:v=>v.toFixed(3),xName:"重复次数",
+    xLabel:"重复次数 k",height:300,
+    marks:[{x:k12,y:0.6*Math.pow(0.5,k12/4),label:"≈ "+k12.toFixed(1)+" 次后中等池反超",dy:-12,anchor:"start"},{x:k23,y:0.35*Math.pow(0.5,k23/8),label:"≈ "+k23.toFixed(1)+" 次后低质量池反超",dy:-12,anchor:"start"}],
+    aria:"数据池效用随重复次数衰减"
+  });
+  table("t6",["重复次数 k"].concat(pools.map(p=>p.name)),[0,10,20,30,40,60,80,100].map(i=>[ks[i].toFixed(0)].concat(pools.map(p=>p.pts[i][1].toFixed(3)))));
+}
+
+function drawQuanta(){
+  const g=parseFloat(document.getElementById("gam").value);
+  document.getElementById("gamv").textContent=g.toFixed(2);
+  const zg=zeta(g+1), zn=zeta(A2+1);
+  const nat=D2.map(D=>[D,qLoss(D,A2,zn)]), sel=D2.map(D=>[D,qLoss(D,g,zg)]);
+  const same=Math.abs(g-A2)<1e-9;
+  legend("lg2",[{name:"自然配比（γ = α = 0.3）",color:"--ref"},{name:"你的配比（γ = "+g.toFixed(2)+"）",color:"--s1"}]);
+  lineChart(document.getElementById("c2"),{
+    series:[{name:"自然配比",color:"--ref",pts:nat},{name:"你的配比",color:"--s1",pts:sel}],
+    xLog:true,yLog:true,xDomain:[1e3,1e12],yDomain:[0.002,1],
+    xTicks:[1e3,1e6,1e9,1e12],yTicks:[1,0.1,0.01],
+    xFmt:v=>pow10(Math.round(Math.log10(v))),yFmt:v=>String(v),
+    xFmtTip:v=>sci(v)+" 样本",yFmtTip:v=>v.toFixed(4),xName:"训练样本",
+    xLabel:"训练样本数（对数）",height:320,aria:"quanta 模型下训练分布对测试 loss 斜率的影响"
+  });
+  // fine crossover scan
+  let cross=null; const fine=logspace(3,14,1101);
+  const better=D=>qLoss(D,g,zg)<qLoss(D,A2,zn);
+  if(!same){ for(let i=1;i<fine.length;i++){ if(better(fine[i])!==better(fine[i-1])){ cross=fine[i]; break; } } }
+  const ro=document.getElementById("ro2"); ro.textContent="";
+  const slope=A2/(1+g), sn=A2/(1+A2);
+  const items=[["数据侧斜率 α/(1+γ)",slope.toFixed(3),"自然配比为 "+sn.toFixed(3)],["相对自然配比",(slope/sn>=1?"+":"")+((slope/sn-1)*100).toFixed(0)+"%",g<A2?"更陡：越往后越领先":(same?"与自然配比相同":"更缓：越往后越落后")]];
+  if(!same) items.push(["交叉点（训练样本）", cross? "≈ "+sci(cross) : "超出范围", g<A2?"在此之前反而落后":"在此之后被反超"]);
+  items.forEach(a=>{ const d=H("div","tile",ro); H("div","lab",d,a[0]); H("div","val",d,a[1]); H("div","sub",d,a[2]); });
+  table("t2",["训练样本","自然配比 loss","你的配比 loss"],[0,10,20,30,40,50,60,70,80,90].map(i=>[sci(D2[i]),nat[i][1].toFixed(4),sel[i][1].toFixed(4)]));
+}
+
+document.getElementById("gam").addEventListener("input",drawQuanta);
+let rt; window.addEventListener("resize",()=>{ clearTimeout(rt); rt=setTimeout(render,150); });
+window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",render);
+render();
+
+/* toc highlight */
+const links=[...document.querySelectorAll("nav.toc a")];
+const map=new Map(links.map(a=>[a.getAttribute("href").slice(1),a]));
+const io=new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.remove("active")); const a=map.get(e.target.id); if(a) a.classList.add("active"); } }); },{rootMargin:"-10% 0px -80% 0px"});
+map.forEach((a,id)=>{ const el=document.getElementById(id); if(el) io.observe(el); });
+})();
+</script>
+</body>
+</html>
