@@ -9,11 +9,12 @@
 - `code/sparse_parity.py`: multitask sparse parity experiment (many MLPs trained in parallel on one GPU). Checkpoints are selected on a validation set; test error is reported at the selected checkpoint, with final-checkpoint and test-selected errors recorded for comparison.
 - `code/make_figures.py`: builds all figures and `results/summary.json`
 - `code/make_bbl.py`: legacy fallback that writes `main.bbl` without BibTeX (superseded; use `bibtex`)
+- `datadecide/`: test of Prediction 6 on public DataDecide perplexities. `PREREGISTRATION.md` (committed before any loss was computed), `analysis.py` (the pre-registered analysis), `selftest.py` (calibration on synthetic losses with the real row structure), `exploratory.py` (floor sensitivity; not pre-registered), `results.json`, `exploratory_floor.json`. The data file is not redistributed; see the commands below.
 - `results/`: raw JSON outputs (`exp_v2.json`: all 205 main and cap-sweep models; `diag_v2_*.json`: width, steps and weight-decay diagnostics; `theory.json`; `summary.json`). `results/archive_v1/` holds superseded first-round runs (test-set checkpoint selection).
 
 ## Reproduce (about 70 minutes on one 8 GB laptop GPU)
 ```bash
-python -m venv .venv && .venv/bin/pip install numpy scipy matplotlib torch
+python -m venv .venv && .venv/bin/pip install numpy scipy matplotlib torch pandas pyarrow
 PY=.venv/bin/python
 $PY code/theory_sim.py results/theory.json                       # CPU, a few minutes
 # main experiment: 5 conditions x 7 sizes x 5 seeds, plus the cap sweep at D=128k (205 models, ~50 min)
@@ -24,6 +25,11 @@ $PY code/sparse_parity.py --out results/diag_v2_width2048.json $DIAG --width 204
 $PY code/sparse_parity.py --out results/diag_v2_steps120k.json $DIAG --steps 120000 --eval_every 4000
 $PY code/sparse_parity.py --out results/diag_v2_wd3e-2.json $DIAG --wd 3e-2
 $PY code/make_figures.py .
+# DataDecide test of Prediction 6 (CPU, about 2 minutes; 2 MB of data from HuggingFace)
+curl -L -o ppl.parquet https://huggingface.co/datasets/allenai/DataDecide-ppl-results/resolve/main/data/train-00000-of-00001.parquet
+$PY datadecide/selftest.py ppl.parquet 8          # calibration on synthetic losses
+$PY datadecide/analysis.py ppl.parquet datadecide/results.json 2000
+$PY datadecide/exploratory.py ppl.parquet datadecide/exploratory_floor.json 500
 ```
 
 ## Compile / preview the PDF

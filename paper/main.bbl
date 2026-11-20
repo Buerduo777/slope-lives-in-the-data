@@ -1,4 +1,4 @@
-\begin{thebibliography}{40}
+\begin{thebibliography}{42}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -212,6 +212,13 @@ Utkarsh Sharma and Jared Kaplan.
 \newblock A neural scaling law from the dimension of the data manifold.
 \newblock \emph{arXiv preprint arXiv:2004.10802}, 2020.
 
+\bibitem[Shukor et~al.(2025)Shukor, Bethune, Busbridge, Grangier, Fini,
+  El-Nouby, and Ablin]{shukor2025scaling}
+Mustafa Shukor, Louis Bethune, Dan Busbridge, David Grangier, Enrico Fini,
+  Alaaeldin El-Nouby, and Pierre Ablin.
+\newblock Scaling laws for optimal data mixtures.
+\newblock \emph{arXiv preprint arXiv:2507.09404}, 2025.
+
 \bibitem[Shumailov et~al.(2023)Shumailov, Shumaylov, Zhao, Gal, Papernot, and
   Anderson]{shumailov2023curse}
 Ilia Shumailov, Zakhar Shumaylov, Yiren Zhao, Yarin Gal, Nicolas Papernot, and
@@ -241,6 +248,14 @@ Pablo Villalobos, Jaime Sevilla, Lennart Heim, Tamay Besiroglu, Marius
 \newblock Will we run out of data? {A}n analysis of the limits of scaling
   datasets in machine learning.
 \newblock \emph{arXiv preprint arXiv:2211.04325}, 2022.
+
+\bibitem[Wang et~al.(2026)Wang, Wu, Lyu, Zou, Song, Jia, and
+  Mittal]{wang2026small}
+Jiachen~T. Wang, Tong Wu, Kaifeng Lyu, James Zou, Dawn Song, Ruoxi Jia, and
+  Prateek Mittal.
+\newblock Can small training runs reliably guide data curation? {R}ethinking
+  proxy-model practice.
+\newblock In \emph{International Conference on Learning Representations}, 2026.
 
 \bibitem[Wei et~al.(2022)]{wei2022emergent}
 Jason Wei et~al.
