@@ -127,18 +127,60 @@ Scale-adaptive pruning & --- & \textbf{steeper}, possibly exponential & Theory a
 Table~\ref{tab:evidence} shows a consistent split. Interventions whose effect is a fixed per-token discount leave the exponent alone. This holds even for i.i.d.\ noise, which \citet{bansal2022data} found can be ``compensated for by adding more data.'' Interventions that change the \emph{shape} of the training distribution, or how that shape evolves with scale, move the exponent. The cleanest example is \citet{cherti2023reproducible}: the same two corpora have opposite slope advantages on different tasks. This shows that the exponent is not an intrinsic property of a dataset. It is a property of the dataset \emph{relative to the target}.
 
 %=====================================================================
+\section{From data exponents to compute exponents}
+\label{sec:compute}
+%=====================================================================
+
+Before asking where slope changes come from, we ask what they are worth. By \eqref{eq:allocation}, the compute exponent is $s = \alpha\beta/(\alpha+\beta)$, which is always below $\min(\alpha,\beta)$. The weaker of the two exponents limits it.
+
+\begin{proposition}[Leverage]
+\label{prop:leverage}
+$\displaystyle \frac{\partial s/\partial \beta}{\partial s/\partial \alpha} = \left(\frac{\alpha}{\beta}\right)^{2}.$
+\end{proposition}
+\begin{proof}
+$\partial s/\partial\beta = \alpha^2/(\alpha+\beta)^2$ and $\partial s/\partial\alpha = \beta^2/(\alpha+\beta)^2$.
+\end{proof}
+This proposition and everything below use only the Chinchilla functional form and published fits, not the quanta model of Section~\ref{sec:theory}. Table~\ref{tab:exchange} converts exponent gains into compute for both published fits of the Chinchilla data.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Compute-equivalent value of a $+0.01$ gain in each exponent, accumulated from $10^{18}$ to $10^{26}$ FLOPs: the factor $10^{8\,\Delta s/s}$ by which baseline compute must grow to match the improved reducible loss at $10^{26}$ FLOPs.}
+\label{tab:exchange}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Fit & $(\alpha,\beta)$ & $s$ & slower exponent & $(\alpha/\beta)^2$ & $+0.01$ in $\beta$ \;/\; $+0.01$ in $\alpha$ \\
+\midrule
+Chinchilla original \citep{hoffmann2022training} & $(0.340, 0.280)$ & $0.154$ & $\beta$ (data) & $1.47$ & $1.43\times$ \;/\; $1.28\times$ \\
+Chinchilla corrected \citep{besiroglu2024chinchilla} & $(0.348, 0.366)$ & $0.178$ & $\alpha$ (parameters) & $0.90$ & $1.28\times$ \;/\; $1.31\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three conclusions follow. First, on both fits, a gain of $0.01$ in either exponent is worth $1.3$--$1.4\times$ compute over this range, and gains compound: $0.05$ is worth roughly $3.4$--$6.0\times$. Second, an intercept intervention ($\kappa = 1$) is worth the same constant factor at every scale, so any slope gain eventually overtakes it. On the original fit, raising $\beta$ from $0.28$ to $0.34$ ($s$ from $0.154$ to $0.170$) overtakes a fixed $3\times$ intercept gain near $3\times10^{22}$ FLOPs and is worth $7.2\times$ compute at $10^{26}$ FLOPs (Figure~\ref{fig:compute}, left). This happens above the scale at which most data ablations are run, which is why they systematically undervalue slope interventions. Third, which exponent is more valuable to improve depends on the fit: a gain in $\beta$ on the original fit (leverage $1.47$), a gain in $\alpha$ on the corrected one ($0.90$), where the two exponents differ by only $0.018$. Whether a gain in the data exponent is worth more than an equal gain in the parameter exponent therefore has no firm answer in the Chinchilla data, and has to be measured for each training setup. Three limits apply to this comparison. It values equal gains in the exponents and says nothing about what each gain costs to obtain. Raising $\alpha$ means making parameters more effective, for example through architecture; adding parameters moves along the curve and is already part of the compute-optimal allocation. And it concerns only the rate at which each loss term falls, not whether high-quality data is running out \citep{villalobos2022will}.
+
+\paragraph{Reading data quality off allocation exponents.} \eqref{eq:allocation} gives $a = \beta/(\alpha+\beta)$ for the model-allocation exponent, hence $\beta/\alpha = a/(1-a)$. \citet{deepseek2024llm} fit $a$ on three corpora of increasing quality and obtain $a = 0.450$, $0.524$, $0.578$. Under the Chinchilla form these imply $\beta/\alpha = 0.82$, $1.10$, $1.37$ (Figure~\ref{fig:compute}, right). Higher-quality data therefore has a data term that falls faster relative to the parameter term, which is a slope effect. The authors themselves suggest that allocation exponents could serve as an indirect measure of data quality. Proposition~\ref{prop:criterion} explains why this works: allocation exponents depend on $\beta/\alpha$, and $\beta$ is not changed by intercept-only interventions. We caution that these are three points from one organization, and that the separate values of $\alpha$ and $\beta$ were not reported.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_compute.pdf}
+\caption{\textbf{Left:} reducible loss vs.\ compute for the Chinchilla baseline ($s=0.154$), a fixed $3\times$ intercept improvement, and a slope improvement, $\beta$ from $0.28$ to $0.34$ ($s=0.170$). \textbf{Right:} $\beta/\alpha$ implied by the allocation exponents of \citet{deepseek2024llm}, for corpora ordered by the quality ranking reported there.}
+\label{fig:compute}
+\end{figure}
+
+%=====================================================================
 \section{Slope theory in a decoupled quanta model}
 \label{sec:theory}
 %=====================================================================
 
-We ask four questions of a simple model: when does flattening the training distribution pay (Section~\ref{sec:reweight}), how much can any reallocation of data buy (Section~\ref{sec:ceiling}), how can that be bought (Section~\ref{sec:capping}), and how does the best allocation move with scale (Section~\ref{sec:optimal})?
+Section~\ref{sec:compute} priced a change in the data exponent; we now ask where such changes come from. We ask four questions of a simple model: when does flattening the training distribution pay (Section~\ref{sec:reweight}), how much can any reallocation of data buy (Section~\ref{sec:ceiling}), how can that be bought (Section~\ref{sec:capping}), and how does the best allocation move with scale (Section~\ref{sec:optimal})?
 
 \subsection{Setup}
 We adopt the quanta model \citep{michaud2023quantization}, which is closely related to the learning-curve models of \citet{hutter2021learning} and \citet{dohmatob2024tale}. Capabilities decompose into discrete skills $k = 1, 2, \ldots$ used at test time with Zipfian frequencies
 \begin{equation}
 p_k = \frac{k^{-(1+\alpha)}}{\zeta(1+\alpha)}, \qquad \alpha > 0 .
 \end{equation}
-A skill is learned once it has been observed $\tau$ times during training. Test loss is the total test mass of unlearned skills. In the original model the training and test distributions coincide. \citet{michaud2023quantization} then obtain $L(N) \propto N^{-\alpha}$ (each skill costs a fixed number of parameters) and $L(D) \propto D^{-\alpha/(1+\alpha)}$. Two levels of rigor appear below. Proposition~\ref{prop:bound} and Corollary~\ref{cor:cliff} are exact for i.i.d.\ sampling. Propositions~\ref{prop:crossover}, \ref{prop:cap} and~\ref{prop:gstar} use the \emph{mean-count approximation}, in which skill $k$ is learned when its expected count reaches $\tau$; Section~\ref{sec:exact} checks them against exact expectations. Section~\ref{sec:compute} relies on none of them.
+A skill is learned once it has been observed $\tau$ times during training. Test loss is the total test mass of unlearned skills. In the original model the training and test distributions coincide. \citet{michaud2023quantization} then obtain $L(N) \propto N^{-\alpha}$ (each skill costs a fixed number of parameters) and $L(D) \propto D^{-\alpha/(1+\alpha)}$. Two levels of rigor appear below. Proposition~\ref{prop:bound} and Corollary~\ref{cor:cliff} are exact for i.i.d.\ sampling. Propositions~\ref{prop:crossover}, \ref{prop:cap} and~\ref{prop:gstar} use the \emph{mean-count approximation}, in which skill $k$ is learned when its expected count reaches $\tau$; Section~\ref{sec:exact} checks them against exact expectations. The compute conversions of Section~\ref{sec:compute} rely on none of them.
 
 We \emph{decouple} the two distributions. Training draws $D$ i.i.d.\ samples from $q$, while evaluation always uses $p$. Data curation is exactly the choice of $q$. We write $T(n) = \sum_{k>n} p_k \approx n^{-\alpha}/(\alpha\,\zeta(1+\alpha))$ for the tail mass.
 
@@ -240,48 +282,6 @@ The appearance of $\gamma^\ast > \alpha$ at small $D$ reproduces, within the mod
 \includegraphics[width=\linewidth]{figures/fig_theory.pdf}
 \caption{Exact expected test loss in the decoupled quanta model ($\alpha=0.3$, $\tau=100$). \textbf{Left:} Zipf training distributions with different $\gamma$, compared with the oracle bound of Proposition~\ref{prop:bound}. Flatter curricula start worse and cross over. \textbf{Middle:} the optimal training exponent $\gamma^\ast$ decreases with the data budget. \textbf{Right:} per-skill capping attains the ceiling exponent $\alpha$ as a function of retained data (Proposition~\ref{prop:cap}).}
 \label{fig:theory}
-\end{figure}
-
-%=====================================================================
-\section{From data exponents to compute exponents}
-\label{sec:compute}
-%=====================================================================
-
-By \eqref{eq:allocation}, the compute exponent is $s = \alpha\beta/(\alpha+\beta)$, which is always below $\min(\alpha,\beta)$. The weaker of the two exponents limits it.
-
-\begin{proposition}[Leverage]
-\label{prop:leverage}
-$\displaystyle \frac{\partial s/\partial \beta}{\partial s/\partial \alpha} = \left(\frac{\alpha}{\beta}\right)^{2}.$
-\end{proposition}
-\begin{proof}
-$\partial s/\partial\beta = \alpha^2/(\alpha+\beta)^2$ and $\partial s/\partial\alpha = \beta^2/(\alpha+\beta)^2$.
-\end{proof}
-This proposition and everything below use only the Chinchilla functional form and published fits, not the quanta model. Table~\ref{tab:exchange} converts exponent gains into compute for both published fits of the Chinchilla data.
-
-\begin{table}[h]
-\centering
-\small
-\caption{Compute-equivalent value of a $+0.01$ gain in each exponent, accumulated from $10^{18}$ to $10^{26}$ FLOPs: the factor $10^{8\,\Delta s/s}$ by which baseline compute must grow to match the improved reducible loss at $10^{26}$ FLOPs.}
-\label{tab:exchange}
-\begin{tabular}{@{}lccccc@{}}
-\toprule
-Fit & $(\alpha,\beta)$ & $s$ & slower exponent & $(\alpha/\beta)^2$ & $+0.01$ in $\beta$ \;/\; $+0.01$ in $\alpha$ \\
-\midrule
-Chinchilla original \citep{hoffmann2022training} & $(0.340, 0.280)$ & $0.154$ & $\beta$ (data) & $1.47$ & $1.43\times$ \;/\; $1.28\times$ \\
-Chinchilla corrected \citep{besiroglu2024chinchilla} & $(0.348, 0.366)$ & $0.178$ & $\alpha$ (parameters) & $0.90$ & $1.28\times$ \;/\; $1.31\times$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Three conclusions follow. First, on both fits, a gain of $0.01$ in either exponent is worth $1.3$--$1.4\times$ compute over this range, and gains compound: $0.05$ is worth roughly $3.4$--$6.0\times$. Second, an intercept intervention ($\kappa = 1$) is worth the same constant factor at every scale, so any slope gain eventually overtakes it. On the original fit, raising $\beta$ from $0.28$ to $0.34$ ($s$ from $0.154$ to $0.170$) overtakes a fixed $3\times$ intercept gain near $3\times10^{22}$ FLOPs and is worth $7.2\times$ compute at $10^{26}$ FLOPs (Figure~\ref{fig:compute}, left). This happens above the scale at which most data ablations are run, which is why they systematically undervalue slope interventions. Third, which exponent is more valuable to improve depends on the fit: a gain in $\beta$ on the original fit (leverage $1.47$), a gain in $\alpha$ on the corrected one ($0.90$), where the two exponents differ by only $0.018$. Whether a gain in the data exponent is worth more than an equal gain in the parameter exponent therefore has no firm answer in the Chinchilla data, and has to be measured for each training setup. Three limits apply to this comparison. It values equal gains in the exponents and says nothing about what each gain costs to obtain. Raising $\alpha$ means making parameters more effective, for example through architecture; adding parameters moves along the curve and is already part of the compute-optimal allocation. And it concerns only the rate at which each loss term falls, not whether high-quality data is running out \citep{villalobos2022will}.
-
-\paragraph{Reading data quality off allocation exponents.} \eqref{eq:allocation} gives $a = \beta/(\alpha+\beta)$ for the model-allocation exponent, hence $\beta/\alpha = a/(1-a)$. \citet{deepseek2024llm} fit $a$ on three corpora of increasing quality and obtain $a = 0.450$, $0.524$, $0.578$. Under the Chinchilla form these imply $\beta/\alpha = 0.82$, $1.10$, $1.37$ (Figure~\ref{fig:compute}, right). Higher-quality data therefore has a data term that falls faster relative to the parameter term, which is a slope effect. The authors themselves suggest that allocation exponents could serve as an indirect measure of data quality. Proposition~\ref{prop:criterion} explains why this works: allocation exponents depend on $\beta/\alpha$, and $\beta$ is not changed by intercept-only interventions. We caution that these are three points from one organization, and that the separate values of $\alpha$ and $\beta$ were not reported.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/fig_compute.pdf}
-\caption{\textbf{Left:} reducible loss vs.\ compute for the Chinchilla baseline ($s=0.154$), a fixed $3\times$ intercept improvement, and a slope improvement, $\beta$ from $0.28$ to $0.34$ ($s=0.170$). \textbf{Right:} $\beta/\alpha$ implied by the allocation exponents of \citet{deepseek2024llm}, for corpora ordered by the quality ranking reported there.}
-\label{fig:compute}
 \end{figure}
 
 %=====================================================================
