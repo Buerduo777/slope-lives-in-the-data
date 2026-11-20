@@ -9,7 +9,7 @@
 - `code/sparse_parity.py`: multitask sparse parity experiment (many MLPs trained in parallel on one GPU). Checkpoints are selected on a validation set; test error is reported at the selected checkpoint, with final-checkpoint and test-selected errors recorded for comparison.
 - `code/make_figures.py`: builds all figures and `results/summary.json`
 - `code/make_bbl.py`: legacy fallback that writes `main.bbl` without BibTeX (superseded; use `bibtex`)
-- `datadecide/`: three pre-registered analyses of public DataDecide perplexities (Section 7 and Appendix B). Each has a plan committed before its quantities were computed (`PREREGISTRATION.md`, `_2.md`, `_3.md`), the analysis (`analysis.py`, `analysis2.py`, `analysis3.py`), a calibration on synthetic losses (`selftest.py`, `selftest2.py`; analysis 3 has a built-in direction check) and outputs (`results.json`, `results2.json`, `results3.json`). `exploratory.py` (floor sensitivity of analysis 1) is not pre-registered. The data file is not redistributed; see the commands below.
+- `datadecide/`: three pre-registered analyses of public DataDecide perplexities (Section 7 and Appendix B). Each has a plan committed before its quantities were computed (`PREREGISTRATION.md`, `_2.md`, `_3.md`), the analysis (`analysis.py`, `analysis2.py`, `analysis3.py`), a calibration on synthetic losses (`selftest.py`, `selftest2.py`; analysis 3 has a built-in direction check) and outputs (`results.json`, `results2.json`, `results3.json`). `exploratory.py` (floor sensitivity of analysis 1) is not pre-registered. Analysis 4 (`PREREGISTRATION_4.md`, `analysis4.py`, `results4.json`) repeats analysis 2 on downstream accuracy and failed its own calibration; `calibration4_extra.py` (not pre-registered) shows why. The data file is not redistributed; see the commands below.
 - `results/`: raw JSON outputs (`exp_v2.json`: all 205 main and cap-sweep models; `diag_v2_*.json`: width, steps and weight-decay diagnostics; `theory.json`; `summary.json`). `results/archive_v1/` holds superseded first-round runs (test-set checkpoint selection).
 
 ## Reproduce (about 70 minutes on one 8 GB laptop GPU)
@@ -33,6 +33,9 @@ $PY datadecide/exploratory.py ppl.parquet datadecide/exploratory_floor.json 500
 $PY datadecide/selftest2.py ppl.parquet 20
 $PY datadecide/analysis2.py ppl.parquet datadecide/results2.json 2000
 $PY datadecide/analysis3.py ppl.parquet datadecide/results3.json
+curl -L -o macro_avg.parquet https://huggingface.co/datasets/allenai/DataDecide-eval-results/resolve/main/data/macro_avg-00000-of-00001.parquet   # 139 MB
+$PY datadecide/analysis4.py macro_avg.parquet datadecide/results4.json 2000
+$PY datadecide/calibration4_extra.py macro_avg.parquet ppl.parquet datadecide/calibration4_extra.json
 $PY code/make_figures.py .                          # adds the DataDecide figure
 ```
 
