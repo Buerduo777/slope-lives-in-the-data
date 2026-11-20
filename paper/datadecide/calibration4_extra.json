@@ -1,0 +1,29 @@
+{
+ "S2_correct_prob_per_char": {
+  "supported": 10,
+  "contradicted": 0,
+  "reps": 20,
+  "median_slope": 0.004383960986740251,
+  "median_true_reversals": 127.5
+ },
+ "accuracy_per_recipe_se": {
+  "supported": 18,
+  "reps": 20,
+  "median_slope": 0.015481080616811839
+ },
+ "accuracy_pooled_se": {
+  "supported": 17,
+  "reps": 20,
+  "median_slope": 0.02449255367826961
+ },
+ "perplexity_per_recipe_se": {
+  "supported": 1,
+  "reps": 20,
+  "median_slope": 0.0043355798813867336
+ },
+ "perplexity_pooled_se": {
+  "supported": 0,
+  "reps": 20,
+  "median_slope": 0.0040567295422486785
+ }
+}
