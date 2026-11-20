@@ -9,7 +9,7 @@
 - `code/sparse_parity.py`: multitask sparse parity experiment (many MLPs trained in parallel on one GPU). Checkpoints are selected on a validation set; test error is reported at the selected checkpoint, with final-checkpoint and test-selected errors recorded for comparison.
 - `code/make_figures.py`: builds all figures and `results/summary.json`
 - `code/make_bbl.py`: legacy fallback that writes `main.bbl` without BibTeX (superseded; use `bibtex`)
-- `datadecide/`: test of Prediction 6 on public DataDecide perplexities. `PREREGISTRATION.md` (committed before any loss was computed), `analysis.py` (the pre-registered analysis), `selftest.py` (calibration on synthetic losses with the real row structure), `exploratory.py` (floor sensitivity; not pre-registered), `results.json`, `exploratory_floor.json`. The data file is not redistributed; see the commands below.
+- `datadecide/`: three pre-registered analyses of public DataDecide perplexities (Section 7 and Appendix B). Each has a plan committed before its quantities were computed (`PREREGISTRATION.md`, `_2.md`, `_3.md`), the analysis (`analysis.py`, `analysis2.py`, `analysis3.py`), a calibration on synthetic losses (`selftest.py`, `selftest2.py`; analysis 3 has a built-in direction check) and outputs (`results.json`, `results2.json`, `results3.json`). `exploratory.py` (floor sensitivity of analysis 1) is not pre-registered. The data file is not redistributed; see the commands below.
 - `results/`: raw JSON outputs (`exp_v2.json`: all 205 main and cap-sweep models; `diag_v2_*.json`: width, steps and weight-decay diagnostics; `theory.json`; `summary.json`). `results/archive_v1/` holds superseded first-round runs (test-set checkpoint selection).
 
 ## Reproduce (about 70 minutes on one 8 GB laptop GPU)
@@ -30,6 +30,10 @@ curl -L -o ppl.parquet https://huggingface.co/datasets/allenai/DataDecide-ppl-re
 $PY datadecide/selftest.py ppl.parquet 8          # calibration on synthetic losses
 $PY datadecide/analysis.py ppl.parquet datadecide/results.json 2000
 $PY datadecide/exploratory.py ppl.parquet datadecide/exploratory_floor.json 500
+$PY datadecide/selftest2.py ppl.parquet 20
+$PY datadecide/analysis2.py ppl.parquet datadecide/results2.json 2000
+$PY datadecide/analysis3.py ppl.parquet datadecide/results3.json
+$PY code/make_figures.py .                          # adds the DataDecide figure
 ```
 
 ## Compile / preview the PDF

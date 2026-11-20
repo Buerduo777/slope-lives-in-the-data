@@ -301,5 +301,44 @@ if xp.exists():
     fig.tight_layout(); fig.savefig(FIG / "fig_rankflip.pdf"); fig.savefig(FIG / "fig_rankflip.png", dpi=180)
     summary["experiment"]["relative_to_natural_pct"] = {"D": Dmain, **flip}
 
+# ------------------------------------------------------------------ public pretraining runs (DataDecide)
+r2p, r3p = ROOT / "datadecide" / "results2.json", ROOT / "datadecide" / "results3.json"
+if r2p.exists() and r3p.exists():
+    INK = "#2b2a27"
+    R2 = json.load(open(r2p))["primary"]["per_pair"]
+    R3 = json.load(open(r3p))["descriptive_per_size"]
+    SZ = {"4M": 4e6, "6M": 6e6, "8M": 8e6, "10M": 1e7, "14M": 1.4e7, "16M": 1.6e7, "20M": 2e7, "60M": 6e7,
+          "90M": 9e7, "150M": 1.5e8, "300M": 3e8, "1B": 1e9}
+    fig, ax = plt.subplots(1, 2, figsize=(7.0, 2.65), gridspec_kw={"width_ratios": [1.25, 1]})
+    ramp = {"60M": "#a9c9f0", "150M": "#6aa3e6", "300M": "#2a78d6", "1B": "#163f78"}   # one hue, light -> dark
+    for tgt, col in ramp.items():
+        pts = sorted((SZ[a], 100 * r) for a, b, r in zip(R2["a"], R2["b"], R2["r"]) if b == tgt)
+        xs, ys = zip(*pts)
+        ax[0].plot(xs, ys, "o-", color=col, lw=1.6, ms=4, mec="white", mew=0.7, label=f"target {tgt}")
+        ax[0].annotate(f"→ {tgt}", (xs[-1], ys[-1]), xytext=(3, 6), textcoords="offset points",
+                       va="bottom", ha="left", fontsize=6.3, color=INK)
+    small = [100 * r for a, b, r in zip(R2["a"], R2["b"], R2["r"]) if SZ[a] <= 2e7 and SZ[b] <= 2e7]
+    ax[0].axvspan(3.4e6, 2.3e7, color=GRAY, alpha=0.10, lw=0)
+    ax[0].text(3.6e6, 13.4, f"4M–20M models among themselves: at most {max(small):.1f}% reversed",
+               ha="left", va="top", fontsize=5.8, color=INK2)
+    ax[0].set_xscale("log"); ax[0].set_xlim(3e6, 6e8); ax[0].set_ylim(-0.4, 14)
+    ax[0].set_xticks([4e6, 1e7, 2e7, 6e7, 1.5e8, 3e8]); ax[0].set_xticklabels(["4M", "10M", "20M", "60M", "150M", "300M"])
+    ax[0].xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+    ax[0].set_xlabel("decision scale (parameters)")
+    ax[0].set_ylabel("pairs reversed at the target (%)")
+    ax[0].legend(fontsize=5.8, loc="center right", bbox_to_anchor=(1.0, 0.62), handlelength=1.4)
+    xs = [SZ[d["size"]] for d in R3]
+    ys = [100 * d["stronger_better"] / max(1, d["stronger_better"] + d["weaker_better"]) for d in R3]
+    ax[1].axhline(50, color=GRAY, lw=1.0)
+    ax[1].text(4.2e6, 51.5, "even split", fontsize=6.0, color=INK2)
+    ax[1].plot(xs, ys, "o-", color=ORANGE, lw=1.6, ms=4, mec="white", mew=0.7)
+    ax[1].set_xscale("log"); ax[1].set_ylim(0, 60)
+    ax[1].set_xticks([4e6, 2e7, 1e8, 1e9]); ax[1].set_xticklabels(["4M", "20M", "100M", "1B"])
+    ax[1].xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+    ax[1].set_xlabel("model size (parameters)")
+    ax[1].set_ylabel("stronger filter has lower loss (%)")
+    ax[1].set_title("within-family filter comparisons", fontsize=7, color=INK2)
+    fig.tight_layout(); fig.savefig(FIG / "fig_datadecide.pdf"); fig.savefig(FIG / "fig_datadecide.png", dpi=180)
+
 json.dump(summary, open(RES / "summary.json", "w"), indent=1, default=float)
 print(json.dumps(summary, indent=1, default=float)[:6000])
