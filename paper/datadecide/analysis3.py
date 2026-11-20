@@ -107,6 +107,19 @@ if __name__ == "__main__":
     for c in sets:
         Mi, Si, ni = B.arrays(mean, std, nseed, recipes, c)
         R["S1_per_set"][c.split("/")[1].replace("-validation", "")] = test(Mi, Si, ni, idx, ["DCLM", "Falcon+CC"])
+    # descriptive (added after the pre-registered run; no test statistic changes): per size, the share of
+    # significant within-family comparisons in which the stronger filter has the lower loss
+    share = []
+    for k in range(len(B.SIZES12)):
+        sb = wb = 0
+        for fam in ["DCLM", "Falcon+CC"]:
+            for w, s in PAIRS[fam]:
+                d = M[idx[s], k] - M[idx[w], k]
+                se = np.sqrt(S[idx[s], k] ** 2 / n[idx[s], k] + S[idx[w], k] ** 2 / n[idx[w], k])
+                if abs(d) > B.Z * se:
+                    sb += d < 0; wb += d > 0
+        share.append({"size": B.SIZES12[k], "stronger_better": int(sb), "weaker_better": int(wb)})
+    R["descriptive_per_size"] = share
     json.dump(R, open(out, "w"), indent=1)
 
     def line(name, v):
