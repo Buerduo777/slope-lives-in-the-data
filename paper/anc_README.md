@@ -1,10 +1,13 @@
 # Ancillary files: code and results for "The Slope Lives in the Data"
 
 - `code/theory_sim.py`: exact expected loss (binomial counts) in the decoupled quanta model
+- `code/theory_geometry.py`, `code/theory_multidomain.py`: exact checks of the geometry results (one curve, exchange
+  rates, floors, temperature; several domains), with derivations in `theory/geometry.md` (Section 5.7, Appendix C)
 - `code/sparse_parity.py`: multitask sparse parity; many MLPs trained in parallel on one GPU.
   Checkpoints are selected on a validation set; test error is reported at that checkpoint.
 - `code/make_figures.py`: rebuilds the figures and `results/summary.json`
-- `results/`: raw outputs used in the paper (`exp_v2.json`, `diag_v2_*.json`, `theory.json`, `summary.json`)
+- `results/`: raw outputs used in the paper (`exp_v2.json`, `diag_v2_*.json`, `theory.json`, `theory_geometry.json`,
+  `theory_multidomain.json`, `summary.json`)
 - `requirements.txt`: the exact package versions used (Python 3.14). torch is needed only for `sparse_parity.py`.
 
 Reproduce (about 70 minutes on one 8 GB GPU), from this directory:
@@ -13,6 +16,8 @@ Reproduce (about 70 minutes on one 8 GB GPU), from this directory:
 python -m venv .venv && .venv/bin/pip install -r requirements.txt
 PY=.venv/bin/python
 $PY code/theory_sim.py results/theory.json
+$PY code/theory_geometry.py results/theory_geometry.json
+$PY code/theory_multidomain.py results/theory_multidomain.json
 $PY code/sparse_parity.py --out results/exp_v2.json --sweep_caps 1000,2000,2500,3000,6000,8000
 DIAG="--conditions natural,capped1500 --Ds 32000,128000 --seeds 3"
 $PY code/sparse_parity.py --out results/diag_v2_width2048.json $DIAG --width 2048
@@ -21,26 +26,31 @@ $PY code/sparse_parity.py --out results/diag_v2_wd3e-2.json $DIAG --wd 3e-2
 $PY code/make_figures.py .
 ```
 
-## Six pre-registered analyses of DataDecide (`datadecide/`)
+## Eight pre-registered analyses of DataDecide (`datadecide/`)
 
 "Pre-registered" means that each plan was committed to the project's git repository before the quantities it
-defines were computed on real data, and was not edited afterwards. `datadecide/PROVENANCE.md` lists the commits
+defines were computed on real data, and was not edited afterwards, except that the plan of analysis 7 received one
+amendment (a same-size test), committed before anything it defines was computed on real data. `datadecide/PROVENANCE.md` lists the commits
 in order (plan, then code and calibration, then results). The times are the author's own commit times, not those
 of a third-party registry.
 
-- `PREREGISTRATION.md` to `PREREGISTRATION_6.md`: the six analysis plans (5 and 6 were planned together). The plans
+- `PREREGISTRATION.md` to `PREREGISTRATION_8.md`: the eight analysis plans (5 and 6 were planned together). The plans
   call a pair "significantly ordered" when its gap exceeds two standard errors over seeds; the paper calls this
   "separated", because with three seeds the threshold screens comparisons rather than testing them at a fixed level
-- `analysis.py` to `analysis6.py`: the analyses. `revtest.py` holds the two tests introduced in analyses 5 and 6: the
+- `analysis.py` to `analysis8.py`: the analyses. Analysis 7 asks whether all 11 evaluation sets order the models the
+  same way; analysis 8 whether a few shared size profiles describe the effects, and whether reversals are rarer on
+  narrow sets. `revtest.py` holds the two tests introduced in analyses 5 and 6: the
   self-calibrating test of rank invariance (closest rank-invariant configuration and a parametric bootstrap) and the
   shared-shape test
 - `selftest.py`, `selftest2.py`, `selftest5.py`, `selftest6.py`: calibrations on synthetic data with the real seed
-  noise (`calibration5.json`, `calibration6.json`); analysis 3 has a built-in direction check;
+  noise (`calibration5.json`, `calibration6.json`), and `calibration7.py`, `calibration8.py` (`calibration7.json`,
+  `calibration8.json`); analysis 3 has a built-in direction check;
   `calibration4_extra.py`: post hoc calibrations explaining why analysis 4 is not interpretable
-- `exploratory.py`, `exploratory6.py`: analyses that were not pre-registered (floor sensitivity of analysis 1;
-  exponent signature and floor/exponent decomposition after analysis 6, including how strongly seed noise couples
-  the two estimates)
-- `results.json` to `results6.json`, `exploratory_floor.json`, `exploratory6.json`, `calibration4_extra.json`: outputs
+- `exploratory.py`, `exploratory6.py`, `exploratory7.py`: analyses that were not pre-registered (floor sensitivity of
+  analysis 1; exponent signature and floor/exponent decomposition after analysis 6, no longer interpreted in the
+  paper; what each filter changes, set by set, after analysis 7)
+- `results.json` to `results8.json`, `exploratory_floor.json`, `exploratory6.json`, `exploratory7.json`,
+  `calibration4_extra.json`: outputs
   used in Section 7 and Appendix B
 
 Data and attribution. The DataDecide tables are not redistributed here; the commands below download them from
@@ -53,8 +63,8 @@ and Ai2's Responsible Use Guidelines, and the card of `allenai/DataDecide-ppl-re
 served by Hugging Face on 2026-11-21. Check with `sha256sum ppl.parquet macro_avg.parquet`.
 
 The DataDecide part runs on a CPU in a few minutes. On 2026-11-21, a fresh environment built from `requirements.txt`
-reproduced all eleven JSON outputs below bit for bit from these files; the sparse-parity runs need a GPU and were
-not repeated in that check.
+reproduced the eleven JSON outputs of analyses 1-6 bit for bit from these files, and later the same day the five
+outputs of analyses 7 and 8; the sparse-parity runs need a GPU and were not repeated in these checks.
 
 ```bash
 curl -L -o ppl.parquet https://huggingface.co/datasets/allenai/DataDecide-ppl-results/resolve/main/data/train-00000-of-00001.parquet
@@ -72,5 +82,10 @@ $PY datadecide/analysis5.py ppl.parquet macro_avg.parquet datadecide/results5.js
 $PY datadecide/selftest6.py ppl.parquet datadecide/calibration6.json 100 500
 $PY datadecide/analysis6.py ppl.parquet datadecide/results6.json 2000
 $PY datadecide/exploratory6.py ppl.parquet datadecide/results6.json datadecide/exploratory6.json
+$PY datadecide/calibration7.py ppl.parquet datadecide/calibration7.json 100
+$PY datadecide/analysis7.py ppl.parquet datadecide/results7.json 1000
+$PY datadecide/exploratory7.py ppl.parquet datadecide/exploratory7.json
+$PY datadecide/calibration8.py ppl.parquet datadecide/calibration8.json 50
+$PY datadecide/analysis8.py ppl.parquet datadecide/results8.json 200
 $PY code/make_figures.py .
 ```
