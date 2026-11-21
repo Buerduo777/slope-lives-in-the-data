@@ -32,13 +32,17 @@ def load_checkpoints(path, size, steps):
     per_seed = df.groupby(["data", "seed", "step"])["MEAN"].mean().reset_index()
     g = per_seed.groupby(["data", "step"])["MEAN"]
     mean, std, cnt = g.mean(), g.std(ddof=1), g.size()
-    recipes = sorted(per_seed["data"].unique())
+    allr = sorted(per_seed["data"].unique())
+    # Deviation (secondary analysis (ii) only, declared in the paper): some 300M runs lack one seed's evaluation at a
+    # planned step; such recipes are dropped rather than substituting a different step.
+    recipes = [r for r in allr if all(cnt.get((r, s), 0) == 3 for s in steps)]
+    dropped = [r for r in allr if r not in recipes]
     M = np.array([[mean.loc[(r, s)] for s in steps] for r in recipes])
     S = np.array([[std.loc[(r, s)] for s in steps] for r in recipes])
     n = np.array([[cnt.loc[(r, s)] for s in steps] for r in recipes], float)
-    assert len(recipes) == 25 and np.all(n == 3), (size, n.min())
+    assert len(allr) == 25 and np.all(n == 3)
     tokens = np.array(steps, float) * batch * 2048
-    return recipes, M, S, n, tokens
+    return recipes, M, S, n, tokens, dropped
 
 
 def oriented_departure(M, S, n, ln):
@@ -110,16 +114,18 @@ if __name__ == "__main__":
     # ---- Question B: within a run
     for key, size in [("H6b_1B", "1B"), ("H6b_S_i_1B_six", "1B"), ("H6b_S_ii_300M", "300M")]:
         steps = STEPS_H6B["1B_six" if key == "H6b_S_i_1B_six" else size]
-        rec_c, Mc, Sc, nc, tok = load_checkpoints(path, size, steps)
-        assert rec_c == recipes
+        rec_c, Mc, Sc, nc, tok, dropped = load_checkpoints(path, size, steps)
+        assert rec_c == recipes or size == "300M", dropped
         rc = RT.rank_invariance_test(Mc, Sc, nc, B=B, seed=21, lnN=np.log(tok))
-        rc.update({"steps": steps, "tokens_B": (tok / 1e9).round(2).tolist(),
+        rc.update({"steps": steps, "tokens_B": (tok / 1e9).round(2).tolist(), "recipes_used": len(rec_c),
+                   "recipes_dropped_missing_checkpoint": dropped,
                    "verdict": "rankings change within the run" if rc["p"] < 0.05 else "inconclusive"})
         if key == "H6b_1B":
             rc["S_iii_filter_directions"] = filter_pair_directions(Mc, Sc, nc, rec_c)
         R[key] = rc
-        print(f"{key}: steps {steps}: T={rc['T']} null median {rc['null_median']:.0f} (95% {rc['null_q95']:.0f}) "
-              f"p={rc['p']:.4f} -> {rc['verdict']}", flush=True)
+        print(f"{key}: steps {steps} ({len(rec_c)} recipes): T={rc['T']} null median {rc['null_median']:.0f} "
+              f"(95% {rc['null_q95']:.0f}) p={rc['p']:.4f} -> {rc['verdict']}" + (f"; dropped {dropped}" if dropped else ""),
+              flush=True)
     d = R["H6b_1B"]["S_iii_filter_directions"]
     print(f"   (iii) filter pairs within the 1B run: predicted {d['predicted']}, opposite {d['opposite']}; {d['pairs']}")
     json.dump(R, open(out, "w"), indent=1)
