@@ -7,3 +7,5 @@ pandas==3.1.1
 pyarrow==26.0.1
 matplotlib==3.11.2
 torch==2.15.0
+# Reweighting experiment (analysis 9) only: torch (above) and tokenizers.
+tokenizers==0.23.3
