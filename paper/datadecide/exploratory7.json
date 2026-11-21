@@ -1,0 +1,1359 @@
+{
+ "note": "exploratory, post hoc",
+ "sets": [
+  "wikitext_103",
+  "pile",
+  "m2d2_s2orc",
+  "ice",
+  "dolma_wiki",
+  "dolma_stack",
+  "dolma_reddit",
+  "dolma_pes2o",
+  "dolma_common-crawl",
+  "dolma_books",
+  "c4_en"
+ ],
+ "sizes": [
+  "150M",
+  "300M",
+  "1B"
+ ],
+ "families": {
+  "F_DCLM": {
+   "DCLM-Baseline (QC 10%)": {
+    "150M": {
+     "diff": {
+      "wikitext_103": 0.1758,
+      "pile": 0.058,
+      "m2d2_s2orc": -0.1398,
+      "ice": 0.0589,
+      "dolma_wiki": 0.1949,
+      "dolma_stack": -0.0648,
+      "dolma_reddit": 0.0271,
+      "dolma_pes2o": 0.0073,
+      "dolma_common-crawl": 0.1168,
+      "dolma_books": 0.2259,
+      "c4_en": 0.1166
+     },
+     "se": {
+      "wikitext_103": 0.0086,
+      "pile": 0.0128,
+      "m2d2_s2orc": 0.006,
+      "ice": 0.0275,
+      "dolma_wiki": 0.0044,
+      "dolma_stack": 0.035,
+      "dolma_reddit": 0.0057,
+      "dolma_pes2o": 0.0032,
+      "dolma_common-crawl": 0.0027,
+      "dolma_books": 0.0087,
+      "c4_en": 0.0026
+     },
+     "mean_diff": 0.0706017883244869,
+     "spread_across_sets": 0.11121957738904302,
+     "sign_changes": true
+    },
+    "300M": {
+     "diff": {
+      "wikitext_103": 0.2028,
+      "pile": 0.0745,
+      "m2d2_s2orc": -0.1087,
+      "ice": 0.0963,
+      "dolma_wiki": 0.198,
+      "dolma_stack": -0.0355,
+      "dolma_reddit": 0.0407,
+      "dolma_pes2o": 0.0203,
+      "dolma_common-crawl": 0.1303,
+      "dolma_books": 0.2363,
+      "c4_en": 0.129
+     },
+     "se": {
+      "wikitext_103": 0.0076,
+      "pile": 0.0087,
+      "m2d2_s2orc": 0.005,
+      "ice": 0.029,
+      "dolma_wiki": 0.0047,
+      "dolma_stack": 0.0255,
+      "dolma_reddit": 0.004,
+      "dolma_pes2o": 0.0038,
+      "dolma_common-crawl": 0.0041,
+      "dolma_books": 0.0075,
+      "c4_en": 0.0041
+     },
+     "mean_diff": 0.08946351075847239,
+     "spread_across_sets": 0.10570799982096753,
+     "sign_changes": true
+    },
+    "1B": {
+     "diff": {
+      "wikitext_103": 0.2426,
+      "pile": 0.1043,
+      "m2d2_s2orc": -0.0408,
+      "ice": 0.1138,
+      "dolma_wiki": 0.2138,
+      "dolma_stack": -0.02,
+      "dolma_reddit": 0.0633,
+      "dolma_pes2o": 0.0567,
+      "dolma_common-crawl": 0.1572,
+      "dolma_books": 0.263,
+      "c4_en": 0.161
+     },
+     "se": {
+      "wikitext_103": 0.0055,
+      "pile": 0.0139,
+      "m2d2_s2orc": 0.004,
+      "ice": 0.051,
+      "dolma_wiki": 0.0026,
+      "dolma_stack": 0.0638,
+      "dolma_reddit": 0.0027,
+      "dolma_pes2o": 0.0012,
+      "dolma_common-crawl": 0.0013,
+      "dolma_books": 0.0069,
+      "c4_en": 0.0011
+     },
+     "mean_diff": 0.11952958024619155,
+     "spread_across_sets": 0.10015110197932632,
+     "sign_changes": true
+    }
+   },
+   "DCLM-Baseline (QC 20%)": {
+    "150M": {
+     "diff": {
+      "wikitext_103": 0.117,
+      "pile": 0.0256,
+      "m2d2_s2orc": -0.1265,
+      "ice": 0.0384,
+      "dolma_wiki": 0.1269,
+      "dolma_stack": -0.0677,
+      "dolma_reddit": 0.0094,
+      "dolma_pes2o": -0.0299,
+      "dolma_common-crawl": 0.074,
+      "dolma_books": 0.1547,
+      "c4_en": 0.0722
+     },
+     "se": {
+      "wikitext_103": 0.0086,
+      "pile": 0.0128,
+      "m2d2_s2orc": 0.006,
+      "ice": 0.0275,
+      "dolma_wiki": 0.0044,
+      "dolma_stack": 0.035,
+      "dolma_reddit": 0.0057,
+      "dolma_pes2o": 0.0032,
+      "dolma_common-crawl": 0.0027,
+      "dolma_books": 0.0087,
+      "c4_en": 0.0026
+     },
+     "mean_diff": 0.03584155415956625,
+     "spread_across_sets": 0.08602895673450049,
+     "sign_changes": true
+    },
+    "300M": {
+     "diff": {
+      "wikitext_103": 0.1348,
+      "pile": 0.0366,
+      "m2d2_s2orc": -0.1034,
+      "ice": 0.0594,
+      "dolma_wiki": 0.1313,
+      "dolma_stack": -0.0471,
+      "dolma_reddit": 0.0214,
+      "dolma_pes2o": -0.0164,
+      "dolma_common-crawl": 0.0852,
+      "dolma_books": 0.159,
+      "c4_en": 0.0838
+     },
+     "se": {
+      "wikitext_103": 0.0076,
+      "pile": 0.0087,
+      "m2d2_s2orc": 0.005,
+      "ice": 0.029,
+      "dolma_wiki": 0.0047,
+      "dolma_stack": 0.0255,
+      "dolma_reddit": 0.004,
+      "dolma_pes2o": 0.0038,
+      "dolma_common-crawl": 0.0041,
+      "dolma_books": 0.0075,
+      "c4_en": 0.0041
+     },
+     "mean_diff": 0.0495115439227765,
+     "spread_across_sets": 0.08155358048592759,
+     "sign_changes": true
+    },
+    "1B": {
+     "diff": {
+      "wikitext_103": 0.1407,
+      "pile": 0.037,
+      "m2d2_s2orc": -0.0664,
+      "ice": 0.0325,
+      "dolma_wiki": 0.1255,
+      "dolma_stack": -0.0423,
+      "dolma_reddit": 0.0251,
+      "dolma_pes2o": -0.0006,
+      "dolma_common-crawl": 0.0924,
+      "dolma_books": 0.1574,
+      "c4_en": 0.0913
+     },
+     "se": {
+      "wikitext_103": 0.0055,
+      "pile": 0.0139,
+      "m2d2_s2orc": 0.004,
+      "ice": 0.051,
+      "dolma_wiki": 0.0026,
+      "dolma_stack": 0.0638,
+      "dolma_reddit": 0.0027,
+      "dolma_pes2o": 0.0012,
+      "dolma_common-crawl": 0.0013,
+      "dolma_books": 0.0069,
+      "c4_en": 0.0011
+     },
+     "mean_diff": 0.05388713668203424,
+     "spread_across_sets": 0.07383589728814176,
+     "sign_changes": true
+    }
+   },
+   "DCLM-Baseline (QC 7%, FW2)": {
+    "150M": {
+     "diff": {
+      "wikitext_103": 0.0216,
+      "pile": 0.0091,
+      "m2d2_s2orc": -0.1511,
+      "ice": 0.0191,
+      "dolma_wiki": 0.04,
+      "dolma_stack": -0.0512,
+      "dolma_reddit": 0.1724,
+      "dolma_pes2o": -0.0997,
+      "dolma_common-crawl": 0.1191,
+      "dolma_books": -0.0509,
+      "c4_en": 0.0916
+     },
+     "se": {
+      "wikitext_103": 0.0086,
+      "pile": 0.0128,
+      "m2d2_s2orc": 0.006,
+      "ice": 0.0275,
+      "dolma_wiki": 0.0044,
+      "dolma_stack": 0.035,
+      "dolma_reddit": 0.0057,
+      "dolma_pes2o": 0.0032,
+      "dolma_common-crawl": 0.0027,
+      "dolma_books": 0.0087,
+      "c4_en": 0.0026
+     },
+     "mean_diff": 0.010914632809010394,
+     "spread_across_sets": 0.09565598657895644,
+     "sign_changes": true
+    },
+    "300M": {
+     "diff": {
+      "wikitext_103": 0.0555,
+      "pile": 0.0293,
+      "m2d2_s2orc": -0.1165,
+      "ice": 0.0545,
+      "dolma_wiki": 0.0562,
+      "dolma_stack": -0.0188,
+      "dolma_reddit": 0.187,
+      "dolma_pes2o": -0.0745,
+      "dolma_common-crawl": 0.1353,
+      "dolma_books": -0.0324,
+      "c4_en": 0.1087
+     },
+     "se": {
+      "wikitext_103": 0.0076,
+      "pile": 0.0087,
+      "m2d2_s2orc": 0.005,
+      "ice": 0.029,
+      "dolma_wiki": 0.0047,
+      "dolma_stack": 0.0255,
+      "dolma_reddit": 0.004,
+      "dolma_pes2o": 0.0038,
+      "dolma_common-crawl": 0.0041,
+      "dolma_books": 0.0075,
+      "c4_en": 0.0041
+     },
+     "mean_diff": 0.034931286258428236,
+     "spread_across_sets": 0.09070348600074016,
+     "sign_changes": true
+    },
+    "1B": {
+     "diff": {
+      "wikitext_103": 0.0622,
+      "pile": 0.0304,
+      "m2d2_s2orc": -0.0828,
+      "ice": 0.0606,
+      "dolma_wiki": 0.0611,
+      "dolma_stack": -0.0278,
+      "dolma_reddit": 0.1929,
+      "dolma_pes2o": -0.0479,
+      "dolma_common-crawl": 0.1454,
+      "dolma_books": -0.0119,
+      "c4_en": 0.1229
+     },
+     "se": {
+      "wikitext_103": 0.0055,
+      "pile": 0.0139,
+      "m2d2_s2orc": 0.004,
+      "ice": 0.051,
+      "dolma_wiki": 0.0026,
+      "dolma_stack": 0.0638,
+      "dolma_reddit": 0.0027,
+      "dolma_pes2o": 0.0012,
+      "dolma_common-crawl": 0.0013,
+      "dolma_books": 0.0069,
+      "c4_en": 0.0011
+     },
+     "mean_diff": 0.045909446309665064,
+     "spread_across_sets": 0.08516722479024721,
+     "sign_changes": true
+    }
+   },
+   "DCLM-Baseline (QC 7%, FW3)": {
+    "150M": {
+     "diff": {
+      "wikitext_103": 0.0732,
+      "pile": 0.1145,
+      "m2d2_s2orc": -0.1283,
+      "ice": 0.1036,
+      "dolma_wiki": 0.1048,
+      "dolma_stack": 0.0708,
+      "dolma_reddit": 0.334,
+      "dolma_pes2o": -0.0527,
+      "dolma_common-crawl": 0.2453,
+      "dolma_books": 0.0414,
+      "c4_en": 0.2074
+     },
+     "se": {
+      "wikitext_103": 0.0086,
+      "pile": 0.0128,
+      "m2d2_s2orc": 0.006,
+      "ice": 0.0275,
+      "dolma_wiki": 0.0044,
+      "dolma_stack": 0.035,
+      "dolma_reddit": 0.0057,
+      "dolma_pes2o": 0.0032,
+      "dolma_common-crawl": 0.0027,
+      "dolma_books": 0.0087,
+      "c4_en": 0.0026
+     },
+     "mean_diff": 0.1012658750383168,
+     "spread_across_sets": 0.1296460718898509,
+     "sign_changes": true
+    },
+    "300M": {
+     "diff": {
+      "wikitext_103": 0.1067,
+      "pile": 0.1263,
+      "m2d2_s2orc": -0.0828,
+      "ice": 0.1364,
+      "dolma_wiki": 0.1263,
+      "dolma_stack": 0.0788,
+      "dolma_reddit": 0.3608,
+      "dolma_pes2o": -0.0232,
+      "dolma_common-crawl": 0.2654,
+      "dolma_books": 0.0604,
+      "c4_en": 0.2294
+     },
+     "se": {
+      "wikitext_103": 0.0076,
+      "pile": 0.0087,
+      "m2d2_s2orc": 0.005,
+      "ice": 0.029,
+      "dolma_wiki": 0.0047,
+      "dolma_stack": 0.0255,
+      "dolma_reddit": 0.004,
+      "dolma_pes2o": 0.0038,
+      "dolma_common-crawl": 0.0041,
+      "dolma_books": 0.0075,
+      "c4_en": 0.0041
+     },
+     "mean_diff": 0.1258558782829687,
+     "spread_across_sets": 0.12572893820933417,
+     "sign_changes": true
+    },
+    "1B": {
+     "diff": {
+      "wikitext_103": 0.2281,
+      "pile": 0.2073,
+      "m2d2_s2orc": 0.0437,
+      "ice": 0.2022,
+      "dolma_wiki": 0.2078,
+      "dolma_stack": 0.1584,
+      "dolma_reddit": 0.4316,
+      "dolma_pes2o": 0.0727,
+      "dolma_common-crawl": 0.3407,
+      "dolma_books": 0.1639,
+      "c4_en": 0.3104
+     },
+     "se": {
+      "wikitext_103": 0.0055,
+      "pile": 0.0139,
+      "m2d2_s2orc": 0.004,
+      "ice": 0.051,
+      "dolma_wiki": 0.0026,
+      "dolma_stack": 0.0638,
+      "dolma_reddit": 0.0027,
+      "dolma_pes2o": 0.0012,
+      "dolma_common-crawl": 0.0013,
+      "dolma_books": 0.0069,
+      "c4_en": 0.0011
+     },
+     "mean_diff": 0.21515794319913406,
+     "spread_across_sets": 0.11299950384581611,
+     "sign_changes": false
+    }
+   },
+   "DCLM-Baseline (QC FW 10%)": {
+    "150M": {
+     "diff": {
+      "wikitext_103": 0.0205,
+      "pile": 0.0798,
+      "m2d2_s2orc": -0.12,
+      "ice": 0.0737,
+      "dolma_wiki": 0.0507,
+      "dolma_stack": 0.0548,
+      "dolma_reddit": 0.298,
+      "dolma_pes2o": -0.0784,
+      "dolma_common-crawl": 0.198,
+      "dolma_books": -0.0707,
+      "c4_en": 0.16
+     },
+     "se": {
+      "wikitext_103": 0.0086,
+      "pile": 0.0128,
+      "m2d2_s2orc": 0.006,
+      "ice": 0.0275,
+      "dolma_wiki": 0.0044,
+      "dolma_stack": 0.035,
+      "dolma_reddit": 0.0057,
+      "dolma_pes2o": 0.0032,
+      "dolma_common-crawl": 0.0027,
+      "dolma_books": 0.0087,
+      "c4_en": 0.0026
+     },
+     "mean_diff": 0.060583510268607484,
+     "spread_across_sets": 0.12511657558846404,
+     "sign_changes": true
+    },
+    "300M": {
+     "diff": {
+      "wikitext_103": 0.0554,
+      "pile": 0.0959,
+      "m2d2_s2orc": -0.0762,
+      "ice": 0.1346,
+      "dolma_wiki": 0.0683,
+      "dolma_stack": 0.0734,
+      "dolma_reddit": 0.3195,
+      "dolma_pes2o": -0.0505,
+      "dolma_common-crawl": 0.2161,
+      "dolma_books": -0.0516,
+      "c4_en": 0.1796
+     },
+     "se": {
+      "wikitext_103": 0.0076,
+      "pile": 0.0087,
+      "m2d2_s2orc": 0.005,
+      "ice": 0.029,
+      "dolma_wiki": 0.0047,
+      "dolma_stack": 0.0255,
+      "dolma_reddit": 0.004,
+      "dolma_pes2o": 0.0038,
+      "dolma_common-crawl": 0.0041,
+      "dolma_books": 0.0075,
+      "c4_en": 0.0041
+     },
+     "mean_diff": 0.08768112267568676,
+     "spread_across_sets": 0.12162883283178473,
+     "sign_changes": true
+    },
+    "1B": {
+     "diff": {
+      "wikitext_103": 0.1085,
+      "pile": 0.1138,
+      "m2d2_s2orc": -0.0039,
+      "ice": 0.1123,
+      "dolma_wiki": 0.1045,
+      "dolma_stack": 0.0683,
+      "dolma_reddit": 0.3519,
+      "dolma_pes2o": 0.0023,
+      "dolma_common-crawl": 0.2511,
+      "dolma_books": 0.0002,
+      "c4_en": 0.2189
+     },
+     "se": {
+      "wikitext_103": 0.0055,
+      "pile": 0.0139,
+      "m2d2_s2orc": 0.004,
+      "ice": 0.051,
+      "dolma_wiki": 0.0026,
+      "dolma_stack": 0.0638,
+      "dolma_reddit": 0.0027,
+      "dolma_pes2o": 0.0012,
+      "dolma_common-crawl": 0.0013,
+      "dolma_books": 0.0069,
+      "c4_en": 0.0011
+     },
+     "mean_diff": 0.12070980434880309,
+     "spread_across_sets": 0.11288703265591968,
+     "sign_changes": false
+    }
+   },
+   "DCLM-Baseline (QC FW 3%)": {
+    "150M": {
+     "diff": {
+      "wikitext_103": 0.1062,
+      "pile": 0.1821,
+      "m2d2_s2orc": -0.0828,
+      "ice": 0.1577,
+      "dolma_wiki": 0.1488,
+      "dolma_stack": 0.1607,
+      "dolma_reddit": 0.422,
+      "dolma_pes2o": -0.0038,
+      "dolma_common-crawl": 0.3135,
+      "dolma_books": 0.0781,
+      "c4_en": 0.2693
+     },
+     "se": {
+      "wikitext_103": 0.0086,
+      "pile": 0.0128,
+      "m2d2_s2orc": 0.006,
+      "ice": 0.0275,
+      "dolma_wiki": 0.0044,
+      "dolma_stack": 0.035,
+      "dolma_reddit": 0.0057,
+      "dolma_pes2o": 0.0032,
+      "dolma_common-crawl": 0.0027,
+      "dolma_books": 0.0087,
+      "c4_en": 0.0026
+     },
+     "mean_diff": 0.15925426194599782,
+     "spread_across_sets": 0.14147254559706945,
+     "sign_changes": true
+    },
+    "300M": {
+     "diff": {
+      "wikitext_103": 0.1701,
+      "pile": 0.2113,
+      "m2d2_s2orc": -0.0224,
+      "ice": 0.1897,
+      "dolma_wiki": 0.1844,
+      "dolma_stack": 0.1806,
+      "dolma_reddit": 0.4564,
+      "dolma_pes2o": 0.0449,
+      "dolma_common-crawl": 0.3481,
+      "dolma_books": 0.1152,
+      "c4_en": 0.3058
+     },
+     "se": {
+      "wikitext_103": 0.0076,
+      "pile": 0.0087,
+      "m2d2_s2orc": 0.005,
+      "ice": 0.029,
+      "dolma_wiki": 0.0047,
+      "dolma_stack": 0.0255,
+      "dolma_reddit": 0.004,
+      "dolma_pes2o": 0.0038,
+      "dolma_common-crawl": 0.0041,
+      "dolma_books": 0.0075,
+      "c4_en": 0.0041
+     },
+     "mean_diff": 0.19854923711670747,
+     "spread_across_sets": 0.13464171069483846,
+     "sign_changes": true
+    },
+    "1B": {
+     "diff": {
+      "wikitext_103": 0.3613,
+      "pile": 0.3536,
+      "m2d2_s2orc": 0.1728,
+      "ice": 0.3155,
+      "dolma_wiki": 0.3443,
+      "dolma_stack": 0.3039,
+      "dolma_reddit": 0.5929,
+      "dolma_pes2o": 0.2058,
+      "dolma_common-crawl": 0.487,
+      "dolma_books": 0.3016,
+      "c4_en": 0.4553
+     },
+     "se": {
+      "wikitext_103": 0.0055,
+      "pile": 0.0139,
+      "m2d2_s2orc": 0.004,
+      "ice": 0.051,
+      "dolma_wiki": 0.0026,
+      "dolma_stack": 0.0638,
+      "dolma_reddit": 0.0027,
+      "dolma_pes2o": 0.0012,
+      "dolma_common-crawl": 0.0013,
+      "dolma_books": 0.0069,
+      "c4_en": 0.0011
+     },
+     "mean_diff": 0.35400073369368223,
+     "spread_across_sets": 0.1211352292119193,
+     "sign_changes": false
+    }
+   }
+  },
+  "F_Falcon": {
+   "Falcon+CC (QC 10%)": {
+    "150M": {
+     "diff": {
+      "wikitext_103": 0.1544,
+      "pile": 0.0555,
+      "m2d2_s2orc": -0.152,
+      "ice": 0.1102,
+      "dolma_wiki": 0.1702,
+      "dolma_stack": -0.0427,
+      "dolma_reddit": -0.1099,
+      "dolma_pes2o": 0.0095,
+      "dolma_common-crawl": 0.142,
+      "dolma_books": 0.1125,
+      "c4_en": 0.1517
+     },
+     "se": {
+      "wikitext_103": 0.0086,
+      "pile": 0.0128,
+      "m2d2_s2orc": 0.006,
+      "ice": 0.0275,
+      "dolma_wiki": 0.0044,
+      "dolma_stack": 0.035,
+      "dolma_reddit": 0.0057,
+      "dolma_pes2o": 0.0032,
+      "dolma_common-crawl": 0.0027,
+      "dolma_books": 0.0087,
+      "c4_en": 0.0026
+     },
+     "mean_diff": 0.054671040937790204,
+     "spread_across_sets": 0.11318147642976699,
+     "sign_changes": true
+    },
+    "300M": {
+     "diff": {
+      "wikitext_103": 0.1196,
+      "pile": 0.0399,
+      "m2d2_s2orc": -0.1402,
+      "ice": 0.0818,
+      "dolma_wiki": 0.1484,
+      "dolma_stack": -0.0699,
+      "dolma_reddit": -0.1117,
+      "dolma_pes2o": 0.0024,
+      "dolma_common-crawl": 0.123,
+      "dolma_books": 0.0981,
+      "c4_en": 0.1423
+     },
+     "se": {
+      "wikitext_103": 0.0076,
+      "pile": 0.0087,
+      "m2d2_s2orc": 0.005,
+      "ice": 0.029,
+      "dolma_wiki": 0.0047,
+      "dolma_stack": 0.0255,
+      "dolma_reddit": 0.004,
+      "dolma_pes2o": 0.0038,
+      "dolma_common-crawl": 0.0041,
+      "dolma_books": 0.0075,
+      "c4_en": 0.0041
+     },
+     "mean_diff": 0.03941314220848182,
+     "spread_across_sets": 0.1046533845882439,
+     "sign_changes": true
+    },
+    "1B": {
+     "diff": {
+      "wikitext_103": 0.1102,
+      "pile": 0.0452,
+      "m2d2_s2orc": -0.0943,
+      "ice": 0.0867,
+      "dolma_wiki": 0.1339,
+      "dolma_stack": -0.0595,
+      "dolma_reddit": -0.0949,
+      "dolma_pes2o": 0.0018,
+      "dolma_common-crawl": 0.123,
+      "dolma_books": 0.0937,
+      "c4_en": 0.1439
+     },
+     "se": {
+      "wikitext_103": 0.0055,
+      "pile": 0.0139,
+      "m2d2_s2orc": 0.004,
+      "ice": 0.051,
+      "dolma_wiki": 0.0026,
+      "dolma_stack": 0.0638,
+      "dolma_reddit": 0.0027,
+      "dolma_pes2o": 0.0012,
+      "dolma_common-crawl": 0.0013,
+      "dolma_books": 0.0069,
+      "c4_en": 0.0011
+     },
+     "mean_diff": 0.044532407130823515,
+     "spread_across_sets": 0.09157387545531705,
+     "sign_changes": true
+    }
+   },
+   "Falcon+CC (QC 20%)": {
+    "150M": {
+     "diff": {
+      "wikitext_103": 0.084,
+      "pile": -0.0027,
+      "m2d2_s2orc": -0.1321,
+      "ice": 0.0626,
+      "dolma_wiki": 0.1124,
+      "dolma_stack": -0.0978,
+      "dolma_reddit": -0.0863,
+      "dolma_pes2o": -0.0376,
+      "dolma_common-crawl": 0.0792,
+      "dolma_books": -0.032,
+      "c4_en": 0.0993
+     },
+     "se": {
+      "wikitext_103": 0.0086,
+      "pile": 0.0128,
+      "m2d2_s2orc": 0.006,
+      "ice": 0.0275,
+      "dolma_wiki": 0.0044,
+      "dolma_stack": 0.035,
+      "dolma_reddit": 0.0057,
+      "dolma_pes2o": 0.0032,
+      "dolma_common-crawl": 0.0027,
+      "dolma_books": 0.0087,
+      "c4_en": 0.0026
+     },
+     "mean_diff": 0.004453244491775774,
+     "spread_across_sets": 0.08742373373651685,
+     "sign_changes": true
+    },
+    "300M": {
+     "diff": {
+      "wikitext_103": 0.0631,
+      "pile": -0.0056,
+      "m2d2_s2orc": -0.1154,
+      "ice": 0.0284,
+      "dolma_wiki": 0.0985,
+      "dolma_stack": -0.0729,
+      "dolma_reddit": -0.0881,
+      "dolma_pes2o": -0.0363,
+      "dolma_common-crawl": 0.0742,
+      "dolma_books": -0.0374,
+      "c4_en": 0.0902
+     },
+     "se": {
+      "wikitext_103": 0.0076,
+      "pile": 0.0087,
+      "m2d2_s2orc": 0.005,
+      "ice": 0.029,
+      "dolma_wiki": 0.0047,
+      "dolma_stack": 0.0255,
+      "dolma_reddit": 0.004,
+      "dolma_pes2o": 0.0038,
+      "dolma_common-crawl": 0.0041,
+      "dolma_books": 0.0075,
+      "c4_en": 0.0041
+     },
+     "mean_diff": -0.00011243769354842634,
+     "spread_across_sets": 0.07568092383275118,
+     "sign_changes": true
+    },
+    "1B": {
+     "diff": {
+      "wikitext_103": 0.0554,
+      "pile": 0.0052,
+      "m2d2_s2orc": -0.0851,
+      "ice": 0.0285,
+      "dolma_wiki": 0.0842,
+      "dolma_stack": -0.0535,
+      "dolma_reddit": -0.0749,
+      "dolma_pes2o": -0.032,
+      "dolma_common-crawl": 0.0774,
+      "dolma_books": -0.0358,
+      "c4_en": 0.0909
+     },
+     "se": {
+      "wikitext_103": 0.0055,
+      "pile": 0.0139,
+      "m2d2_s2orc": 0.004,
+      "ice": 0.051,
+      "dolma_wiki": 0.0026,
+      "dolma_stack": 0.0638,
+      "dolma_reddit": 0.0027,
+      "dolma_pes2o": 0.0012,
+      "dolma_common-crawl": 0.0013,
+      "dolma_books": 0.0069,
+      "c4_en": 0.0011
+     },
+     "mean_diff": 0.005467792311675429,
+     "spread_across_sets": 0.0655217245453746,
+     "sign_changes": true
+    }
+   },
+   "Falcon+CC (QC Orig 10%)": {
+    "150M": {
+     "diff": {
+      "wikitext_103": 0.0734,
+      "pile": -0.0363,
+      "m2d2_s2orc": -0.1661,
+      "ice": 0.0486,
+      "dolma_wiki": 0.1155,
+      "dolma_stack": -0.3104,
+      "dolma_reddit": -0.0862,
+      "dolma_pes2o": -0.0027,
+      "dolma_common-crawl": 0.1058,
+      "dolma_books": 0.0991,
+      "c4_en": 0.1172
+     },
+     "se": {
+      "wikitext_103": 0.0086,
+      "pile": 0.0128,
+      "m2d2_s2orc": 0.006,
+      "ice": 0.0275,
+      "dolma_wiki": 0.0044,
+      "dolma_stack": 0.035,
+      "dolma_reddit": 0.0057,
+      "dolma_pes2o": 0.0032,
+      "dolma_common-crawl": 0.0027,
+      "dolma_books": 0.0087,
+      "c4_en": 0.0026
+     },
+     "mean_diff": -0.0038272948777021798,
+     "spread_across_sets": 0.1372436094679776,
+     "sign_changes": true
+    },
+    "300M": {
+     "diff": {
+      "wikitext_103": 0.0502,
+      "pile": -0.0281,
+      "m2d2_s2orc": -0.145,
+      "ice": 0.0301,
+      "dolma_wiki": 0.1085,
+      "dolma_stack": -0.263,
+      "dolma_reddit": -0.0818,
+      "dolma_pes2o": 0.0001,
+      "dolma_common-crawl": 0.1007,
+      "dolma_books": 0.1049,
+      "c4_en": 0.1202
+     },
+     "se": {
+      "wikitext_103": 0.0076,
+      "pile": 0.0087,
+      "m2d2_s2orc": 0.005,
+      "ice": 0.029,
+      "dolma_wiki": 0.0047,
+      "dolma_stack": 0.0255,
+      "dolma_reddit": 0.004,
+      "dolma_pes2o": 0.0038,
+      "dolma_common-crawl": 0.0041,
+      "dolma_books": 0.0075,
+      "c4_en": 0.0041
+     },
+     "mean_diff": -0.00027602904710371574,
+     "spread_across_sets": 0.12184929523660017,
+     "sign_changes": true
+    },
+    "1B": {
+     "diff": {
+      "wikitext_103": 0.0486,
+      "pile": -0.0028,
+      "m2d2_s2orc": -0.0963,
+      "ice": 0.0258,
+      "dolma_wiki": 0.0932,
+      "dolma_stack": -0.2009,
+      "dolma_reddit": -0.0731,
+      "dolma_pes2o": -0.0021,
+      "dolma_common-crawl": 0.0973,
+      "dolma_books": 0.107,
+      "c4_en": 0.1169
+     },
+     "se": {
+      "wikitext_103": 0.0055,
+      "pile": 0.0139,
+      "m2d2_s2orc": 0.004,
+      "ice": 0.051,
+      "dolma_wiki": 0.0026,
+      "dolma_stack": 0.0638,
+      "dolma_reddit": 0.0027,
+      "dolma_pes2o": 0.0012,
+      "dolma_common-crawl": 0.0013,
+      "dolma_books": 0.0069,
+      "c4_en": 0.0011
+     },
+     "mean_diff": 0.010332549238748833,
+     "spread_across_sets": 0.10005427494217553,
+     "sign_changes": true
+    }
+   },
+   "Falcon+CC (QC Tulu 10%)": {
+    "150M": {
+     "diff": {
+      "wikitext_103": -0.0563,
+      "pile": -0.1226,
+      "m2d2_s2orc": -0.3605,
+      "ice": 0.0085,
+      "dolma_wiki": -0.0451,
+      "dolma_stack": -0.3027,
+      "dolma_reddit": 0.0989,
+      "dolma_pes2o": -0.2177,
+      "dolma_common-crawl": 0.0908,
+      "dolma_books": -0.1307,
+      "c4_en": 0.0856
+     },
+     "se": {
+      "wikitext_103": 0.0086,
+      "pile": 0.0128,
+      "m2d2_s2orc": 0.006,
+      "ice": 0.0275,
+      "dolma_wiki": 0.0044,
+      "dolma_stack": 0.035,
+      "dolma_reddit": 0.0057,
+      "dolma_pes2o": 0.0032,
+      "dolma_common-crawl": 0.0027,
+      "dolma_books": 0.0087,
+      "c4_en": 0.0026
+     },
+     "mean_diff": -0.08652330583310543,
+     "spread_across_sets": 0.15791139717135322,
+     "sign_changes": true
+    },
+    "300M": {
+     "diff": {
+      "wikitext_103": -0.0649,
+      "pile": -0.1037,
+      "m2d2_s2orc": -0.3314,
+      "ice": 0.0244,
+      "dolma_wiki": -0.0448,
+      "dolma_stack": -0.2386,
+      "dolma_reddit": 0.0977,
+      "dolma_pes2o": -0.1957,
+      "dolma_common-crawl": 0.0924,
+      "dolma_books": -0.1255,
+      "c4_en": 0.0864
+     },
+     "se": {
+      "wikitext_103": 0.0076,
+      "pile": 0.0087,
+      "m2d2_s2orc": 0.005,
+      "ice": 0.029,
+      "dolma_wiki": 0.0047,
+      "dolma_stack": 0.0255,
+      "dolma_reddit": 0.004,
+      "dolma_pes2o": 0.0038,
+      "dolma_common-crawl": 0.0041,
+      "dolma_books": 0.0075,
+      "c4_en": 0.0041
+     },
+     "mean_diff": -0.07305966955332394,
+     "spread_across_sets": 0.14324591038394494,
+     "sign_changes": true
+    },
+    "1B": {
+     "diff": {
+      "wikitext_103": -0.049,
+      "pile": -0.0739,
+      "m2d2_s2orc": -0.2527,
+      "ice": 0.0122,
+      "dolma_wiki": -0.0336,
+      "dolma_stack": -0.1811,
+      "dolma_reddit": 0.1101,
+      "dolma_pes2o": -0.156,
+      "dolma_common-crawl": 0.1017,
+      "dolma_books": -0.1063,
+      "c4_en": 0.0941
+     },
+     "se": {
+      "wikitext_103": 0.0055,
+      "pile": 0.0139,
+      "m2d2_s2orc": 0.004,
+      "ice": 0.051,
+      "dolma_wiki": 0.0026,
+      "dolma_stack": 0.0638,
+      "dolma_reddit": 0.0027,
+      "dolma_pes2o": 0.0012,
+      "dolma_common-crawl": 0.0013,
+      "dolma_books": 0.0069,
+      "c4_en": 0.0011
+     },
+     "mean_diff": -0.04857974966291801,
+     "spread_across_sets": 0.12113793639153268,
+     "sign_changes": true
+    }
+   }
+  },
+  "F_Dolma": {
+   "Dolma1.7 (no Flan)": {
+    "150M": {
+     "diff": {
+      "wikitext_103": 0.0296,
+      "pile": 0.0047,
+      "m2d2_s2orc": 0.0055,
+      "ice": 0.0042,
+      "dolma_wiki": 0.0053,
+      "dolma_stack": -0.0002,
+      "dolma_reddit": -0.002,
+      "dolma_pes2o": -0.0021,
+      "dolma_common-crawl": -0.0,
+      "dolma_books": 0.005,
+      "c4_en": 0.0
+     },
+     "se": {
+      "wikitext_103": 0.0086,
+      "pile": 0.0128,
+      "m2d2_s2orc": 0.006,
+      "ice": 0.0275,
+      "dolma_wiki": 0.0044,
+      "dolma_stack": 0.035,
+      "dolma_reddit": 0.0057,
+      "dolma_pes2o": 0.0032,
+      "dolma_common-crawl": 0.0027,
+      "dolma_books": 0.0087,
+      "c4_en": 0.0026
+     },
+     "mean_diff": 0.004547530549622657,
+     "spread_across_sets": 0.008830417052147358,
+     "sign_changes": false
+    },
+    "300M": {
+     "diff": {
+      "wikitext_103": 0.0296,
+      "pile": 0.0021,
+      "m2d2_s2orc": -0.0017,
+      "ice": 0.007,
+      "dolma_wiki": 0.0034,
+      "dolma_stack": -0.002,
+      "dolma_reddit": -0.0034,
+      "dolma_pes2o": -0.0017,
+      "dolma_common-crawl": 0.0001,
+      "dolma_books": 0.0008,
+      "c4_en": -0.0022
+     },
+     "se": {
+      "wikitext_103": 0.0076,
+      "pile": 0.0087,
+      "m2d2_s2orc": 0.005,
+      "ice": 0.029,
+      "dolma_wiki": 0.0047,
+      "dolma_stack": 0.0255,
+      "dolma_reddit": 0.004,
+      "dolma_pes2o": 0.0038,
+      "dolma_common-crawl": 0.0041,
+      "dolma_books": 0.0075,
+      "c4_en": 0.0041
+     },
+     "mean_diff": 0.002898087678593362,
+     "spread_across_sets": 0.009355650902929691,
+     "sign_changes": false
+    },
+    "1B": {
+     "diff": {
+      "wikitext_103": 0.0178,
+      "pile": 0.0024,
+      "m2d2_s2orc": -0.0005,
+      "ice": 0.0043,
+      "dolma_wiki": 0.0032,
+      "dolma_stack": -0.0001,
+      "dolma_reddit": -0.0011,
+      "dolma_pes2o": -0.0024,
+      "dolma_common-crawl": -0.0007,
+      "dolma_books": 0.0019,
+      "c4_en": -0.0014
+     },
+     "se": {
+      "wikitext_103": 0.0055,
+      "pile": 0.0139,
+      "m2d2_s2orc": 0.004,
+      "ice": 0.051,
+      "dolma_wiki": 0.0026,
+      "dolma_stack": 0.0638,
+      "dolma_reddit": 0.0027,
+      "dolma_pes2o": 0.0012,
+      "dolma_common-crawl": 0.0013,
+      "dolma_books": 0.0069,
+      "c4_en": 0.0011
+     },
+     "mean_diff": 0.002128639555053188,
+     "spread_across_sets": 0.005613940248164767,
+     "sign_changes": false
+    }
+   },
+   "Dolma1.7 (no Reddit)": {
+    "150M": {
+     "diff": {
+      "wikitext_103": -0.0024,
+      "pile": -0.0027,
+      "m2d2_s2orc": -0.0032,
+      "ice": 0.0014,
+      "dolma_wiki": -0.0051,
+      "dolma_stack": -0.0062,
+      "dolma_reddit": 0.1444,
+      "dolma_pes2o": -0.0101,
+      "dolma_common-crawl": 0.0009,
+      "dolma_books": -0.0059,
+      "c4_en": -0.0024
+     },
+     "se": {
+      "wikitext_103": 0.0086,
+      "pile": 0.0128,
+      "m2d2_s2orc": 0.006,
+      "ice": 0.0275,
+      "dolma_wiki": 0.0044,
+      "dolma_stack": 0.035,
+      "dolma_reddit": 0.0057,
+      "dolma_pes2o": 0.0032,
+      "dolma_common-crawl": 0.0027,
+      "dolma_books": 0.0087,
+      "c4_en": 0.0026
+     },
+     "mean_diff": 0.009899177573254021,
+     "spread_across_sets": 0.04474164060702543,
+     "sign_changes": true
+    },
+    "300M": {
+     "diff": {
+      "wikitext_103": 0.0012,
+      "pile": -0.0025,
+      "m2d2_s2orc": -0.005,
+      "ice": 0.0024,
+      "dolma_wiki": -0.0024,
+      "dolma_stack": -0.0036,
+      "dolma_reddit": 0.1459,
+      "dolma_pes2o": -0.006,
+      "dolma_common-crawl": 0.0023,
+      "dolma_books": -0.0063,
+      "c4_en": -0.0008
+     },
+     "se": {
+      "wikitext_103": 0.0076,
+      "pile": 0.0087,
+      "m2d2_s2orc": 0.005,
+      "ice": 0.029,
+      "dolma_wiki": 0.0047,
+      "dolma_stack": 0.0255,
+      "dolma_reddit": 0.004,
+      "dolma_pes2o": 0.0038,
+      "dolma_common-crawl": 0.0041,
+      "dolma_books": 0.0075,
+      "c4_en": 0.0041
+     },
+     "mean_diff": 0.011386052707792875,
+     "spread_across_sets": 0.044707169581810695,
+     "sign_changes": false
+    },
+    "1B": {
+     "diff": {
+      "wikitext_103": -0.0012,
+      "pile": -0.0034,
+      "m2d2_s2orc": -0.0059,
+      "ice": 0.0028,
+      "dolma_wiki": -0.0047,
+      "dolma_stack": -0.0038,
+      "dolma_reddit": 0.1399,
+      "dolma_pes2o": -0.0068,
+      "dolma_common-crawl": -0.0015,
+      "dolma_books": -0.0058,
+      "c4_en": -0.0029
+     },
+     "se": {
+      "wikitext_103": 0.0055,
+      "pile": 0.0139,
+      "m2d2_s2orc": 0.004,
+      "ice": 0.051,
+      "dolma_wiki": 0.0026,
+      "dolma_stack": 0.0638,
+      "dolma_reddit": 0.0027,
+      "dolma_pes2o": 0.0012,
+      "dolma_common-crawl": 0.0013,
+      "dolma_books": 0.0069,
+      "c4_en": 0.0011
+     },
+     "mean_diff": 0.009700995677170431,
+     "spread_across_sets": 0.043269932870307344,
+     "sign_changes": true
+    }
+   },
+   "Dolma1.7 (no code)": {
+    "150M": {
+     "diff": {
+      "wikitext_103": -0.0182,
+      "pile": 0.1078,
+      "m2d2_s2orc": -0.0014,
+      "ice": 0.0056,
+      "dolma_wiki": -0.0341,
+      "dolma_stack": 0.5838,
+      "dolma_reddit": -0.0261,
+      "dolma_pes2o": -0.0237,
+      "dolma_common-crawl": -0.0313,
+      "dolma_books": -0.0239,
+      "c4_en": -0.0242
+     },
+     "se": {
+      "wikitext_103": 0.0086,
+      "pile": 0.0128,
+      "m2d2_s2orc": 0.006,
+      "ice": 0.0275,
+      "dolma_wiki": 0.0044,
+      "dolma_stack": 0.035,
+      "dolma_reddit": 0.0057,
+      "dolma_pes2o": 0.0032,
+      "dolma_common-crawl": 0.0027,
+      "dolma_books": 0.0087,
+      "c4_en": 0.0026
+     },
+     "mean_diff": 0.04675544808481269,
+     "spread_across_sets": 0.18257239226042493,
+     "sign_changes": true
+    },
+    "300M": {
+     "diff": {
+      "wikitext_103": -0.0163,
+      "pile": 0.0899,
+      "m2d2_s2orc": -0.0091,
+      "ice": 0.0072,
+      "dolma_wiki": -0.029,
+      "dolma_stack": 0.5148,
+      "dolma_reddit": -0.024,
+      "dolma_pes2o": -0.0185,
+      "dolma_common-crawl": -0.026,
+      "dolma_books": -0.0258,
+      "c4_en": -0.0223
+     },
+     "se": {
+      "wikitext_103": 0.0076,
+      "pile": 0.0087,
+      "m2d2_s2orc": 0.005,
+      "ice": 0.029,
+      "dolma_wiki": 0.0047,
+      "dolma_stack": 0.0255,
+      "dolma_reddit": 0.004,
+      "dolma_pes2o": 0.0038,
+      "dolma_common-crawl": 0.0041,
+      "dolma_books": 0.0075,
+      "c4_en": 0.0041
+     },
+     "mean_diff": 0.040077265924100276,
+     "spread_across_sets": 0.16105467728754996,
+     "sign_changes": true
+    },
+    "1B": {
+     "diff": {
+      "wikitext_103": -0.0182,
+      "pile": 0.0674,
+      "m2d2_s2orc": -0.0097,
+      "ice": 0.0055,
+      "dolma_wiki": -0.027,
+      "dolma_stack": 0.4188,
+      "dolma_reddit": -0.0209,
+      "dolma_pes2o": -0.018,
+      "dolma_common-crawl": -0.0245,
+      "dolma_books": -0.0256,
+      "c4_en": -0.0215
+     },
+     "se": {
+      "wikitext_103": 0.0055,
+      "pile": 0.0139,
+      "m2d2_s2orc": 0.004,
+      "ice": 0.051,
+      "dolma_wiki": 0.0026,
+      "dolma_stack": 0.0638,
+      "dolma_reddit": 0.0027,
+      "dolma_pes2o": 0.0012,
+      "dolma_common-crawl": 0.0013,
+      "dolma_books": 0.0069,
+      "c4_en": 0.0011
+     },
+     "mean_diff": 0.02966365978480826,
+     "spread_across_sets": 0.13188277942946974,
+     "sign_changes": true
+    }
+   },
+   "Dolma1.7 (no math, code)": {
+    "150M": {
+     "diff": {
+      "wikitext_103": -0.0159,
+      "pile": 0.2038,
+      "m2d2_s2orc": 0.2464,
+      "ice": 0.019,
+      "dolma_wiki": -0.0362,
+      "dolma_stack": 0.7869,
+      "dolma_reddit": -0.0324,
+      "dolma_pes2o": 0.1658,
+      "dolma_common-crawl": -0.0369,
+      "dolma_books": -0.0362,
+      "c4_en": -0.0254
+     },
+     "se": {
+      "wikitext_103": 0.0086,
+      "pile": 0.0128,
+      "m2d2_s2orc": 0.006,
+      "ice": 0.0275,
+      "dolma_wiki": 0.0044,
+      "dolma_stack": 0.035,
+      "dolma_reddit": 0.0057,
+      "dolma_pes2o": 0.0032,
+      "dolma_common-crawl": 0.0027,
+      "dolma_books": 0.0087,
+      "c4_en": 0.0026
+     },
+     "mean_diff": 0.112620882771572,
+     "spread_across_sets": 0.24813016216699543,
+     "sign_changes": true
+    },
+    "300M": {
+     "diff": {
+      "wikitext_103": -0.0049,
+      "pile": 0.1794,
+      "m2d2_s2orc": 0.2207,
+      "ice": 0.0117,
+      "dolma_wiki": -0.0303,
+      "dolma_stack": 0.679,
+      "dolma_reddit": -0.0286,
+      "dolma_pes2o": 0.1558,
+      "dolma_common-crawl": -0.0295,
+      "dolma_books": -0.0338,
+      "c4_en": -0.0223
+     },
+     "se": {
+      "wikitext_103": 0.0076,
+      "pile": 0.0087,
+      "m2d2_s2orc": 0.005,
+      "ice": 0.029,
+      "dolma_wiki": 0.0047,
+      "dolma_stack": 0.0255,
+      "dolma_reddit": 0.004,
+      "dolma_pes2o": 0.0038,
+      "dolma_common-crawl": 0.0041,
+      "dolma_books": 0.0075,
+      "c4_en": 0.0041
+     },
+     "mean_diff": 0.0997494054109206,
+     "spread_across_sets": 0.2147615735845892,
+     "sign_changes": true
+    },
+    "1B": {
+     "diff": {
+      "wikitext_103": -0.0162,
+      "pile": 0.1327,
+      "m2d2_s2orc": 0.1733,
+      "ice": 0.0134,
+      "dolma_wiki": -0.0298,
+      "dolma_stack": 0.5374,
+      "dolma_reddit": -0.026,
+      "dolma_pes2o": 0.1334,
+      "dolma_common-crawl": -0.0311,
+      "dolma_books": -0.0335,
+      "c4_en": -0.0256
+     },
+     "se": {
+      "wikitext_103": 0.0055,
+      "pile": 0.0139,
+      "m2d2_s2orc": 0.004,
+      "ice": 0.051,
+      "dolma_wiki": 0.0026,
+      "dolma_stack": 0.0638,
+      "dolma_reddit": 0.0027,
+      "dolma_pes2o": 0.0012,
+      "dolma_common-crawl": 0.0013,
+      "dolma_books": 0.0069,
+      "c4_en": 0.0011
+     },
+     "mean_diff": 0.07527618864036416,
+     "spread_across_sets": 0.1722453396953777,
+     "sign_changes": true
+    }
+   }
+  }
+ }
+}

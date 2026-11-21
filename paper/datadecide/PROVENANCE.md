@@ -12,14 +12,17 @@ let anyone check that the plans, code and results shown here are the committed v
 | 3 Direction of filter reversals | `b5a0e73` 02:14 | `4db2641` 02:15 | `1e00425` 02:17 |
 | 4 Downstream accuracy | `37d3bb1` 02:27 | `eeb982a` 02:28 | `6ed8634` 02:30 (calibration failed) |
 | 5 and 6 Rank invariance; shared shape and within-run | `c0f49f3` 11:48 | `64eff1a` 11:51, calibrations `b837d4a` 11:51 | `b099398` 11:52 (5), `0bdbbe3` 11:54 (6) |
+| 7 Do all evaluation sets order the models the same way? | `7d8140c` 18:31; amendment 1 `174fa36` 18:46 | `c398cd1` 18:51 (code and calibration) | `858c334` 18:55 |
 
 All times are on 2026-11-21. Each plan commit contains only the plan file(s): `git show --stat <hash>`.
-Each plan file has exactly one commit: `git log -- paper/datadecide/PREREGISTRATION*.md`.
+Each plan file has exactly one commit, except `PREREGISTRATION_7.md`, which has two: the plan and amendment 1, which
+added a same-size test. Both were committed before anything they define was computed on real data:
+`git log -- paper/datadecide/PREREGISTRATION*.md`.
 
 Not pre-registered: `exploratory.py` (floor sensitivity; added with the analysis 1 results, `0e2f57f`),
 `calibration4_extra.py` (why analysis 4 failed; added with its results, `6ed8634`) and `exploratory6.py` (after
 analysis 6; `c942aa4` 11:59, later extended with the floor/exponent noise correlation without changing its other
-outputs).
+outputs), and `exploratory7.py` (after analysis 7: what the filters change, set by set).
 
 ## Every commit that touched `paper/datadecide/`, in order
 
@@ -43,3 +46,9 @@ outputs).
 | `b099398` | 2026-11-21 11:52 | Analysis 5 results: downstream accuracy rankings change beyond noise (H5 supported) |
 | `0bdbbe3` | 2026-11-21 11:54 | Analysis 6 results: recipes do not share one curve shape; rankings change within a single 1B run |
 | `c942aa4` | 2026-11-21 11:59 | Exploratory: the departure from a shared shape is exponent-shaped; stronger filters steeper with higher floors |
+| `719a928` | 2026-11-21 14:03 | Exploratory 6: measure how seed noise couples the floor and exponent estimates |
+| `ae8dbf4` | 2026-11-21 14:03 | Record the provenance of the pre-registered plans; pin the environment; track the anc README |
+| `7d8140c` | 2026-11-21 18:31 | Pre-register analysis 7: do all evaluation sets order the models the same way? |
+| `174fa36` | 2026-11-21 18:46 | Analysis 7, amendment 1: add a same-size test before touching real data |
+| `c398cd1` | 2026-11-21 18:51 | Analysis 7: code and calibration (calibrated; run before the real analysis) |
+| `858c334` | 2026-11-21 18:55 | Analysis 7 results: quality filters change what is learned, not only how fast |
