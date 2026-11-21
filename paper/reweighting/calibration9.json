@@ -1,0 +1,131 @@
+{
+ "summary": {
+  "sigma0.005_m1.0_sign+1": {
+   "datasets": 300,
+   "rejection_rate": 0.06666666666666667,
+   "median_s": 0.0004815046605901661,
+   "theory_s": 0.0
+  },
+  "sigma0.005_m1.0_sign-1": {
+   "datasets": 300,
+   "rejection_rate": 0.056666666666666664,
+   "median_s": 0.0004815046605901661,
+   "theory_s": 0.0
+  },
+  "sigma0.005_m1.05_sign+1": {
+   "datasets": 300,
+   "rejection_rate": 1.0,
+   "median_s": 0.050900445706799094,
+   "theory_s": 0.050000000000000044
+  },
+  "sigma0.005_m1.1_sign+1": {
+   "datasets": 300,
+   "rejection_rate": 1.0,
+   "median_s": 0.10618284353583118,
+   "theory_s": 0.10000000000000009
+  },
+  "sigma0.005_m1.2_sign+1": {
+   "datasets": 300,
+   "rejection_rate": 1.0,
+   "median_s": 0.20556754932032661,
+   "theory_s": 0.19999999999999996
+  },
+  "sigma0.005_m0.95_sign-1": {
+   "datasets": 300,
+   "rejection_rate": 1.0,
+   "median_s": -0.050934703216645484,
+   "theory_s": -0.050000000000000044
+  },
+  "sigma0.005_m0.9_sign-1": {
+   "datasets": 300,
+   "rejection_rate": 1.0,
+   "median_s": -0.09646838893696652,
+   "theory_s": -0.09999999999999998
+  },
+  "sigma0.01_m1.0_sign+1": {
+   "datasets": 300,
+   "rejection_rate": 0.05333333333333334,
+   "median_s": -0.0011535093528830948,
+   "theory_s": 0.0
+  },
+  "sigma0.01_m1.0_sign-1": {
+   "datasets": 300,
+   "rejection_rate": 0.04,
+   "median_s": -0.0011535093528830948,
+   "theory_s": 0.0
+  },
+  "sigma0.01_m1.05_sign+1": {
+   "datasets": 300,
+   "rejection_rate": 0.9366666666666666,
+   "median_s": 0.04841619908571445,
+   "theory_s": 0.050000000000000044
+  },
+  "sigma0.01_m1.1_sign+1": {
+   "datasets": 300,
+   "rejection_rate": 1.0,
+   "median_s": 0.10649111911629217,
+   "theory_s": 0.10000000000000009
+  },
+  "sigma0.01_m1.2_sign+1": {
+   "datasets": 300,
+   "rejection_rate": 1.0,
+   "median_s": 0.2074685246385829,
+   "theory_s": 0.19999999999999996
+  },
+  "sigma0.01_m0.95_sign-1": {
+   "datasets": 300,
+   "rejection_rate": 0.9966666666666667,
+   "median_s": -0.05060991111240045,
+   "theory_s": -0.050000000000000044
+  },
+  "sigma0.01_m0.9_sign-1": {
+   "datasets": 300,
+   "rejection_rate": 1.0,
+   "median_s": -0.09616142104195395,
+   "theory_s": -0.09999999999999998
+  },
+  "sigma0.02_m1.0_sign+1": {
+   "datasets": 300,
+   "rejection_rate": 0.04,
+   "median_s": -0.006260348778430833,
+   "theory_s": 0.0
+  },
+  "sigma0.02_m1.0_sign-1": {
+   "datasets": 300,
+   "rejection_rate": 0.05,
+   "median_s": -0.006260348778430833,
+   "theory_s": 0.0
+  },
+  "sigma0.02_m1.05_sign+1": {
+   "datasets": 300,
+   "rejection_rate": 0.5566666666666666,
+   "median_s": 0.04190113493197495,
+   "theory_s": 0.050000000000000044
+  },
+  "sigma0.02_m1.1_sign+1": {
+   "datasets": 300,
+   "rejection_rate": 0.94,
+   "median_s": 0.10512658594334941,
+   "theory_s": 0.10000000000000009
+  },
+  "sigma0.02_m1.2_sign+1": {
+   "datasets": 300,
+   "rejection_rate": 1.0,
+   "median_s": 0.20096825198507623,
+   "theory_s": 0.19999999999999996
+  },
+  "sigma0.02_m0.95_sign-1": {
+   "datasets": 300,
+   "rejection_rate": 0.6366666666666667,
+   "median_s": -0.053213490987608886,
+   "theory_s": -0.050000000000000044
+  },
+  "sigma0.02_m0.9_sign-1": {
+   "datasets": 300,
+   "rejection_rate": 0.9866666666666667,
+   "median_s": -0.09680055566162947,
+   "theory_s": -0.09999999999999998
+  }
+ },
+ "calibrated": true
+}
