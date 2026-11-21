@@ -1,0 +1,38 @@
+{
+ "a_acc12_analysis4_null": {
+  "reject": 1,
+  "reps": 100,
+  "median_T": 214.5
+ },
+ "b_ppl_analysis2_null": {
+  "reject": 1,
+  "reps": 100,
+  "median_T": 8.0
+ },
+ "c_ppl_five_tied_groups": {
+  "reject": 0,
+  "reps": 100,
+  "median_T": 35.0
+ },
+ "d_acc_informative": {
+  "reject": 0,
+  "reps": 100,
+  "median_T": 2.0
+ },
+ "d_acc_informative_trend_sd_0.1": {
+  "reject": 4,
+  "reps": 100,
+  "median_T": 8.0
+ },
+ "d_acc_informative_trend_sd_0.2": {
+  "reject": 46,
+  "reps": 100,
+  "median_T": 25.0
+ },
+ "d_acc_informative_trend_sd_0.3": {
+  "reject": 92,
+  "reps": 100,
+  "median_T": 59.0
+ },
+ "calibrated": true
+}

@@ -1,0 +1,21 @@
+{
+ "shared_sd_0.05": {
+  "reject": 1,
+  "reps": 100,
+  "median_true_reversals": 343.5,
+  "median_departure_R2": 0.07486348717716557
+ },
+ "exponent_sd_0.01": {
+  "reject": 37,
+  "reps": 100,
+  "median_true_reversals": 404.0,
+  "median_departure_R2": 0.7524063738696662
+ },
+ "exponent_sd_0.02": {
+  "reject": 99,
+  "reps": 100,
+  "median_true_reversals": 1020.5,
+  "median_departure_R2": 0.9372612345397902
+ },
+ "calibrated": true
+}
