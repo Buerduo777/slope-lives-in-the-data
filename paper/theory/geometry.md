@@ -319,7 +319,7 @@ Predictions 1 and 3 above failed.
   same noise, so the failure is not a matter of power.
 - **Prediction 3 (breadth).** True reversals are not rarer on narrow sets: 3.8% on narrow sets against 3.3% on broad
   ones, with an exact permutation p = 0.62.
-- Predictions 2 and 4 were not tested separately, because both depend on a low-rank fit that does not hold.
+- Predictions 2 and 4 were not in the pre-registration of analysis 8 and were not tested.
 
 What survives from part 2 is qualitative:
 - reversals specific to the evaluation set (G6, G7);
