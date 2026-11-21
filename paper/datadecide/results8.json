@@ -1,0 +1,803 @@
+{
+ "sets": [
+  "wikitext_103",
+  "pile",
+  "m2d2_s2orc",
+  "ice",
+  "dolma_wiki",
+  "dolma_stack",
+  "dolma_reddit",
+  "dolma_pes2o",
+  "dolma_common-crawl",
+  "dolma_books",
+  "c4_en"
+ ],
+ "sizes": [
+  "4M",
+  "6M",
+  "8M",
+  "10M",
+  "14M",
+  "16M",
+  "20M",
+  "60M",
+  "90M",
+  "150M",
+  "300M",
+  "1B"
+ ],
+ "recipes": [
+  "C4",
+  "DCLM-Baseline",
+  "DCLM-Baseline (QC 10%)",
+  "DCLM-Baseline (QC 20%)",
+  "DCLM-Baseline (QC 7%, FW2)",
+  "DCLM-Baseline (QC 7%, FW3)",
+  "DCLM-Baseline (QC FW 10%)",
+  "DCLM-Baseline (QC FW 3%)",
+  "DCLM-Baseline 25% / Dolma 75%",
+  "DCLM-Baseline 50% / Dolma 50%",
+  "DCLM-Baseline 75% / Dolma 25%",
+  "Dolma1.6++",
+  "Dolma1.7",
+  "Dolma1.7 (no Flan)",
+  "Dolma1.7 (no Reddit)",
+  "Dolma1.7 (no code)",
+  "Dolma1.7 (no math, code)",
+  "Falcon",
+  "Falcon+CC",
+  "Falcon+CC (QC 10%)",
+  "Falcon+CC (QC 20%)",
+  "Falcon+CC (QC Orig 10%)",
+  "Falcon+CC (QC Tulu 10%)",
+  "FineWeb-Edu",
+  "FineWeb-Pro"
+ ],
+ "B": 200,
+ "narrow": [
+  "dolma_stack",
+  "dolma_pes2o",
+  "m2d2_s2orc",
+  "dolma_reddit",
+  "dolma_books",
+  "dolma_wiki",
+  "wikitext_103"
+ ],
+ "broad": [
+  "pile",
+  "c4_en",
+  "dolma_common-crawl",
+  "ice"
+ ],
+ "H8a": {
+  "m_hat": 6,
+  "tests": [
+   {
+    "m": 1,
+    "rss": 1750562.574919058,
+    "boot_median": 3031.07228059113,
+    "boot_q95": 3316.891693350328,
+    "p": 0.004975124378109453,
+    "B": 200
+   },
+   {
+    "m": 2,
+    "rss": 592947.2212729873,
+    "boot_median": 2962.9631988430856,
+    "boot_q95": 3215.4230859677227,
+    "p": 0.004975124378109453,
+    "B": 200
+   },
+   {
+    "m": 3,
+    "rss": 301723.01059878827,
+    "boot_median": 2866.6460675391063,
+    "boot_q95": 3137.9936985528184,
+    "p": 0.004975124378109453,
+    "B": 200
+   },
+   {
+    "m": 4,
+    "rss": 148451.8969361666,
+    "boot_median": 2819.756833428988,
+    "boot_q95": 3130.2764571272,
+    "p": 0.004975124378109453,
+    "B": 200
+   },
+   {
+    "m": 5,
+    "rss": 74562.1747662944,
+    "boot_median": 2739.9663865879784,
+    "boot_q95": 3044.7491972192042,
+    "p": 0.004975124378109453,
+    "B": 200
+   },
+   {
+    "m": 6,
+    "rss": 42130.58130252535,
+    "boot_median": 2709.5966338311346,
+    "boot_q95": 2980.7273148981126,
+    "p": 0.004975124378109453,
+    "B": 200
+   }
+  ],
+  "supported": false,
+  "n_parameters": 288,
+  "n_cells": 3300
+ },
+ "secondary_i_components": [
+  {
+   "size_profile": {
+    "4M": 0.85,
+    "6M": 0.853,
+    "8M": 0.857,
+    "10M": 0.83,
+    "14M": 0.845,
+    "16M": 0.832,
+    "20M": 0.806,
+    "60M": 1.0,
+    "90M": 0.975,
+    "150M": 0.968,
+    "300M": 0.944,
+    "1B": 0.919
+   },
+   "decay_1B_over_4M": 1.0812006909905751,
+   "set_loadings": {
+    "wikitext_103": 0.134,
+    "pile": 0.311,
+    "m2d2_s2orc": 0.12,
+    "ice": 0.563,
+    "dolma_wiki": 0.116,
+    "dolma_stack": 0.648,
+    "dolma_reddit": 0.204,
+    "dolma_pes2o": 0.074,
+    "dolma_common-crawl": 0.072,
+    "dolma_books": 0.259,
+    "c4_en": 0.041
+   },
+   "recipe_loadings": {
+    "C4": 8.4102,
+    "DCLM-Baseline": -0.9427,
+    "DCLM-Baseline (QC 10%)": -2.1571,
+    "DCLM-Baseline (QC 20%)": -1.543,
+    "DCLM-Baseline (QC 7%, FW2)": -1.4196,
+    "DCLM-Baseline (QC 7%, FW3)": -2.7163,
+    "DCLM-Baseline (QC FW 10%)": -1.7549,
+    "DCLM-Baseline (QC FW 3%)": -4.3206,
+    "DCLM-Baseline 25% / Dolma 75%": -1.7113,
+    "DCLM-Baseline 50% / Dolma 50%": -1.7837,
+    "DCLM-Baseline 75% / Dolma 25%": -1.6721,
+    "Dolma1.6++": 0.3808,
+    "Dolma1.7": -1.4609,
+    "Dolma1.7 (no Flan)": -1.2545,
+    "Dolma1.7 (no Reddit)": -0.0833,
+    "Dolma1.7 (no code)": -1.5943,
+    "Dolma1.7 (no math, code)": -1.3349,
+    "Falcon": 3.5647,
+    "Falcon+CC": 2.4128,
+    "Falcon+CC (QC 10%)": 0.5557,
+    "Falcon+CC (QC 20%)": 1.101,
+    "Falcon+CC (QC Orig 10%)": 0.2562,
+    "Falcon+CC (QC Tulu 10%)": 0.4889,
+    "FineWeb-Edu": 4.0789,
+    "FineWeb-Pro": 4.5001
+   },
+   "recipe_loadings_by_family": {
+    "F_DCLM": {
+     "DCLM-Baseline": -0.9427,
+     "DCLM-Baseline (QC 10%)": -2.1571,
+     "DCLM-Baseline (QC 20%)": -1.543,
+     "DCLM-Baseline (QC 7%, FW2)": -1.4196,
+     "DCLM-Baseline (QC 7%, FW3)": -2.7163,
+     "DCLM-Baseline (QC FW 10%)": -1.7549,
+     "DCLM-Baseline (QC FW 3%)": -4.3206
+    },
+    "F_Falcon": {
+     "Falcon+CC": 2.4128,
+     "Falcon+CC (QC 10%)": 0.5557,
+     "Falcon+CC (QC 20%)": 1.101,
+     "Falcon+CC (QC Orig 10%)": 0.2562,
+     "Falcon+CC (QC Tulu 10%)": 0.4889
+    },
+    "F_Dolma": {
+     "Dolma1.7": -1.4609,
+     "Dolma1.7 (no Flan)": -1.2545,
+     "Dolma1.7 (no Reddit)": -0.0833,
+     "Dolma1.7 (no code)": -1.5943,
+     "Dolma1.7 (no math, code)": -1.3349
+    }
+   },
+   "variance_share": 0.4612670649009627
+  },
+  {
+   "size_profile": {
+    "4M": 1.0,
+    "6M": 0.945,
+    "8M": 0.843,
+    "10M": 0.811,
+    "14M": 0.743,
+    "16M": 0.731,
+    "20M": 0.722,
+    "60M": 0.529,
+    "90M": 0.458,
+    "150M": 0.396,
+    "300M": 0.297,
+    "1B": 0.22
+   },
+   "decay_1B_over_4M": 0.22032600829626406,
+   "set_loadings": {
+    "wikitext_103": -0.008,
+    "pile": 0.215,
+    "m2d2_s2orc": -0.044,
+    "ice": 0.065,
+    "dolma_wiki": -0.055,
+    "dolma_stack": 0.969,
+    "dolma_reddit": -0.018,
+    "dolma_pes2o": -0.037,
+    "dolma_common-crawl": -0.055,
+    "dolma_books": 0.033,
+    "c4_en": -0.018
+   },
+   "recipe_loadings": {
+    "C4": 0.7357,
+    "DCLM-Baseline": -0.0001,
+    "DCLM-Baseline (QC 10%)": -0.6009,
+    "DCLM-Baseline (QC 20%)": -0.4867,
+    "DCLM-Baseline (QC 7%, FW2)": -0.3642,
+    "DCLM-Baseline (QC 7%, FW3)": -0.101,
+    "DCLM-Baseline (QC FW 10%)": -0.0029,
+    "DCLM-Baseline (QC FW 3%)": 0.3101,
+    "DCLM-Baseline 25% / Dolma 75%": -2.3882,
+    "DCLM-Baseline 50% / Dolma 50%": -1.9665,
+    "DCLM-Baseline 75% / Dolma 25%": -1.2955,
+    "Dolma1.6++": -3.88,
+    "Dolma1.7": -3.1001,
+    "Dolma1.7 (no Flan)": -3.1298,
+    "Dolma1.7 (no Reddit)": -4.0256,
+    "Dolma1.7 (no code)": 0.877,
+    "Dolma1.7 (no math, code)": 1.4373,
+    "Falcon": 1.6583,
+    "Falcon+CC": 1.563,
+    "Falcon+CC (QC 10%)": 2.6331,
+    "Falcon+CC (QC 20%)": 2.401,
+    "Falcon+CC (QC Orig 10%)": 0.8665,
+    "Falcon+CC (QC Tulu 10%)": 0.8379,
+    "FineWeb-Edu": 3.3826,
+    "FineWeb-Pro": 4.639
+   },
+   "recipe_loadings_by_family": {
+    "F_DCLM": {
+     "DCLM-Baseline": -0.0001,
+     "DCLM-Baseline (QC 10%)": -0.6009,
+     "DCLM-Baseline (QC 20%)": -0.4867,
+     "DCLM-Baseline (QC 7%, FW2)": -0.3642,
+     "DCLM-Baseline (QC 7%, FW3)": -0.101,
+     "DCLM-Baseline (QC FW 10%)": -0.0029,
+     "DCLM-Baseline (QC FW 3%)": 0.3101
+    },
+    "F_Falcon": {
+     "Falcon+CC": 1.563,
+     "Falcon+CC (QC 10%)": 2.6331,
+     "Falcon+CC (QC 20%)": 2.401,
+     "Falcon+CC (QC Orig 10%)": 0.8665,
+     "Falcon+CC (QC Tulu 10%)": 0.8379
+    },
+    "F_Dolma": {
+     "Dolma1.7": -3.1001,
+     "Dolma1.7 (no Flan)": -3.1298,
+     "Dolma1.7 (no Reddit)": -4.0256,
+     "Dolma1.7 (no code)": 0.877,
+     "Dolma1.7 (no math, code)": 1.4373
+    }
+   },
+   "variance_share": 0.2966970326392698
+  },
+  {
+   "size_profile": {
+    "4M": 0.901,
+    "6M": 1.0,
+    "8M": 0.952,
+    "10M": 0.91,
+    "14M": 0.922,
+    "16M": 0.913,
+    "20M": 0.886,
+    "60M": 0.881,
+    "90M": 0.824,
+    "150M": 0.779,
+    "300M": 0.752,
+    "1B": 0.67
+   },
+   "decay_1B_over_4M": 0.7437961926814374,
+   "set_loadings": {
+    "wikitext_103": 0.423,
+    "pile": 0.182,
+    "m2d2_s2orc": 0.012,
+    "ice": 0.312,
+    "dolma_wiki": 0.453,
+    "dolma_stack": 0.059,
+    "dolma_reddit": -0.185,
+    "dolma_pes2o": 0.204,
+    "dolma_common-crawl": 0.135,
+    "dolma_books": 0.596,
+    "c4_en": 0.181
+   },
+   "recipe_loadings": {
+    "C4": -0.4542,
+    "DCLM-Baseline": 0.7983,
+    "DCLM-Baseline (QC 10%)": 1.3036,
+    "DCLM-Baseline (QC 20%)": 1.1025,
+    "DCLM-Baseline (QC 7%, FW2)": -0.3622,
+    "DCLM-Baseline (QC 7%, FW3)": -1.1432,
+    "DCLM-Baseline (QC FW 10%)": -1.0398,
+    "DCLM-Baseline (QC FW 3%)": -1.6025,
+    "DCLM-Baseline 25% / Dolma 75%": -0.0447,
+    "DCLM-Baseline 50% / Dolma 50%": 0.2293,
+    "DCLM-Baseline 75% / Dolma 25%": 0.4849,
+    "Dolma1.6++": 0.1366,
+    "Dolma1.7": -0.3281,
+    "Dolma1.7 (no Flan)": -0.2243,
+    "Dolma1.7 (no Reddit)": -0.973,
+    "Dolma1.7 (no code)": -0.3014,
+    "Dolma1.7 (no math, code)": 0.3478,
+    "Falcon": 0.2498,
+    "Falcon+CC": 0.4017,
+    "Falcon+CC (QC 10%)": 1.8083,
+    "Falcon+CC (QC 20%)": 1.3298,
+    "Falcon+CC (QC Orig 10%)": 1.1153,
+    "Falcon+CC (QC Tulu 10%)": -1.3224,
+    "FineWeb-Edu": -0.9298,
+    "FineWeb-Pro": -0.5825
+   },
+   "recipe_loadings_by_family": {
+    "F_DCLM": {
+     "DCLM-Baseline": 0.7983,
+     "DCLM-Baseline (QC 10%)": 1.3036,
+     "DCLM-Baseline (QC 20%)": 1.1025,
+     "DCLM-Baseline (QC 7%, FW2)": -0.3622,
+     "DCLM-Baseline (QC 7%, FW3)": -1.1432,
+     "DCLM-Baseline (QC FW 10%)": -1.0398,
+     "DCLM-Baseline (QC FW 3%)": -1.6025
+    },
+    "F_Falcon": {
+     "Falcon+CC": 0.4017,
+     "Falcon+CC (QC 10%)": 1.8083,
+     "Falcon+CC (QC 20%)": 1.3298,
+     "Falcon+CC (QC Orig 10%)": 1.1153,
+     "Falcon+CC (QC Tulu 10%)": -1.3224
+    },
+    "F_Dolma": {
+     "Dolma1.7": -0.3281,
+     "Dolma1.7 (no Flan)": -0.2243,
+     "Dolma1.7 (no Reddit)": -0.973,
+     "Dolma1.7 (no code)": -0.3014,
+     "Dolma1.7 (no math, code)": 0.3478
+    }
+   },
+   "variance_share": 0.04992597879653918
+  },
+  {
+   "size_profile": {
+    "4M": 0.875,
+    "6M": 0.927,
+    "8M": 0.887,
+    "10M": 0.897,
+    "14M": 0.897,
+    "16M": 0.9,
+    "20M": 0.938,
+    "60M": 0.967,
+    "90M": 0.974,
+    "150M": 0.947,
+    "300M": 0.964,
+    "1B": 1.0
+   },
+   "decay_1B_over_4M": 1.1426542810388323,
+   "set_loadings": {
+    "wikitext_103": 0.076,
+    "pile": 0.035,
+    "m2d2_s2orc": 0.236,
+    "ice": -0.065,
+    "dolma_wiki": 0.191,
+    "dolma_stack": -0.296,
+    "dolma_reddit": 0.326,
+    "dolma_pes2o": 0.101,
+    "dolma_common-crawl": 0.289,
+    "dolma_books": -0.73,
+    "c4_en": 0.275
+   },
+   "recipe_loadings": {
+    "C4": -2.7117,
+    "DCLM-Baseline": 0.3702,
+    "DCLM-Baseline (QC 10%)": 0.3154,
+    "DCLM-Baseline (QC 20%)": 0.3793,
+    "DCLM-Baseline (QC 7%, FW2)": 0.8029,
+    "DCLM-Baseline (QC 7%, FW3)": 0.6862,
+    "DCLM-Baseline (QC FW 10%)": 0.9604,
+    "DCLM-Baseline (QC FW 3%)": 0.4527,
+    "DCLM-Baseline 25% / Dolma 75%": -0.3074,
+    "DCLM-Baseline 50% / Dolma 50%": -0.1748,
+    "DCLM-Baseline 75% / Dolma 25%": 0.016,
+    "Dolma1.6++": -0.4713,
+    "Dolma1.7": -0.5362,
+    "Dolma1.7 (no Flan)": -0.4857,
+    "Dolma1.7 (no Reddit)": -0.4421,
+    "Dolma1.7 (no code)": -0.441,
+    "Dolma1.7 (no math, code)": -0.521,
+    "Falcon": -0.1544,
+    "Falcon+CC": -0.2745,
+    "Falcon+CC (QC 10%)": 0.2977,
+    "Falcon+CC (QC 20%)": 0.4121,
+    "Falcon+CC (QC Orig 10%)": -0.1304,
+    "Falcon+CC (QC Tulu 10%)": 0.0436,
+    "FineWeb-Edu": 0.9781,
+    "FineWeb-Pro": 0.9359
+   },
+   "recipe_loadings_by_family": {
+    "F_DCLM": {
+     "DCLM-Baseline": 0.3702,
+     "DCLM-Baseline (QC 10%)": 0.3154,
+     "DCLM-Baseline (QC 20%)": 0.3793,
+     "DCLM-Baseline (QC 7%, FW2)": 0.8029,
+     "DCLM-Baseline (QC 7%, FW3)": 0.6862,
+     "DCLM-Baseline (QC FW 10%)": 0.9604,
+     "DCLM-Baseline (QC FW 3%)": 0.4527
+    },
+    "F_Falcon": {
+     "Falcon+CC": -0.2745,
+     "Falcon+CC (QC 10%)": 0.2977,
+     "Falcon+CC (QC 20%)": 0.4121,
+     "Falcon+CC (QC Orig 10%)": -0.1304,
+     "Falcon+CC (QC Tulu 10%)": 0.0436
+    },
+    "F_Dolma": {
+     "Dolma1.7": -0.5362,
+     "Dolma1.7 (no Flan)": -0.4857,
+     "Dolma1.7 (no Reddit)": -0.4421,
+     "Dolma1.7 (no code)": -0.441,
+     "Dolma1.7 (no math, code)": -0.521
+    }
+   },
+   "variance_share": 0.03436471315478338
+  },
+  {
+   "size_profile": {
+    "4M": 1.0,
+    "6M": 0.983,
+    "8M": 0.915,
+    "10M": 0.892,
+    "14M": 0.875,
+    "16M": 0.862,
+    "20M": 0.818,
+    "60M": 0.754,
+    "90M": 0.679,
+    "150M": 0.631,
+    "300M": 0.581,
+    "1B": 0.49
+   },
+   "decay_1B_over_4M": 0.49015659871018397,
+   "set_loadings": {
+    "wikitext_103": -0.208,
+    "pile": 0.049,
+    "m2d2_s2orc": 0.711,
+    "ice": -0.111,
+    "dolma_wiki": -0.191,
+    "dolma_stack": 0.257,
+    "dolma_reddit": 0.011,
+    "dolma_pes2o": 0.389,
+    "dolma_common-crawl": -0.05,
+    "dolma_books": -0.41,
+    "c4_en": -0.109
+   },
+   "recipe_loadings": {
+    "C4": 1.3118,
+    "DCLM-Baseline": 1.0478,
+    "DCLM-Baseline (QC 10%)": -0.0814,
+    "DCLM-Baseline (QC 20%)": 0.0668,
+    "DCLM-Baseline (QC 7%, FW2)": -0.452,
+    "DCLM-Baseline (QC 7%, FW3)": -0.9446,
+    "DCLM-Baseline (QC FW 10%)": -0.6997,
+    "DCLM-Baseline (QC FW 3%)": -0.9789,
+    "DCLM-Baseline 25% / Dolma 75%": -0.272,
+    "DCLM-Baseline 50% / Dolma 50%": 0.1115,
+    "DCLM-Baseline 75% / Dolma 25%": 0.3629,
+    "Dolma1.6++": -0.3036,
+    "Dolma1.7": -0.6757,
+    "Dolma1.7 (no Flan)": -0.6932,
+    "Dolma1.7 (no Reddit)": -0.8993,
+    "Dolma1.7 (no code)": -0.5627,
+    "Dolma1.7 (no math, code)": 1.0657,
+    "Falcon": 1.3853,
+    "Falcon+CC": 1.2301,
+    "Falcon+CC (QC 10%)": 0.3058,
+    "Falcon+CC (QC 20%)": 0.4564,
+    "Falcon+CC (QC Orig 10%)": 0.3081,
+    "Falcon+CC (QC Tulu 10%)": -1.1292,
+    "FineWeb-Edu": -0.2099,
+    "FineWeb-Pro": 0.2502
+   },
+   "recipe_loadings_by_family": {
+    "F_DCLM": {
+     "DCLM-Baseline": 1.0478,
+     "DCLM-Baseline (QC 10%)": -0.0814,
+     "DCLM-Baseline (QC 20%)": 0.0668,
+     "DCLM-Baseline (QC 7%, FW2)": -0.452,
+     "DCLM-Baseline (QC 7%, FW3)": -0.9446,
+     "DCLM-Baseline (QC FW 10%)": -0.6997,
+     "DCLM-Baseline (QC FW 3%)": -0.9789
+    },
+    "F_Falcon": {
+     "Falcon+CC": 1.2301,
+     "Falcon+CC (QC 10%)": 0.3058,
+     "Falcon+CC (QC 20%)": 0.4564,
+     "Falcon+CC (QC Orig 10%)": 0.3081,
+     "Falcon+CC (QC Tulu 10%)": -1.1292
+    },
+    "F_Dolma": {
+     "Dolma1.7": -0.6757,
+     "Dolma1.7 (no Flan)": -0.6932,
+     "Dolma1.7 (no Reddit)": -0.8993,
+     "Dolma1.7 (no code)": -0.5627,
+     "Dolma1.7 (no math, code)": 1.0657
+    }
+   },
+   "variance_share": 0.035305699545956866
+  },
+  {
+   "size_profile": {
+    "4M": 0.626,
+    "6M": 0.649,
+    "8M": 0.656,
+    "10M": 0.634,
+    "14M": 0.655,
+    "16M": 0.634,
+    "20M": 0.575,
+    "60M": 0.744,
+    "90M": 0.757,
+    "150M": 0.757,
+    "300M": 0.815,
+    "1B": 1.0
+   },
+   "decay_1B_over_4M": 1.5979750461899302,
+   "set_loadings": {
+    "wikitext_103": 0.205,
+    "pile": 0.29,
+    "m2d2_s2orc": 0.197,
+    "ice": 0.49,
+    "dolma_wiki": 0.224,
+    "dolma_stack": 0.526,
+    "dolma_reddit": 0.245,
+    "dolma_pes2o": 0.187,
+    "dolma_common-crawl": 0.234,
+    "dolma_books": 0.284,
+    "c4_en": 0.194
+   },
+   "recipe_loadings": {
+    "C4": 0.1618,
+    "DCLM-Baseline": -0.3599,
+    "DCLM-Baseline (QC 10%)": 1.3708,
+    "DCLM-Baseline (QC 20%)": 0.4947,
+    "DCLM-Baseline (QC 7%, FW2)": 1.053,
+    "DCLM-Baseline (QC 7%, FW3)": 3.9224,
+    "DCLM-Baseline (QC FW 10%)": 2.3931,
+    "DCLM-Baseline (QC FW 3%)": 6.3874,
+    "DCLM-Baseline 25% / Dolma 75%": -0.7403,
+    "DCLM-Baseline 50% / Dolma 50%": -0.6861,
+    "DCLM-Baseline 75% / Dolma 25%": -0.6832,
+    "Dolma1.6++": -1.7722,
+    "Dolma1.7": -0.6049,
+    "Dolma1.7 (no Flan)": -0.7624,
+    "Dolma1.7 (no Reddit)": -0.7251,
+    "Dolma1.7 (no code)": -0.7686,
+    "Dolma1.7 (no math, code)": -0.7394,
+    "Falcon": -1.5909,
+    "Falcon+CC": -1.6357,
+    "Falcon+CC (QC 10%)": -1.0633,
+    "Falcon+CC (QC 20%)": -1.6447,
+    "Falcon+CC (QC Orig 10%)": -0.6121,
+    "Falcon+CC (QC Tulu 10%)": -0.1444,
+    "FineWeb-Edu": -0.2244,
+    "FineWeb-Pro": -1.0255
+   },
+   "recipe_loadings_by_family": {
+    "F_DCLM": {
+     "DCLM-Baseline": -0.3599,
+     "DCLM-Baseline (QC 10%)": 1.3708,
+     "DCLM-Baseline (QC 20%)": 0.4947,
+     "DCLM-Baseline (QC 7%, FW2)": 1.053,
+     "DCLM-Baseline (QC 7%, FW3)": 3.9224,
+     "DCLM-Baseline (QC FW 10%)": 2.3931,
+     "DCLM-Baseline (QC FW 3%)": 6.3874
+    },
+    "F_Falcon": {
+     "Falcon+CC": -1.6357,
+     "Falcon+CC (QC 10%)": -1.0633,
+     "Falcon+CC (QC 20%)": -1.6447,
+     "Falcon+CC (QC Orig 10%)": -0.6121,
+     "Falcon+CC (QC Tulu 10%)": -0.1444
+    },
+    "F_Dolma": {
+     "Dolma1.7": -0.6049,
+     "Dolma1.7 (no Flan)": -0.7624,
+     "Dolma1.7 (no Reddit)": -0.7251,
+     "Dolma1.7 (no code)": -0.7686,
+     "Dolma1.7 (no math, code)": -0.7394
+    }
+   },
+   "variance_share": 0.2081192017481155
+  }
+ ],
+ "secondary_ii_reversals_reproduced": {
+  "wikitext_103": {
+   "data": 53,
+   "fit": 22,
+   "both": 18
+  },
+  "pile": {
+   "data": 37,
+   "fit": 35,
+   "both": 25
+  },
+  "m2d2_s2orc": {
+   "data": 72,
+   "fit": 58,
+   "both": 52
+  },
+  "ice": {
+   "data": 60,
+   "fit": 18,
+   "both": 15
+  },
+  "dolma_wiki": {
+   "data": 51,
+   "fit": 55,
+   "both": 40
+  },
+  "dolma_stack": {
+   "data": 26,
+   "fit": 36,
+   "both": 20
+  },
+  "dolma_reddit": {
+   "data": 11,
+   "fit": 13,
+   "both": 4
+  },
+  "dolma_pes2o": {
+   "data": 64,
+   "fit": 65,
+   "both": 53
+  },
+  "dolma_common-crawl": {
+   "data": 31,
+   "fit": 30,
+   "both": 21
+  },
+  "dolma_books": {
+   "data": 48,
+   "fit": 44,
+   "both": 38
+  },
+  "c4_en": {
+   "data": 16,
+   "fit": 12,
+   "both": 7
+  }
+ },
+ "H8b": {
+  "per_set": {
+   "wikitext_103": {
+    "true_reversals": 534.0,
+    "separated_both": 14774.0,
+    "rate": 0.03614457831325301
+   },
+   "pile": {
+    "true_reversals": 427.0,
+    "separated_both": 17914.0,
+    "rate": 0.023836105839008595
+   },
+   "m2d2_s2orc": {
+    "true_reversals": 1178.0,
+    "separated_both": 17421.0,
+    "rate": 0.06761953963607141
+   },
+   "ice": {
+    "true_reversals": 1058.0,
+    "separated_both": 15587.0,
+    "rate": 0.06787707705138898
+   },
+   "dolma_wiki": {
+    "true_reversals": 773.0,
+    "separated_both": 15721.0,
+    "rate": 0.04916990013357929
+   },
+   "dolma_stack": {
+    "true_reversals": 326.0,
+    "separated_both": 18501.0,
+    "rate": 0.017620669153018756
+   },
+   "dolma_reddit": {
+    "true_reversals": 131.0,
+    "separated_both": 17888.0,
+    "rate": 0.007323345259391771
+   },
+   "dolma_pes2o": {
+    "true_reversals": 1001.0,
+    "separated_both": 16978.0,
+    "rate": 0.058958652373660034
+   },
+   "dolma_common-crawl": {
+    "true_reversals": 482.0,
+    "separated_both": 16411.0,
+    "rate": 0.02937054414721833
+   },
+   "dolma_books": {
+    "true_reversals": 449.0,
+    "separated_both": 17116.0,
+    "rate": 0.02623276466464127
+   },
+   "c4_en": {
+    "true_reversals": 202.0,
+    "separated_both": 16957.0,
+    "rate": 0.011912484519667393
+   }
+  },
+  "delta": -0.004332297044052823,
+  "p": 0.6151515151515151,
+  "n_perms": 330,
+  "mean_broad": 0.033249052889320826,
+  "mean_narrow": 0.03758134993337365,
+  "supported": false
+ },
+ "secondary_iii_without_20M": {
+  "m_hat": 6,
+  "tests": [
+   {
+    "m": 1,
+    "rss": 1726561.5949275792,
+    "boot_median": 2745.3724845418237,
+    "boot_q95": 3042.6738450468597,
+    "p": 0.004975124378109453,
+    "B": 200
+   },
+   {
+    "m": 2,
+    "rss": 585314.8962736477,
+    "boot_median": 2664.6959570447025,
+    "boot_q95": 2935.731140628294,
+    "p": 0.004975124378109453,
+    "B": 200
+   },
+   {
+    "m": 3,
+    "rss": 296756.01179411856,
+    "boot_median": 2613.683566990695,
+    "boot_q95": 2891.985127462906,
+    "p": 0.004975124378109453,
+    "B": 200
+   },
+   {
+    "m": 4,
+    "rss": 146095.8920140106,
+    "boot_median": 2547.0275619478607,
+    "boot_q95": 2828.700993070636,
+    "p": 0.004975124378109453,
+    "B": 200
+   },
+   {
+    "m": 5,
+    "rss": 73544.90501085257,
+    "boot_median": 2494.217182624232,
+    "boot_q95": 2777.9613731068675,
+    "p": 0.004975124378109453,
+    "B": 200
+   },
+   {
+    "m": 6,
+    "rss": 41515.32573416502,
+    "boot_median": 2454.600786325575,
+    "boot_q95": 2752.5521047014304,
+    "p": 0.004975124378109453,
+    "B": 200
+   }
+  ]
+ }
+}
