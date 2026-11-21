@@ -8,7 +8,7 @@ tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 a="$tmp/arxiv"
 o="$tmp/overleaf"
-mkdir -p "$a/figures" "$a/anc/code" "$a/anc/results" "$a/anc/datadecide" "$a/anc/theory" "$o/figures"
+mkdir -p "$a/figures" "$a/anc/code" "$a/anc/results" "$a/anc/datadecide" "$a/anc/theory" "$a/anc/reweighting/runs" "$a/anc/reweighting/smoke" "$o/figures"
 cp main.tex main.bbl refs.bib "$a/"
 cp figures/fig_*.pdf "$a/figures/"
 cp anc_README.md "$a/anc/README.md"
@@ -17,6 +17,10 @@ cp code/theory_sim.py code/theory_geometry.py code/theory_multidomain.py code/sp
 cp results/exp_v2.json results/diag_v2_*.json results/theory.json results/theory_geometry.json results/theory_multidomain.json results/summary.json "$a/anc/results/"
 cp theory/geometry.md "$a/anc/theory/"
 cp datadecide/PREREGISTRATION*.md datadecide/PROVENANCE.md datadecide/*.py datadecide/*.json "$a/anc/datadecide/"
+# analysis 9: plan, provenance, code, outputs; the run logs stay out (they hold local paths)
+cp reweighting/PREREGISTRATION_9.md reweighting/PROVENANCE.md reweighting/*.py reweighting/run_all.sh reweighting/*.json "$a/anc/reweighting/"
+cp reweighting/runs/*.json "$a/anc/reweighting/runs/"
+cp reweighting/smoke/*.json "$a/anc/reweighting/smoke/"
 cp main.tex refs.bib "$o/"
 cp figures/fig_*.pdf "$o/figures/"
 rm -f arxiv_submission.tar.gz overleaf_The_Slope_Lives_in_the_Data.zip

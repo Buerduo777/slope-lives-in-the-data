@@ -8,6 +8,7 @@ Usage: python selftest.py <ppl.parquet> [n_rep]
 """
 import os
 import sys
+import tempfile
 
 import numpy as np
 import pandas as pd
@@ -48,11 +49,12 @@ if __name__ == "__main__":
     struct = real[[c for c in real.columns if not c.startswith("__")]].copy()
     below150 = ["4M", "6M", "8M", "10M", "14M", "16M", "20M", "60M", "90M"]
     rng = np.random.default_rng(123)
+    tmpdir = tempfile.mkdtemp()                                   # the synthetic files are intermediates
     for scenario in ["null", "slope"]:
         out = {"primary": [], "pure": []}
         for rep in range(n_rep):
             df = synth(struct, scenario, rng)
-            tmp = f"/tmp/claude-1000/-home-bob-Workspace-scalinglaw-research/3699ee24-1a3b-47ad-9591-a13720e47b6d/scratchpad/dd_data/synth_{scenario}.parquet"
+            tmp = os.path.join(tmpdir, f"synth_{scenario}.parquet")
             df.to_parquet(tmp)
             recipes, sets, mean, std, nseed = A.load(tmp)
             p = A.run_config(mean, std, nseed, recipes, "MEAN", below150, "150M", A.fit_shared_floor, 100, rep)

@@ -8,7 +8,8 @@
 - `code/make_figures.py`: rebuilds the figures and `results/summary.json`
 - `results/`: raw outputs used in the paper (`exp_v2.json`, `diag_v2_*.json`, `theory.json`, `theory_geometry.json`,
   `theory_multidomain.json`, `summary.json`)
-- `requirements.txt`: the exact package versions used (Python 3.14). torch is needed only for `sparse_parity.py`.
+- `requirements.txt`: the exact package versions used (Python 3.14). torch is needed only for `sparse_parity.py` and
+  analysis 9, tokenizers only for analysis 9.
 
 Reproduce (about 70 minutes on one 8 GB GPU), from this directory:
 
@@ -88,4 +89,34 @@ $PY datadecide/exploratory7.py ppl.parquet datadecide/exploratory7.json
 $PY datadecide/calibration8.py ppl.parquet datadecide/calibration8.json 50
 $PY datadecide/analysis8.py ppl.parquet datadecide/results8.json 200
 $PY code/make_figures.py .
+```
+
+## Analysis 9: reweighting within one domain (`reweighting/`)
+
+A controlled, pre-registered test of whether temperature reweighting of one domain's clusters changes its data
+exponent (Section 8 and Appendix D). The plan was committed before any model was trained on the experiment's data;
+`reweighting/PROVENANCE.md` lists the commits in order and the SHA-256 hashes of the four Wikipedia shards used.
+
+- `PREREGISTRATION_9.md`: the plan (hypotheses, test, reading rules, calibration criterion, threats)
+- `prepare.py`: tokenizer, held-out split and k-means clusters of English Wikipedia; `make_streams.py`: the nine
+  training streams; `model.py`, `train.py`, `run_all.sh`: the 25M-parameter model and the nine runs
+- `analysis9.py`: the pre-registered analysis; `calibration9.py`: its calibration on synthetic curves;
+  `exploratory9.py`: diagnostics written after the results (not pre-registered)
+- `runs/run_{natural,flat,conc}_s{0,1,2}.json`: the raw outputs of the nine runs; `results9.json`,
+  `calibration9.json`, `exploratory9.json`: outputs used in Section 8 and Appendix D; `smoke/`: the disclosed smoke
+  test and the data summaries
+
+The Wikipedia text is not redistributed. Training takes about 35 minutes per run on one 8 GB GPU and is not bitwise
+deterministic (`torch.compile`, bf16); the analysis scripts are deterministic given `runs/`.
+
+```bash
+for i in 00000 00001 00002 00003; do
+  curl -L -o wiki/train-$i-of-00041.parquet https://huggingface.co/datasets/wikimedia/wikipedia/resolve/main/20231101.en/train-$i-of-00041.parquet
+done
+$PY reweighting/prepare.py wiki prep
+$PY reweighting/make_streams.py prep streams                      # 2.9 GB
+reweighting/run_all.sh prep streams reweighting/runs $PY          # about 5.3 hours
+$PY reweighting/calibration9.py reweighting/calibration9.json
+$PY reweighting/analysis9.py reweighting/runs reweighting/results9.json
+$PY reweighting/exploratory9.py reweighting/runs prep reweighting/exploratory9.json
 ```

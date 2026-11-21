@@ -57,3 +57,13 @@ python calibration9.py calibration9.json
 Software: Python 3.14, torch 2.15.0 (CUDA 13.2), tokenizers 0.23.3, numpy 2.5.5, scipy 1.18.1, pyarrow 26.0.1.
 Training uses `torch.compile` and bf16 autocast, which are not bitwise deterministic on GPUs, so a re-run gives
 losses that differ in the last digits. The analysis scripts are deterministic given `runs/`.
+
+## Corrections to commit messages
+
+The history is not rewritten, because the paper cites commit hashes. Four figures in the message of `59cd532`
+(exploratory diagnostics) were rounded loosely; the files themselves are correct, and the paper uses these values.
+- Flat streams hold about 26% more articles per token, not 27%: 1,200 against 951 tokens per article in the first
+  40M tokens.
+- The two tilts stay within 0.070–0.093 nats from 10M tokens on (flat 0.070–0.087, conc 0.074–0.093), not 0.07–0.09.
+- Flat's exchange rate on the rarest fifth starts at 1.05× at 5M (1.0549), not 1.06×.
+- Flat's seed SD at 160M is 0.0065, not 0.007.

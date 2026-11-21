@@ -69,3 +69,9 @@ recorded here.
   quality-filter variants. The same message says that a quality filter changes what is learned "about as much as
   removing all code". The spreads across sets are 0.066–0.121 nats, against 0.132 for removing code, so "up to about
   as much" is accurate.
+
+## Changes to code after the results
+
+- 2026-11-22: `selftest.py` (the calibration of analysis 1) wrote its synthetic files to a hard-coded temporary
+  directory that exists only on the author's machine, so it failed elsewhere. It now writes them to a fresh temporary
+  directory. Run with `ppl.parquet 8` before and after the change, its printed output is identical.
