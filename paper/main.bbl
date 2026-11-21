@@ -1,4 +1,4 @@
-\begin{thebibliography}{50}
+\begin{thebibliography}{53}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -48,6 +48,12 @@ Tom~B. Brown et~al.
 Ethan Caballero, Kshitij Gupta, Irina Rish, and David Krueger.
 \newblock Broken neural scaling laws.
 \newblock \emph{arXiv preprint arXiv:2210.14891}, 2022.
+
+\bibitem[Cagnetta et~al.(2026)Cagnetta, Ravent{\'o}s, Ganguli, and
+  Wyart]{cagnetta2026deriving}
+Francesco Cagnetta, Allan Ravent{\'o}s, Surya Ganguli, and Matthieu Wyart.
+\newblock Deriving neural scaling laws from the statistics of natural language.
+\newblock \emph{arXiv preprint arXiv:2602.07488}, 2026.
 
 \bibitem[Chen et~al.(2023)Chen, Roberts, Bhatia, Wang, Zhang, Sala, and
   R{\'e}]{chen2023skillit}
@@ -185,6 +191,12 @@ Qian Liu, Xiaosen Zheng, Niklas Muennighoff, Guangtao Zeng, Longxu Dou, Tianyu
 \newblock {RegMix}: Data mixture as regression for language model pre-training.
 \newblock In \emph{International Conference on Learning Representations}, 2025.
 
+\bibitem[Liu and Gore(2026)]{liu2026universality}
+Yizhou Liu and Jeff Gore.
+\newblock Neural scaling universality: If exponents are fixed, time to
+  understand coefficients.
+\newblock \emph{arXiv preprint arXiv:2606.25008}, 2026.
+
 \bibitem[Lourie et~al.(2025)Lourie, Hu, and Cho]{lourie2025scaling}
 Nicholas Lourie, Michael~Y. Hu, and Kyunghyun Cho.
 \newblock Scaling laws are unreliable for downstream tasks: A reality check.
@@ -222,6 +234,11 @@ Niklas Muennighoff, Alexander~M. Rush, Boaz Barak, Teven Le~Scao, Aleksandra
   Piktus, Nouamane Tazi, Sampo Pyysalo, Thomas Wolf, and Colin Raffel.
 \newblock Scaling data-constrained language models.
 \newblock In \emph{Advances in Neural Information Processing Systems}, 2023.
+
+\bibitem[Pandey(2024)]{pandey2024gzip}
+Rohan Pandey.
+\newblock gzip predicts data-dependent scaling laws.
+\newblock \emph{arXiv preprint arXiv:2405.16684}, 2024.
 
 \bibitem[Pearce and Song(2024)]{pearce2024reconciling}
 Tim Pearce and Jinyeop Song.

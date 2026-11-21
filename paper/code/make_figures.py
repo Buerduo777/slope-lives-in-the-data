@@ -303,12 +303,12 @@ if xp.exists():
 
 # ------------------------------------------------------------------ public pretraining runs (DataDecide)
 r2p, r3p = ROOT / "datadecide" / "results2.json", ROOT / "datadecide" / "results3.json"
-e6p = ROOT / "datadecide" / "exploratory6.json"
-if r2p.exists() and r3p.exists() and e6p.exists():
+e7p = ROOT / "datadecide" / "exploratory7.json"
+if r2p.exists() and r3p.exists() and e7p.exists():
     INK = "#2b2a27"
     R2 = json.load(open(r2p))["primary"]["per_pair"]
     R3 = json.load(open(r3p))["descriptive_per_size"]
-    E6 = json.load(open(e6p))
+    E7 = json.load(open(e7p))
     SZ = {"4M": 4e6, "6M": 6e6, "8M": 8e6, "10M": 1e7, "14M": 1.4e7, "16M": 1.6e7, "20M": 2e7, "60M": 6e7,
           "90M": 9e7, "150M": 1.5e8, "300M": 3e8, "1B": 1e9}
     fig, ax = plt.subplots(1, 3, figsize=(7.2, 2.55), gridspec_kw={"width_ratios": [1.22, 1, 0.92]})
@@ -328,18 +328,31 @@ if r2p.exists() and r3p.exists() and e6p.exists():
     ax[0].set_ylabel("pairs reversed at the target (%)")
     ax[0].legend(fontsize=5.4, loc="upper right", handlelength=1.3)
     ax[0].set_title("rankings change, mostly at scale", fontsize=7, color=INK2)
-    xs = [SZ[s_] for s_ in E6["sizes"]]
-    dep = 1000 * np.array(E6["departure"]); sig = 1000 * np.array(E6["signature_fitted_Ebar_2.0"])
+    order = ["dolma_reddit", "c4_en", "dolma_common-crawl", "dolma_books", "ice", "pile", "wikitext_103",
+             "dolma_wiki", "dolma_stack", "m2d2_s2orc", "dolma_pes2o"]
+    lab = ["Reddit", "C4", "CC", "books", "ICE", "Pile", "WikiText", "Wiki", "code", "S2ORC", "peS2o"]
+    xs1 = np.arange(len(order))
+    hl = {"DCLM-Baseline (QC 7%, FW2)": (BLUE, "DCLM, QC 7% FW2"),
+          "Falcon+CC (QC Tulu 10%)": (ORANGE, "Falcon+CC, Tulu 10%")}
     ax[1].axhline(0, color=GRAY, lw=0.8)
-    ax[1].plot(xs, sig, "-", color=GRAY, lw=1.6, label="exponent difference")
-    ax[1].plot(xs, dep, "o", color=AQUA, ms=4, mec="white", mew=0.6, label="25 corpora (measured)")
-    ax[1].set_xscale("log"); ax[1].set_xlim(3e6, 1.4e9)
-    ax[1].set_xticks([4e6, 2e7, 1e8, 1e9]); ax[1].set_xticklabels(["4M", "20M", "100M", "1B"])
-    ax[1].xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
-    ax[1].set_xlabel("model size (parameters)")
-    ax[1].set_ylabel("departure from one shared\ncurve shape ($10^{-3}$ nats)")
-    ax[1].legend(fontsize=5.4, loc="upper center", handlelength=1.4)
-    ax[1].set_title("the curves differ in shape", fontsize=7, color=INK2)
+    first = True
+    for fam in ["F_DCLM", "F_Falcon"]:
+        for r_, v in E7["families"][fam].items():
+            if r_ in hl:
+                continue
+            ys1 = [v["1B"]["diff"][k_] for k_ in order]
+            ax[1].plot(xs1, ys1, "-", color="#c3c2b7", lw=0.9, zorder=1, label="other 8 filters" if first else None)
+            first = False
+    for r_, (col, name) in hl.items():
+        fam = "F_DCLM" if r_.startswith("DCLM") else "F_Falcon"
+        ys1 = [E7["families"][fam][r_]["1B"]["diff"][k_] for k_ in order]
+        ax[1].plot(xs1, ys1, "o-", color=col, lw=1.5, ms=3.2, mec="white", mew=0.5, zorder=3, label=name)
+    ax[1].set_xticks(xs1); ax[1].set_xticklabels(lab, rotation=55, ha="right", fontsize=5.6)
+    ax[1].set_xlim(-0.5, len(order) - 0.5)
+    ax[1].grid(axis="x", visible=False)
+    ax[1].set_ylabel("filtered minus unfiltered\nat 1B (nats)")
+    ax[1].legend(fontsize=5.0, loc="upper right", handlelength=1.4)
+    ax[1].set_title("filters change what is learned", fontsize=7, color=INK2)
     xs = [SZ[d["size"]] for d in R3]
     ys = [100 * d["stronger_better"] / max(1, d["stronger_better"] + d["weaker_better"]) for d in R3]
     ax[2].axhline(50, color=GRAY, lw=1.0)
