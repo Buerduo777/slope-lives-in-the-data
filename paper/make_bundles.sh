@@ -19,6 +19,6 @@ cp datadecide/PREREGISTRATION*.md datadecide/PROVENANCE.md datadecide/*.py datad
 cp main.tex refs.bib "$o/"
 cp figures/fig_*.pdf "$o/figures/"
 rm -f arxiv_submission.tar.gz overleaf_The_Slope_Lives_in_the_Data.zip
-(cd "$a" && tar czf "$here/arxiv_submission.tar.gz" --owner=0 --group=0 --sort=name .)
+(cd "$a" && tar czf "$here/arxiv_submission.tar.gz" --owner=0 --group=0 --sort=name *)
 (cd "$o" && zip -qr "$here/overleaf_The_Slope_Lives_in_the_Data.zip" .)
 echo "wrote arxiv_submission.tar.gz ($(tar tzf arxiv_submission.tar.gz | grep -vc '/$') files) and overleaf_The_Slope_Lives_in_the_Data.zip"

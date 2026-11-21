@@ -52,7 +52,9 @@ and Ai2's Responsible Use Guidelines, and the card of `allenai/DataDecide-ppl-re
 `b5012e963952ba2b5814bc07c260f8389c288db0ad7558e312db49fa1ab57fdf` (`macro_avg.parquet`); both matched the files
 served by Hugging Face on 2026-11-21. Check with `sha256sum ppl.parquet macro_avg.parquet`.
 
-The DataDecide part runs on a CPU (pandas and pyarrow are needed in addition to numpy and scipy):
+The DataDecide part runs on a CPU in a few minutes. On 2026-11-21, a fresh environment built from `requirements.txt`
+reproduced all eleven JSON outputs below bit for bit from these files; the sparse-parity runs need a GPU and were
+not repeated in that check.
 
 ```bash
 curl -L -o ppl.parquet https://huggingface.co/datasets/allenai/DataDecide-ppl-results/resolve/main/data/train-00000-of-00001.parquet

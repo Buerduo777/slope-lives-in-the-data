@@ -46,6 +46,7 @@ $PY datadecide/analysis6.py ppl.parquet datadecide/results6.json 2000
 $PY datadecide/exploratory6.py ppl.parquet datadecide/results6.json datadecide/exploratory6.json
 $PY code/make_figures.py .                          # adds the DataDecide figure
 ```
+On 2026-11-21 the DataDecide commands above, run from the unpacked arXiv bundle in a fresh environment built from `requirements.txt`, reproduced all eleven JSON outputs bit for bit, and `make_figures.py` reproduced `results/summary.json`. The sparse-parity runs (GPU) were not repeated in that check.
 
 ## Compile / preview the PDF
 - Easiest: upload `arxiv_submission.tar.gz` to Overleaf (New Project → Upload Project) and compile with pdfLaTeX.
