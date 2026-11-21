@@ -1,4 +1,4 @@
-\begin{thebibliography}{45}
+\begin{thebibliography}{49}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -164,6 +164,26 @@ Jared Kaplan, Sam McCandlish, Tom Henighan, Tom~B. Brown, Benjamin Chess, Rewon
 \newblock Scaling laws for neural language models.
 \newblock \emph{arXiv preprint arXiv:2001.08361}, 2020.
 
+\bibitem[Li et~al.(2024)Li, Fang, Smyrnis, Ivgi, et~al.]{li2024datacomp}
+Jeffrey Li, Alex Fang, Georgios Smyrnis, Maor Ivgi, et~al.
+\newblock {DataComp-LM}: In search of the next generation of training sets for
+  language models.
+\newblock In \emph{Advances in Neural Information Processing Systems, Datasets
+  and Benchmarks Track}, 2024.
+
+\bibitem[Liu et~al.(2025)Liu, Zheng, Muennighoff, Zeng, Dou, Pang, Jiang, and
+  Lin]{liu2025regmix}
+Qian Liu, Xiaosen Zheng, Niklas Muennighoff, Guangtao Zeng, Longxu Dou, Tianyu
+  Pang, Jing Jiang, and Min Lin.
+\newblock {RegMix}: Data mixture as regression for language model pre-training.
+\newblock In \emph{International Conference on Learning Representations}, 2025.
+
+\bibitem[Lourie et~al.(2025)Lourie, Hu, and Cho]{lourie2025scaling}
+Nicholas Lourie, Michael~Y. Hu, and Kyunghyun Cho.
+\newblock Scaling laws are unreliable for downstream tasks: A reality check.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  EMNLP 2025}, pages 16167--16180, 2025.
+
 \bibitem[Magnusson et~al.(2025)Magnusson, Tai, Bogin, Heineman, Hwang,
   et~al.]{magnusson2025datadecide}
 Ian Magnusson, Nguyen Tai, Ben Bogin, David Heineman, Jena~D. Hwang, et~al.
@@ -253,6 +273,15 @@ Ben Sorscher, Robert Geirhos, Shashank Shekhar, Surya Ganguli, and Ari~S.
 \newblock Beyond neural scaling laws: Beating power law scaling via data
   pruning.
 \newblock In \emph{Advances in Neural Information Processing Systems}, 2022.
+
+\bibitem[Su et~al.(2025)Su, Kong, Lin, Jennings, Norick, Kliegl, Patwary,
+  Shoeybi, and Catanzaro]{su2025nemotron}
+Dan Su, Kezhi Kong, Ying Lin, Joseph Jennings, Brandon Norick, Markus Kliegl,
+  Mostofa Patwary, Mohammad Shoeybi, and Bryan Catanzaro.
+\newblock {Nemotron-CC}: Transforming {Common Crawl} into a refined
+  long-horizon pretraining dataset.
+\newblock In \emph{Proceedings of the 63rd Annual Meeting of the Association
+  for Computational Linguistics}, pages 2459--2475, 2025.
 
 \bibitem[Tay et~al.(2022)]{tay2022scaling}
 Yi~Tay et~al.
