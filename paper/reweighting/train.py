@@ -116,15 +116,15 @@ def main():
         torch.nn.utils.clip_grad_norm_(model.parameters(), cfg["clip"])
         opt.step()
         opt.zero_grad(set_to_none=True)
-        return float(loss)
+        return loss.detach()                                    # no host sync per step
 
     def stable_lr(step):
         return cfg["lr"] * min(1.0, (step + 1) / cfg["warmup"])
 
-    step, recent = 0, []
+    step = 0
     for i, (b, e) in enumerate(zip(starts, ends)):
         while step < b:                                          # stable phase up to the branch point
-            recent.append(train_step(step, stable_lr(step)))
+            train_step(step, stable_lr(step))
             step += 1
         last = i == len(ends) - 1
         snap = None if last else ({k: v.detach().clone() for k, v in model.state_dict().items()},
@@ -135,7 +135,7 @@ def main():
         for s in range(b, e):                                    # decay branch over the next 0.2 D_i tokens
             br.append(train_step(s, peak * (e - s) / (e - b)))
         r = evaluate(model, ev, dev)
-        r.update({"D": Ds[i], "tokens": int(e * tps), "steps": e, "train_loss_last_100": float(np.mean(br[-100:])),
+        r.update({"D": Ds[i], "tokens": int(e * tps), "steps": e, "train_loss_last_100": float(torch.stack(br[-100:]).float().mean()),
                   "minutes": (time.time() - t0) / 60})
         res["points"].append(r)
         print(json.dumps({k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.items()
