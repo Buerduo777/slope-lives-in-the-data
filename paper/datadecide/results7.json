@@ -1,0 +1,625 @@
+{
+ "sets": [
+  "wikitext_103",
+  "pile",
+  "m2d2_s2orc",
+  "ice",
+  "dolma_wiki",
+  "dolma_stack",
+  "dolma_reddit",
+  "dolma_pes2o",
+  "dolma_common-crawl",
+  "dolma_books",
+  "c4_en"
+ ],
+ "sizes": [
+  "4M",
+  "6M",
+  "8M",
+  "10M",
+  "14M",
+  "16M",
+  "20M",
+  "60M",
+  "90M",
+  "150M",
+  "300M",
+  "1B"
+ ],
+ "B": 1000,
+ "families": {
+  "F_DCLM": [
+   "DCLM-Baseline",
+   "DCLM-Baseline (QC 10%)",
+   "DCLM-Baseline (QC 20%)",
+   "DCLM-Baseline (QC 7%, FW2)",
+   "DCLM-Baseline (QC 7%, FW3)",
+   "DCLM-Baseline (QC FW 10%)",
+   "DCLM-Baseline (QC FW 3%)"
+  ],
+  "F_Falcon": [
+   "Falcon+CC",
+   "Falcon+CC (QC 10%)",
+   "Falcon+CC (QC 20%)",
+   "Falcon+CC (QC Orig 10%)",
+   "Falcon+CC (QC Tulu 10%)"
+  ],
+  "F_Dolma": [
+   "Dolma1.7",
+   "Dolma1.7 (no Flan)",
+   "Dolma1.7 (no Reddit)",
+   "Dolma1.7 (no code)",
+   "Dolma1.7 (no math, code)"
+  ],
+  "F_Mix": [
+   "DCLM-Baseline",
+   "DCLM-Baseline 25% / Dolma 75%",
+   "DCLM-Baseline 50% / Dolma 50%",
+   "DCLM-Baseline 75% / Dolma 25%",
+   "Dolma1.7"
+  ]
+ },
+ "H7a": {
+  "test": {
+   "U": 4185,
+   "null_median": 79.0,
+   "null_q95": 170.04999999999995,
+   "null_max": 317.0,
+   "p": 0.000999000999000999,
+   "B": 1000,
+   "projection_distance": 21004.203146286804,
+   "n_models": 60
+  },
+  "prediction1_rejected": true,
+  "prediction2": {
+   "Dolma1.7 (no code)": {
+    "predicted": "dolma_stack",
+    "observed": "dolma_stack",
+    "hit": true,
+    "z_by_set": {
+     "wikitext_103": -2.53,
+     "pile": 7.87,
+     "m2d2_s2orc": -1.5,
+     "ice": 0.19,
+     "dolma_wiki": -8.06,
+     "dolma_stack": 14.48,
+     "dolma_reddit": -6.1,
+     "dolma_pes2o": -9.08,
+     "dolma_common-crawl": -12.25,
+     "dolma_books": -3.3,
+     "c4_en": -11.2
+    }
+   },
+   "Dolma1.7 (no math, code)": {
+    "predicted": "dolma_stack",
+    "observed": "dolma_pes2o",
+    "hit": false,
+    "z_by_set": {
+     "wikitext_103": -1.83,
+     "pile": 15.36,
+     "m2d2_s2orc": 42.77,
+     "ice": 0.45,
+     "dolma_wiki": -8.67,
+     "dolma_stack": 19.19,
+     "dolma_reddit": -7.49,
+     "dolma_pes2o": 67.81,
+     "dolma_common-crawl": -14.91,
+     "dolma_books": -4.51,
+     "c4_en": -12.55
+    }
+   },
+   "Dolma1.7 (no Reddit)": {
+    "predicted": "dolma_reddit",
+    "observed": "dolma_reddit",
+    "hit": true,
+    "z_by_set": {
+     "wikitext_103": -0.12,
+     "pile": -0.25,
+     "m2d2_s2orc": -1.0,
+     "ice": 0.06,
+     "dolma_wiki": -1.16,
+     "dolma_stack": -0.13,
+     "dolma_reddit": 37.86,
+     "dolma_pes2o": -3.46,
+     "dolma_common-crawl": -0.08,
+     "dolma_books": -0.78,
+     "c4_en": -1.21
+    }
+   },
+   "Dolma1.7 (no Flan)": {
+    "predicted": null,
+    "observed": "wikitext_103",
+    "z_by_set": {
+     "wikitext_103": 3.54,
+     "pile": 0.26,
+     "m2d2_s2orc": 0.15,
+     "ice": 0.16,
+     "dolma_wiki": 1.04,
+     "dolma_stack": -0.03,
+     "dolma_reddit": -0.53,
+     "dolma_pes2o": -1.04,
+     "dolma_common-crawl": -0.18,
+     "dolma_books": 0.32,
+     "c4_en": -0.59
+    }
+   }
+  },
+  "prediction2_hits": 2,
+  "pass": true,
+  "same_size_test": {
+   "U_same": 1432,
+   "null_median": 38.0,
+   "null_q95": 93.0,
+   "null_max": 137.0,
+   "p": 0.000999000999000999,
+   "B": 1000
+  },
+  "disagreements": {
+   "top_pairs": [
+    [
+     "dolma_stack",
+     "dolma_reddit",
+     282
+    ],
+    [
+     "dolma_stack",
+     "dolma_common-crawl",
+     264
+    ],
+    [
+     "dolma_wiki",
+     "dolma_stack",
+     261
+    ],
+    [
+     "dolma_stack",
+     "c4_en",
+     260
+    ],
+    [
+     "dolma_stack",
+     "dolma_books",
+     254
+    ],
+    [
+     "wikitext_103",
+     "dolma_stack",
+     232
+    ],
+    [
+     "dolma_stack",
+     "dolma_pes2o",
+     195
+    ],
+    [
+     "m2d2_s2orc",
+     "dolma_stack",
+     173
+    ]
+   ],
+   "per_set": {
+    "wikitext_103": 460,
+    "pile": 911,
+    "m2d2_s2orc": 821,
+    "ice": 341,
+    "dolma_wiki": 555,
+    "dolma_stack": 2230,
+    "dolma_reddit": 757,
+    "dolma_pes2o": 646,
+    "dolma_common-crawl": 566,
+    "dolma_books": 533,
+    "c4_en": 550
+   }
+  }
+ },
+ "H7b": {
+  "F_DCLM": {
+   "test": {
+    "U": 6385,
+    "null_median": 125.0,
+    "null_q95": 230.04999999999995,
+    "null_max": 374.0,
+    "p": 0.000999000999000999,
+    "B": 1000,
+    "projection_distance": 31712.830308691973,
+    "n_models": 84
+   },
+   "p_holm": 0.001998001998001998,
+   "primary_rejects": true,
+   "same_size_test": {
+    "U_same": 3002,
+    "null_median": 76.0,
+    "null_q95": 153.04999999999995,
+    "null_max": 296.0,
+    "p": 0.000999000999000999,
+    "B": 1000
+   },
+   "same_size_p_holm": 0.001998001998001998,
+   "same_size_rejects": true,
+   "one_curve_rejected": true,
+   "disagreements": {
+    "top_pairs": [
+     [
+      "m2d2_s2orc",
+      "dolma_reddit",
+      337
+     ],
+     [
+      "dolma_reddit",
+      "dolma_pes2o",
+      337
+     ],
+     [
+      "dolma_reddit",
+      "dolma_books",
+      333
+     ],
+     [
+      "wikitext_103",
+      "dolma_reddit",
+      280
+     ],
+     [
+      "dolma_wiki",
+      "dolma_reddit",
+      279
+     ],
+     [
+      "m2d2_s2orc",
+      "dolma_common-crawl",
+      227
+     ],
+     [
+      "dolma_pes2o",
+      "dolma_common-crawl",
+      211
+     ],
+     [
+      "m2d2_s2orc",
+      "c4_en",
+      199
+     ]
+    ],
+    "per_set": {
+     "wikitext_103": 997,
+     "pile": 686,
+     "m2d2_s2orc": 1560,
+     "ice": 610,
+     "dolma_wiki": 1015,
+     "dolma_stack": 976,
+     "dolma_reddit": 2194,
+     "dolma_pes2o": 1296,
+     "dolma_common-crawl": 1114,
+     "dolma_books": 1361,
+     "c4_en": 961
+    }
+   }
+  },
+  "F_Falcon": {
+   "test": {
+    "U": 3322,
+    "null_median": 74.0,
+    "null_q95": 156.04999999999995,
+    "null_max": 246.0,
+    "p": 0.000999000999000999,
+    "B": 1000,
+    "projection_distance": 17926.876457110608,
+    "n_models": 60
+   },
+   "p_holm": 0.001998001998001998,
+   "primary_rejects": true,
+   "same_size_test": {
+    "U_same": 1617,
+    "null_median": 39.0,
+    "null_q95": 88.0,
+    "null_max": 171.0,
+    "p": 0.000999000999000999,
+    "B": 1000
+   },
+   "same_size_p_holm": 0.001998001998001998,
+   "same_size_rejects": true,
+   "one_curve_rejected": true,
+   "disagreements": {
+    "top_pairs": [
+     [
+      "dolma_wiki",
+      "dolma_reddit",
+      166
+     ],
+     [
+      "wikitext_103",
+      "dolma_reddit",
+      162
+     ],
+     [
+      "dolma_reddit",
+      "dolma_books",
+      151
+     ],
+     [
+      "m2d2_s2orc",
+      "dolma_common-crawl",
+      147
+     ],
+     [
+      "m2d2_s2orc",
+      "dolma_reddit",
+      143
+     ],
+     [
+      "m2d2_s2orc",
+      "c4_en",
+      142
+     ],
+     [
+      "dolma_reddit",
+      "dolma_pes2o",
+      136
+     ],
+     [
+      "dolma_reddit",
+      "c4_en",
+      135
+     ]
+    ],
+    "per_set": {
+     "wikitext_103": 458,
+     "pile": 416,
+     "m2d2_s2orc": 979,
+     "ice": 280,
+     "dolma_wiki": 467,
+     "dolma_stack": 594,
+     "dolma_reddit": 1325,
+     "dolma_pes2o": 473,
+     "dolma_common-crawl": 593,
+     "dolma_books": 485,
+     "c4_en": 574
+    }
+   }
+  },
+  "reading": "interpretable"
+ },
+ "secondary": {
+  "i_per_cell_sd_independent_noise": {
+   "F_Dolma": {
+    "null_median": 379.0,
+    "null_q95": 517.1999999999998,
+    "null_max": 660.0,
+    "p": 0.000999000999000999,
+    "B": 1000,
+    "projection_distance": 30388.171611730206,
+    "U": 4637
+   },
+   "F_DCLM": {
+    "null_median": 570.5,
+    "null_q95": 743.05,
+    "null_max": 931.0,
+    "p": 0.000999000999000999,
+    "B": 1000,
+    "projection_distance": 49975.777775912604,
+    "U": 7641
+   },
+   "F_Falcon": {
+    "null_median": 310.0,
+    "null_q95": 465.04999999999995,
+    "null_max": 625.0,
+    "p": 0.000999000999000999,
+    "B": 1000,
+    "projection_distance": 27126.802197693272,
+    "U": 3683
+   }
+  },
+  "ii_without_20M": {
+   "F_Dolma": {
+    "U": 3476,
+    "null_median": 69.0,
+    "null_q95": 147.0,
+    "null_max": 239.0,
+    "p": 0.000999000999000999,
+    "B": 1000,
+    "projection_distance": 22500.865116354023,
+    "n_models": 55
+   },
+   "F_DCLM": {
+    "U": 5582,
+    "null_median": 118.0,
+    "null_q95": 220.0,
+    "null_max": 355.0,
+    "p": 0.000999000999000999,
+    "B": 1000,
+    "projection_distance": 35239.46470770161,
+    "n_models": 77
+   },
+   "F_Falcon": {
+    "U": 2825,
+    "null_median": 59.0,
+    "null_q95": 123.0,
+    "null_max": 207.0,
+    "p": 0.000999000999000999,
+    "B": 1000,
+    "projection_distance": 20789.701238514976,
+    "n_models": 55
+   }
+  },
+  "iv_synchronization": {
+   "across families": {
+    "units": 3680,
+    "median_share": 0.1111111111111111,
+    "mean_share": 0.16363587348641698,
+    "share_fully_synchronized": 0.0
+   },
+   "F_DCLM": {
+    "units": 292,
+    "median_share": 0.1111111111111111,
+    "mean_share": 0.17468730850580166,
+    "share_fully_synchronized": 0.0
+   },
+   "F_Dolma": {
+    "units": 16,
+    "median_share": 0.375,
+    "mean_share": 0.38231872294372293,
+    "share_fully_synchronized": 0.0
+   },
+   "F_Falcon": {
+    "units": 95,
+    "median_share": 0.1111111111111111,
+    "mean_share": 0.12274094326725903,
+    "share_fully_synchronized": 0.0
+   }
+  },
+  "iii_F_Mix": {
+   "test": {
+    "U": 2369,
+    "null_median": 55.0,
+    "null_q95": 107.0,
+    "null_max": 172.0,
+    "p": 0.000999000999000999,
+    "B": 1000,
+    "projection_distance": 6426.143332850284,
+    "n_models": 60
+   },
+   "same_size_test": {
+    "U_same": 733,
+    "null_median": 27.5,
+    "null_q95": 64.04999999999995,
+    "null_max": 110.0,
+    "p": 0.000999000999000999,
+    "B": 1000
+   },
+   "disagreements": {
+    "top_pairs": [
+     [
+      "dolma_stack",
+      "dolma_books",
+      192
+     ],
+     [
+      "m2d2_s2orc",
+      "dolma_books",
+      144
+     ],
+     [
+      "dolma_stack",
+      "dolma_reddit",
+      120
+     ],
+     [
+      "dolma_pes2o",
+      "dolma_books",
+      114
+     ],
+     [
+      "dolma_stack",
+      "dolma_common-crawl",
+      103
+     ],
+     [
+      "wikitext_103",
+      "dolma_stack",
+      102
+     ],
+     [
+      "pile",
+      "dolma_books",
+      102
+     ],
+     [
+      "dolma_wiki",
+      "dolma_stack",
+      101
+     ]
+    ],
+    "per_set": {
+     "wikitext_103": 268,
+     "pile": 297,
+     "m2d2_s2orc": 516,
+     "ice": 325,
+     "dolma_wiki": 263,
+     "dolma_stack": 978,
+     "dolma_reddit": 351,
+     "dolma_pes2o": 353,
+     "dolma_common-crawl": 271,
+     "dolma_books": 854,
+     "c4_en": 262
+    }
+   }
+  },
+  "iii_all_25": {
+   "same_size_test": {
+    "U_same": 45499,
+    "null_median": 834.5,
+    "null_q95": 1145.05,
+    "null_max": 1618.0,
+    "p": 0.000999000999000999,
+    "B": 1000
+   },
+   "test": {
+    "U": 194232,
+    "null_median": 2840.0,
+    "null_q95": 3832.2999999999997,
+    "null_max": 4785.0,
+    "p": 0.000999000999000999,
+    "B": 1000,
+    "projection_distance": 431388.641352874,
+    "n_models": 300
+   },
+   "disagreements": {
+    "top_pairs": [
+     [
+      "dolma_stack",
+      "c4_en",
+      8423
+     ],
+     [
+      "dolma_stack",
+      "dolma_common-crawl",
+      8403
+     ],
+     [
+      "dolma_wiki",
+      "dolma_stack",
+      8085
+     ],
+     [
+      "wikitext_103",
+      "dolma_stack",
+      7349
+     ],
+     [
+      "dolma_stack",
+      "dolma_pes2o",
+      7218
+     ],
+     [
+      "dolma_stack",
+      "dolma_books",
+      6793
+     ],
+     [
+      "dolma_stack",
+      "dolma_reddit",
+      6481
+     ],
+     [
+      "m2d2_s2orc",
+      "dolma_stack",
+      5928
+     ]
+    ],
+    "per_set": {
+     "wikitext_103": 25722,
+     "pile": 30502,
+     "m2d2_s2orc": 32081,
+     "ice": 37528,
+     "dolma_wiki": 29045,
+     "dolma_stack": 65254,
+     "dolma_reddit": 36926,
+     "dolma_pes2o": 28808,
+     "dolma_common-crawl": 33254,
+     "dolma_books": 36425,
+     "c4_en": 32919
+    }
+   }
+  }
+ }
+}
