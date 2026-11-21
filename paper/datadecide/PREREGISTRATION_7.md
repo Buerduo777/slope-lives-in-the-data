@@ -137,3 +137,37 @@ If the test is not calibrated, it is not used, and we report this, as for analys
 - **What this analysis does not test.** It says nothing about exponents or floors. Those are tested by the exchange
   rates (theory note, G2), which will be pre-registered after this analysis, because how to define them depends on its
   result.
+
+## Amendment 1 (2026-11-21, committed before computing anything defined here on real data)
+
+Written while coding the calibration. Before this amendment, the only real-data quantities computed were those the
+calibration section allows:
+- the pooled noise model;
+- per set and size, the mean over the 25 recipes, which falls with size on every set;
+- the seed counts, which are 3 per cell at all 12 sizes.
+
+**Correction to Threats.** The plan says that a configuration effect shared by all recipes at one size creates no
+disagreement. That holds only between models of the same size, and the primary statistic also compares models of
+different sizes. The ladder changes width, depth, batch size and learning rate between sizes. A size whose
+configuration helps some sets more than others therefore creates disagreements between sizes for every recipe, even if
+the recipes share one curve.
+
+**Added: same-size test (vi).**
+- **Statistic.** U_same is the sum, over sizes, of the true disagreements among the recipes at that size. It is
+  computed by `revtest.T_stat` on the recipes × sets matrix of each size, with the pooled σ.
+- **Null.** At each size, the closest common order of the recipes across sets, from `revtest.closest_invariant` applied
+  size by size.
+- **Null distribution.** A parametric bootstrap with the pooled noise model, over all sizes jointly; B = 1,000.
+- Size-specific configurations cancel within a size.
+
+**Amended decision rule for H7b.**
+- One curve is rejected for a family only if both the primary test and the same-size test reject, each with Holm over
+  the two families.
+- If only the primary test rejects, the disagreements are attributed to size configurations, or to recipe × size
+  interactions that appear only between sizes. H7b then reads as "no evidence that, at a fixed size, the filters change
+  what is learned".
+
+**H7a.** The decision is unchanged and uses the primary test. The same-size test is also reported for F_Dolma.
+
+**Calibration.** The same-size test is calibrated on the same synthetic families, with the same criterion: at most 10
+rejections in 100 per setting. Its power is reported as well.
