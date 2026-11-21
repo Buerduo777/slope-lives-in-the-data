@@ -13,6 +13,7 @@ let anyone check that the plans, code and results shown here are the committed v
 | 4 Downstream accuracy | `37d3bb1` 02:27 | `eeb982a` 02:28 | `6ed8634` 02:30 (calibration failed) |
 | 5 and 6 Rank invariance; shared shape and within-run | `c0f49f3` 11:48 | `64eff1a` 11:51, calibrations `b837d4a` 11:51 | `b099398` 11:52 (5), `0bdbbe3` 11:54 (6) |
 | 7 Do all evaluation sets order the models the same way? | `7d8140c` 18:31; amendment 1 `174fa36` 18:46 | `c398cd1` 18:51 (code and calibration) | `858c334` 18:55 |
+| 8 How many directions, each with its own size profile? | `83c41b4` 19:30 | `e36f0b1` 19:35 (code and calibration) | `c892c01` 19:40 |
 
 All times are on 2026-11-21. Each plan commit contains only the plan file(s): `git show --stat <hash>`.
 Each plan file has exactly one commit, except `PREREGISTRATION_7.md`, which has two: the plan and amendment 1, which
@@ -52,6 +53,11 @@ outputs), and `exploratory7.py` (after analysis 7: what the filters change, set 
 | `174fa36` | 2026-11-21 18:46 | Analysis 7, amendment 1: add a same-size test before touching real data |
 | `c398cd1` | 2026-11-21 18:51 | Analysis 7: code and calibration (calibrated; run before the real analysis) |
 | `858c334` | 2026-11-21 18:55 | Analysis 7 results: quality filters change what is learned, not only how fast |
+| `f7d1ddd` | 2026-11-21 18:55 | Exploratory 7: what the filters change, set by set; provenance for analysis 7 |
+| `cabc6c2` | 2026-11-21 18:56 | Provenance: correct a count in the message of f7d1ddd |
+| `83c41b4` | 2026-11-21 19:30 | Pre-register analysis 8: how many directions, each with its own size profile? |
+| `e36f0b1` | 2026-11-21 19:35 | Analysis 8: code and calibration (calibrated; run before the real analysis) |
+| `c892c01` | 2026-11-21 19:40 | Analysis 8 results: data effects are many-dimensional; both predictions fail |
 
 ## Corrections to commit messages
 
