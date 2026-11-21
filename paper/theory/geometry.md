@@ -159,3 +159,154 @@ produce reversals under all three.
   composition dependence of τ seen in our experiments.
 - A rejected one-curve test shows that recipes change *what* is learned, but not why.
 - A non-rejection is limited by the power of the test.
+
+---
+
+# Part 2. Several domains: composition against the target
+
+Analysis 7 rejected one curve, even inside the quality-filter families. Part 2 develops the remark under G1: skills
+fall into domains, and recipes and targets weight the domains differently.
+
+All numbers are exact expectations from `code/theory_multidomain.py`, written to `results/theory_multidomain.json`.
+The model has two domains, each with 5×10^5 skills and τ = 100:
+- a *fast* domain: α = 1.0, data exponent β = 0.5, a short tail that saturates early;
+- a *slow* domain: α = 0.3, β = 0.23, a long tail.
+
+Every recipe samples naturally *within* each domain, so no domain's exponent depends on the recipe. Recipes differ
+only in composition.
+
+## G5. Shared size profiles
+
+**Setting (MC).**
+- Recipe r puts weight w_{r,d} on domain d.
+- Target e puts weight π^e_d on domain d.
+- Each domain is sampled naturally inside, with tail exponent α_d.
+- Domain d's prefix grows as n_{r,d} ∝ (w_{r,d} D)^{1/(1+α_d)}.
+
+Then
+
+  L_e(D; r) = Σ_d π^e_d c_d (w_{r,d} D)^{−β_d},  with β_d = α_d/(1+α_d) and c_d = (τζ(1+α_d))^{β_d}/(α_d ζ(1+α_d)).
+
+The state of a model is the vector of per-domain prefixes, so models lie on an m-dimensional surface, not on one
+curve.
+
+The difference between two recipes is a combination of m size profiles shared by all recipes and all targets:
+
+  ΔL_e(D) = Σ_d A_{e,d} ΔB_d g_d(D),  with A_{e,d} = π^e_d c_d, B_{r,d} = w_{r,d}^{−β_d} and g_d(D) = D^{−β_d}.
+
+Floors are common to all recipes in this model, so they cancel in recipe differences. This structure (recipes ×
+targets × sizes, of rank m, with monotone size profiles) can be tested on DataDecide without fitting any floor.
+
+## G6. Which targets can reverse
+
+**Proposition G6.**
+- (i) **Exact.** On a target that weights a single domain, recipes never change order, at any budget. The recipe with
+  more weight on that domain is ahead throughout, because P[Bin(D, p) < τ] decreases in p.
+- (ii) **MC.** On a mixed target, two recipes change order at most m − 1 times. The difference is an exponential sum
+  Σ_d a_d e^{−β_d ln D}, which by Descartes' rule of signs has at most as many zeros as sign changes in its
+  coefficients.
+
+**Exact check.**
+- On single-domain targets: 0 sign changes, for every pair and every budget from 3×10^2 to 3×10^9.
+- On mixed targets, for budgets of 10^4 and above: at most 1 sign change per pair.
+- Below 10^4, where only the first few head skills are learnable, discreteness adds up to 7 sign changes. The
+  statement is therefore asymptotic for the exact model.
+
+**Consequence.** A reversal on a narrow target requires something other than composition: a change of the tail within
+that domain. A reversal on a broad target can come from composition alone.
+
+## G7. Who wins small, and where the reversal happens
+
+**Proposition G7 (MC, two domains).** Take two domains with β_fast > β_slow, and recipes a and b with
+w_{b,fast} > w_{a,fast}. On any mixed target, b is ahead at small budgets and behind at large ones, and the two change
+order at
+
+  D*_e = [ π^e_fast c_fast (w_{a,fast}^{−β_f} − w_{b,fast}^{−β_f}) / (π^e_slow c_slow (w_{b,slow}^{−β_s} − w_{a,slow}^{−β_s})) ]^{1/(β_f − β_s)}.
+
+The more weight a target puts on the slow domain, the earlier the reversal. Reversals are therefore *set-specific*:
+the same pair of recipes reverses at different scales on different evaluation sets.
+
+**Exact check.**
+- There are 27 crossings at budgets of 10^4 and above. All go in the predicted direction, and all lie within 2% of
+  D*_e.
+- For the most different pair (fast weight 0.2 against 0.8), the crossing moves with the fast share of the target:
+  1.8×10^5 at 0.8, 3.7×10^6 at 0.9, and 6.0×10^7 at 0.95.
+
+This is the AutoScale pattern (Kang et al. 2025): sources with a standardized format win small and lose big. Here it
+is derived from tail lengths: a short tail saturates early.
+
+## G8. Exponent-shaped differences without any exponent difference
+
+Recipes that differ only in composition still differ in *effective* exponent, −d ln L/d ln D, at any finite budget:
+- **Converging exponents.** Five recipes (fast weight 0.2 to 0.8) on a target with a fast share of 0.9 have local
+  exponents of 0.39 to 0.32 at D = 3×10^5. At 2×10^9 the range has narrowed to 0.26 to 0.24, approaching the slow
+  domain's 0.23.
+- **The trailing recipe looks steeper.** The recipe that trails early (fast weight 0.2) has the largest local
+  exponent, and it is the one that wins later. This is the pattern of Prediction 6 of the paper, produced by
+  composition alone.
+- **The departure looks exponent-shaped.** Over a window of 2.4 decades (10^5 to 2.5×10^7), one shared shape explains
+  99.975% of the recipe-centered variance. The remaining departure correlates with the exponent signature
+  (L̄ − E)(ln D − mean) at |r| = 0.9997.
+
+**Consequence.** The exploratory finding of the paper, that the departure from a shared shape has the form of an
+exponent difference (|r| = 0.86–0.91 on DataDecide), is reproduced exactly by composition with fixed per-domain
+exponents. It is not evidence that data changes exponents *within* a domain.
+
+## G9. The optimal composition drifts toward slow domains
+
+**Proposition G9 (MC, two domains).** The optimal weight on the faster-saturating domain decreases with the budget.
+
+*Proof.* With a_d = π_d c_d, the first-order condition is h(w) := (1−w)^{β_s+1}/w^{β_f+1} =
+(β_s a_s)/(β_f a_f) · D^{β_f−β_s}. The function h decreases in w, and the right-hand side increases in D when
+β_f > β_s. ∎
+
+**Exact check.** On a target with a fast share of 0.9, a grid search finds that the optimal fast weight falls from
+0.86 at D = 3×10^3 to 0.24 at 10^9 and never increases. From D = 10^4 on, it matches the first-order condition within
+the grid step of 0.02.
+
+This is the domain-level counterpart of Proposition 7: the optimal mixture flattens toward the long tail. AutoScale
+derives optimal compositions from per-domain power laws, which overlaps with this result. What the quanta model adds is
+where the per-domain exponents come from: β_d is set by the tail of domain d.
+
+## Two levels of "data changes the slope"
+
+The question splits in two.
+
+1. **Composition (between domains).** A recipe divides its budget among domains that saturate at different rates, and
+   a target weights those domains in its own way. Composition alone produces:
+   - direction effects;
+   - reversals that are specific to an evaluation set;
+   - aggregate curves that look exponent-shaped;
+   - optimal mixtures that drift with the budget.
+   All of this holds even if every domain's exponent is fixed, which is compatible with universality *within* domains
+   (Liu & Gore 2026). Analysis 7 shows that this level is present in DataDecide and large: across sets, filters
+   change log-perplexity at 1B by as much as removing all code does.
+2. **The tail within a domain.** Does reweighting inside a domain change that domain's exponent? G4 says temperature T
+   multiplies it by T; universality says it does not. DataDecide cannot answer this, because its recipes change
+   composition. Only a controlled reweighting within a domain, evaluated domain by domain, can.
+
+The answer to "does the slope live in the data?" therefore has two parts:
+- At the aggregate level, the slope lives in the match between the composition of the data and that of the target.
+  This is established in DataDecide and explained by G5–G9.
+- Whether it also lives in the tail within a domain is open, and it is the question the controlled experiment must
+  answer.
+
+## Predictions for analysis 8 (DataDecide; to be pre-registered)
+
+1. **Shared size profiles (G5).** The recipe-centered losses Y_{r,e}(s) = L_{r,e}(s) − mean over recipes are fitted
+   by Σ_{d≤m} A_{e,d} B_{r,d} g_d(s), with monotone g_d and small m.
+   - m = 1 cannot produce reversals.
+   - m = 2 allows one sign change per pair and set.
+   - The test is the smallest m whose residual is at the noise level.
+2. **At most m − 1 reversals per pair and set (G6).** Curves with two or more true sign changes across sizes should
+   be no more frequent than noise produces.
+3. **Breadth (G6).** If composition drives the reversals, narrow evaluation sets show fewer reversals per comparison
+   than broad ones. Changes of the tail within a domain would also produce reversals on narrow sets.
+   - The classification of the sets into narrow and broad must be fixed before the counts are grouped by it.
+   - The per-set totals of analysis 2 have already been seen, which the plan must disclose.
+4. **Direction (G7).** In the fitted model, when two recipes reverse, the one with more weight on the faster-decaying
+   profile is ahead at small sizes and behind at large ones.
+
+**Limits.** Real domains are not discrete, and a model of rank m is an approximation. G6 (ii), G7 and G9 are
+mean-count statements. They are confirmed exactly here for budgets of 10^4 and above, and they fail at budgets where
+only a handful of head skills are learnable.
