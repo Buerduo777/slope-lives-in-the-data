@@ -1,0 +1,182 @@
+{
+ "K": 1000000,
+ "tau": 100,
+ "alpha": 0.3,
+ "evals": [
+  "zipf_0.2",
+  "zipf_0.3",
+  "zipf_0.5",
+  "even_heavy",
+  "odd_heavy"
+ ],
+ "A_one_curve": {
+  "ordered_pairs": 6555,
+  "ordered_disagree": 0,
+  "other_pairs": 6325,
+  "other_disagree": 299,
+  "ordered_max_rel": 0.00029131026639923354,
+  "by_recipe_vs_natural": {
+   "zipf_0.1": [
+    529,
+    0
+   ],
+   "zipf_0.6": [
+    529,
+    0
+   ],
+   "truncated_2e4": [
+    529,
+    0
+   ],
+   "junk_30pct": [
+    529,
+    0
+   ],
+   "domain_shift": [
+    529,
+    23
+   ],
+   "hole_30_300": [
+    529,
+    23
+   ]
+  },
+  "ordered_frac": 0.0,
+  "other_frac": 0.04727272727272727
+ },
+ "C_exchange_rates": {
+  "0.3->0.1": {
+   "kappa_theory": 0.8461538461538461,
+   "kappa_fit": {
+    "zipf_0.2": 0.8461471542405381,
+    "zipf_0.3": 0.8461539793459905,
+    "zipf_0.5": 0.8461837932315383,
+    "even_heavy": 0.8461531926103698,
+    "odd_heavy": 0.8461547092084578
+   },
+   "max_abs_dev_from_theory": 2.994707769210514e-05,
+   "spread_across_evals": 3.663899100014856e-05
+  },
+  "0.3->0.6": {
+   "kappa_theory": 1.2307692307692308,
+   "kappa_fit": {
+    "zipf_0.2": 1.2307638732863073,
+    "zipf_0.3": 1.2307686459542468,
+    "zipf_0.5": 1.2307894240908774,
+    "even_heavy": 1.2307680839464707,
+    "odd_heavy": 1.2307691647004542
+   },
+   "max_abs_dev_from_theory": 2.0193321646599927e-05,
+   "spread_across_evals": 2.5550804570118046e-05
+  },
+  "0.1->0.6": {
+   "kappa_theory": 1.4545454545454546,
+   "kappa_fit": {
+    "zipf_0.2": 1.4545364535072782,
+    "zipf_0.3": 1.4545447204015811,
+    "zipf_0.5": 1.4545751120903174,
+    "even_heavy": 1.4545438033836218,
+    "odd_heavy": 1.4545455639925067
+   },
+   "max_abs_dev_from_theory": 2.965754486283778e-05,
+   "spread_across_evals": 3.8658583039197225e-05
+  },
+  "composition": {
+   "kappa_AB*kappa_BC": 1.230768803304499,
+   "kappa_AC": 1.2307686459542468,
+   "abs_diff": 1.5735025216123688e-07
+  }
+ },
+ "D_floors": {
+  "floors": {
+   "zipf_0.2": {
+    "truncated_floor_theory": 0.08344081175588496,
+    "truncated_at_1e9": 0.08344081175588496,
+    "hole_floor_theory_minus_beyond": 0.1764453841862612,
+    "hole_at_1e9_minus_natural": 0.17395969294575175
+   },
+   "zipf_0.3": {
+    "truncated_floor_theory": 0.04344687954686448,
+    "truncated_at_1e9": 0.04344687954686448,
+    "hole_floor_theory_minus_beyond": 0.154046044357824,
+    "hole_at_1e9_minus_natural": 0.1529672720875759
+   },
+   "zipf_0.5": {
+    "truncated_floor_theory": 0.01802495044542926,
+    "truncated_at_1e9": 0.01802495044542926,
+    "hole_floor_theory_minus_beyond": 0.09555925294994225,
+    "hole_at_1e9_minus_natural": 0.0953960001673274
+   },
+   "even_heavy": {
+    "truncated_floor_theory": 0.047315089117274486,
+    "truncated_at_1e9": 0.047315089117274486,
+    "hole_floor_theory_minus_beyond": 0.17501182806446852,
+    "hole_at_1e9_minus_natural": 0.1737940009820292
+   },
+   "odd_heavy": {
+    "truncated_floor_theory": 0.04037150707960768,
+    "truncated_at_1e9": 0.04037150707960768,
+    "hole_floor_theory_minus_beyond": 0.13737745575313742,
+    "hole_at_1e9_minus_natural": 0.1364092373019286
+   }
+  },
+  "truncation_loses_after": {
+   "zipf_0.2": [
+    100000000.0
+   ],
+   "zipf_0.3": [
+    100000000.0
+   ],
+   "zipf_0.5": [
+    100000000.0
+   ],
+   "even_heavy": [
+    100000000.0
+   ],
+   "odd_heavy": [
+    100000000.0
+   ]
+  }
+ },
+ "E_temperature": {
+  "beta_natural": 0.2307692077609896,
+  "skill_level": {
+   "1.1": {
+    "beta": 0.2538461281422472,
+    "ratio": 1.0999999982890207,
+    "theory_ratio": 1.1
+   },
+   "1.2": {
+    "beta": 0.27692304845171545,
+    "ratio": 1.1999999962669539,
+    "theory_ratio": 1.2
+   }
+  },
+  "cluster_level_T1.2_block100": {
+   "0.0": {
+    "beta": 0.27695307350733983,
+    "ratio": 1.2001301048542985
+   },
+   "0.5": {
+    "beta": 0.27679627017189107,
+    "ratio": 1.1994506236662745
+   },
+   "1.0": {
+    "beta": 0.2770907580299653,
+    "ratio": 1.2007267378451612
+   },
+   "2.0": {
+    "beta": 0.27148597965827176,
+    "ratio": 1.1764393624796468
+   },
+   "4.0": {
+    "beta": 0.253729692328605,
+    "ratio": 1.0994954430462656
+   },
+   "1000000.0": {
+    "beta": 0.2423068907472794,
+    "ratio": 1.0499966312587055
+   }
+  }
+ }
+}
