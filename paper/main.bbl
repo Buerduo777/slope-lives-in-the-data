@@ -1,4 +1,4 @@
-\begin{thebibliography}{42}
+\begin{thebibliography}{45}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -31,6 +31,12 @@ Yamini Bansal, Behrooz Ghorbani, Ankush Garg, Biao Zhang, Maxim Krikun, Colin
 Tamay Besiroglu, Ege Erdil, Matthew Barnett, and Josh You.
 \newblock Chinchilla scaling: A replication attempt.
 \newblock \emph{arXiv preprint arXiv:2404.10102}, 2024.
+
+\bibitem[Brandfonbrener et~al.(2025)Brandfonbrener, Anand, Vyas, Malach, and
+  Kakade]{brandfonbrener2025loss}
+David Brandfonbrener, Nikhil Anand, Nikhil Vyas, Eran Malach, and Sham Kakade.
+\newblock Loss-to-loss prediction: Scaling laws for all datasets.
+\newblock \emph{Transactions on Machine Learning Research}, 2025.
 
 \bibitem[Brown et~al.(2020)]{brown2020language}
 Tom~B. Brown et~al.
@@ -90,6 +96,12 @@ Sachin Goyal, Pratyush Maini, Zachary~C. Lipton, Aditi Raghunathan, and J.~Zico
 Suriya Gunasekar et~al.
 \newblock Textbooks are all you need.
 \newblock \emph{arXiv preprint arXiv:2306.11644}, 2023.
+
+\bibitem[Heineman et~al.(2025)]{heineman2025signal}
+David Heineman et~al.
+\newblock Signal and noise: A framework for reducing uncertainty in language
+  model evaluation.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2025.
 
 \bibitem[Henighan et~al.(2020)]{henighan2020scaling}
 Tom Henighan et~al.
@@ -163,6 +175,13 @@ Ian Magnusson, Nguyen Tai, Ben Bogin, David Heineman, Jena~D. Hwang, et~al.
 Alexander Maloney, Daniel~A. Roberts, and James Sully.
 \newblock A solvable model of neural scaling laws.
 \newblock \emph{arXiv preprint arXiv:2210.16859}, 2022.
+
+\bibitem[Mayilvahanan et~al.(2025)Mayilvahanan, Wiedemer, Mallick, Bethge, and
+  Brendel]{mayilvahanan2025llms}
+Prasanna Mayilvahanan, Thadd{\"a}us Wiedemer, Sayak Mallick, Matthias Bethge,
+  and Wieland Brendel.
+\newblock {LLMs} on the line: Data determines loss-to-loss scaling laws.
+\newblock In \emph{International Conference on Machine Learning}, 2025.
 
 \bibitem[Michaud et~al.(2023)Michaud, Liu, Girit, and
   Tegmark]{michaud2023quantization}
