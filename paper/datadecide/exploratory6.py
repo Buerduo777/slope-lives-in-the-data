@@ -9,6 +9,8 @@ Run after analysis6.py. Two questions, asked after seeing the results of analysi
    L_r(N) = E_r + b_r (Lbar(N) - E_bar) (1 - d_r (ln N - c)), weighted least squares. For the 25 filter pairs of
    analysis 3, how often does the stronger filter have the larger d_r (steeper) and the higher E_r? Seed noise is
    propagated by a parametric bootstrap.
+3. (Added later, same resamples, so the numbers above are unchanged.) How strongly does seed noise couple a corpus's
+   estimated floor E_r and exponent deviation d_r? A correlation near 1 means the two counts are not independent.
 
 Usage: python exploratory6.py <ppl.parquet> <results6.json> <out.json>
 """
@@ -59,9 +61,12 @@ if __name__ == "__main__":
         obs = {"steeper": int(sum(d[s] > d[w] for w, s in pairs)), "higher_floor": int(sum(Er[s] > Er[w] for w, s in pairs)),
                "both": int(sum((d[s] > d[w]) and (Er[s] > Er[w]) for w, s in pairs))}
         boot = {k: [] for k in obs}
+        errE, errd = [], []
         for _ in range(1000):
             Ms, Ss = RT.simulate(M, S, 3, rng)
             Er2, d2 = decompose(Ms, Ss, n, ln, Eb)
+            errE.append(Er2 - Er)
+            errd.append(d2 - d)
             boot["steeper"].append(sum(d2[s] > d2[w] for w, s in pairs))
             boot["higher_floor"].append(sum(Er2[s] > Er2[w] for w, s in pairs))
             boot["both"].append(sum((d2[s] > d2[w]) and (Er2[s] > Er2[w]) for w, s in pairs))
@@ -69,6 +74,9 @@ if __name__ == "__main__":
                                                                        int(np.percentile(boot[k], 97.5))]}
                                  for k, v in obs.items()}
         R["filters"][str(Eb)]["of"] = len(pairs)
+        errE, errd = np.array(errE), np.array(errd)
+        R["filters"][str(Eb)]["floor_exponent_noise_corr_median"] = float(np.median(
+            [np.corrcoef(errE[:, r], errd[:, r])[0, 1] for r in range(len(recipes))]))
         order = np.argsort(d)
         R["filters"][str(Eb)]["shallowest"] = [recipes[i] for i in order[:3]]
         R["filters"][str(Eb)]["steepest"] = [recipes[i] for i in order[-4:]]
@@ -78,4 +86,5 @@ if __name__ == "__main__":
     for Eb, v in R["filters"].items():
         print(f"E_bar={Eb}: stronger filter steeper {v['steeper']['observed']}/25 {v['steeper']['seed_noise_95']}, "
               f"higher floor {v['higher_floor']['observed']}/25 {v['higher_floor']['seed_noise_95']}, "
-              f"both {v['both']['observed']}/25 {v['both']['seed_noise_95']}; steepest {v['steepest']}; shallowest {v['shallowest']}")
+              f"both {v['both']['observed']}/25 {v['both']['seed_noise_95']}; steepest {v['steepest']}; shallowest {v['shallowest']}; "
+              f"median noise correlation of floor and exponent estimates {v['floor_exponent_noise_corr_median']:.2f}")

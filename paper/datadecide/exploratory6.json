@@ -75,6 +75,7 @@
     ]
    },
    "of": 25,
+   "floor_exponent_noise_corr_median": 0.9932457462628292,
    "shallowest": [
     "Falcon",
     "C4",
@@ -110,6 +111,7 @@
     ]
    },
    "of": 25,
+   "floor_exponent_noise_corr_median": 0.9792922715000767,
    "shallowest": [
     "Falcon",
     "C4",
@@ -145,6 +147,7 @@
     ]
    },
    "of": 25,
+   "floor_exponent_noise_corr_median": 0.8977748904593208,
    "shallowest": [
     "Falcon",
     "C4",
