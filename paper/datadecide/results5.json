@@ -1,0 +1,238 @@
+{
+ "H5_accuracy": {
+  "T": 60,
+  "null_median": 9.0,
+  "null_q95": 22.0,
+  "null_max": 46.0,
+  "p": 0.0004997501249375312,
+  "B": 2000,
+  "projection_distance": 172.83804316447947,
+  "sizes": [
+   "90M",
+   "150M",
+   "300M",
+   "1B"
+  ],
+  "snr": {
+   "4M": 1.124,
+   "6M": 1.48,
+   "8M": 1.117,
+   "10M": 0.818,
+   "14M": 1.05,
+   "16M": 1.649,
+   "20M": 1.741,
+   "60M": 2.509,
+   "90M": 4.75,
+   "150M": 5.749,
+   "300M": 6.388,
+   "1B": 6.906
+  },
+  "verdict": "rankings change beyond noise"
+ },
+ "S1_correct_prob_per_char": {
+  "T": 109,
+  "null_median": 13.0,
+  "null_q95": 30.0,
+  "null_max": 66.0,
+  "p": 0.0004997501249375312,
+  "B": 2000,
+  "projection_distance": 85.55223289211938,
+  "sizes": [
+   "60M",
+   "90M",
+   "150M",
+   "300M",
+   "1B"
+  ],
+  "snr": {
+   "4M": 4.144,
+   "6M": 2.928,
+   "8M": 2.471,
+   "10M": 2.401,
+   "14M": 1.784,
+   "16M": 2.156,
+   "20M": 2.749,
+   "60M": 4.423,
+   "90M": 6.05,
+   "150M": 7.443,
+   "300M": 7.0,
+   "1B": 6.474
+  },
+  "verdict": "rankings change beyond noise"
+ },
+ "S2_accuracy_12_sizes": {
+  "T": 788,
+  "null_median": 397.0,
+  "null_q95": 627.0,
+  "null_max": 938.0,
+  "p": 0.006496751624187906,
+  "B": 2000,
+  "projection_distance": 365.02856329842604,
+  "verdict": "rankings change beyond noise"
+ },
+ "S3_perplexity": {
+  "T": 537,
+  "null_median": 52.0,
+  "null_q95": 99.0,
+  "null_max": 149.0,
+  "p": 0.0004997501249375312,
+  "B": 2000,
+  "projection_distance": 2025.5622308667714,
+  "slope": 0.0223918405526116,
+  "slope_null_median": 0.0011692782998455405,
+  "slope_null_q95": 0.0030789045955326257,
+  "slope_p": 0.0004997501249375312,
+  "verdict": "rankings change beyond noise"
+ },
+ "S3_per_set": {
+  "wikitext_103": {
+   "T": 534,
+   "null_median": 78.0,
+   "null_q95": 138.04999999999995,
+   "null_max": 201.0,
+   "p": 0.001996007984031936,
+   "B": 500,
+   "projection_distance": 1785.4976574269883,
+   "verdict": "rankings change beyond noise"
+  },
+  "pile": {
+   "T": 427,
+   "null_median": 55.0,
+   "null_q95": 100.09999999999991,
+   "null_max": 160.0,
+   "p": 0.001996007984031936,
+   "B": 500,
+   "projection_distance": 1151.3389887483077,
+   "verdict": "rankings change beyond noise"
+  },
+  "m2d2_s2orc": {
+   "T": 1178,
+   "null_median": 133.0,
+   "null_q95": 213.0,
+   "null_max": 333.0,
+   "p": 0.001996007984031936,
+   "B": 500,
+   "projection_distance": 6326.0793482121735,
+   "verdict": "rankings change beyond noise"
+  },
+  "ice": {
+   "T": 1058,
+   "null_median": 152.5,
+   "null_q95": 263.0,
+   "null_max": 373.0,
+   "p": 0.001996007984031936,
+   "B": 500,
+   "projection_distance": 830.7347806973903,
+   "verdict": "rankings change beyond noise"
+  },
+  "dolma_wiki": {
+   "T": 773,
+   "null_median": 102.0,
+   "null_q95": 190.34999999999968,
+   "null_max": 273.0,
+   "p": 0.001996007984031936,
+   "B": 500,
+   "projection_distance": 3129.648186740733,
+   "verdict": "rankings change beyond noise"
+  },
+  "dolma_stack": {
+   "T": 326,
+   "null_median": 45.0,
+   "null_q95": 87.04999999999995,
+   "null_max": 141.0,
+   "p": 0.001996007984031936,
+   "B": 500,
+   "projection_distance": 162.9221735452735,
+   "verdict": "rankings change beyond noise"
+  },
+  "dolma_reddit": {
+   "T": 131,
+   "null_median": 39.0,
+   "null_q95": 86.0,
+   "null_max": 143.0,
+   "p": 0.005988023952095809,
+   "B": 500,
+   "projection_distance": 982.5255583466819,
+   "verdict": "rankings change beyond noise"
+  },
+  "dolma_pes2o": {
+   "T": 1001,
+   "null_median": 76.0,
+   "null_q95": 132.0,
+   "null_max": 204.0,
+   "p": 0.001996007984031936,
+   "B": 500,
+   "projection_distance": 9439.108446892582,
+   "verdict": "rankings change beyond noise"
+  },
+  "dolma_common-crawl": {
+   "T": 482,
+   "null_median": 110.0,
+   "null_q95": 194.04999999999995,
+   "null_max": 280.0,
+   "p": 0.001996007984031936,
+   "B": 500,
+   "projection_distance": 1488.7330721571047,
+   "verdict": "rankings change beyond noise"
+  },
+  "dolma_books": {
+   "T": 449,
+   "null_median": 60.0,
+   "null_q95": 110.09999999999991,
+   "null_max": 151.0,
+   "p": 0.001996007984031936,
+   "B": 500,
+   "projection_distance": 1760.7059702552613,
+   "verdict": "rankings change beyond noise"
+  },
+  "c4_en": {
+   "T": 202,
+   "null_median": 61.0,
+   "null_q95": 118.0,
+   "null_max": 221.0,
+   "p": 0.005988023952095809,
+   "B": 500,
+   "projection_distance": 396.8145043808339,
+   "verdict": "rankings change beyond noise"
+  }
+ },
+ "E1_perplexity": {
+  "4M-20M": {
+   "per_efold": 0.0023605227830661504,
+   "ci95": [
+    0.0,
+    0.008317507408378414
+   ]
+  },
+  "20M-150M": {
+   "per_efold": 0.016580308949523934,
+   "ci95": [
+    0.0016966984244915805,
+    0.04140223221368621
+   ]
+  },
+  "150M-1B": {
+   "per_efold": 0.03437636654323302,
+   "ci95": [
+    0.00936825095985326,
+    0.07458488662636448
+   ]
+  }
+ },
+ "E1_accuracy": {
+  "20M-150M": {
+   "per_efold": 0.0,
+   "ci95": [
+    0.0,
+    0.03215467441282948
+   ]
+  },
+  "150M-1B": {
+   "per_efold": 0.05168349149524485,
+   "ci95": [
+    0.0013514652626714248,
+    0.13585140308178756
+   ]
+  }
+ }
+}
