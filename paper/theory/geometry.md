@@ -310,3 +310,20 @@ The answer to "does the slope live in the data?" therefore has two parts:
 **Limits.** Real domains are not discrete, and a model of rank m is an approximation. G6 (ii), G7 and G9 are
 mean-count statements. They are confirmed exactly here for budgets of 10^4 and above, and they fail at budgets where
 only a handful of head skills are learnable.
+
+## Outcome of analysis 8 (added after the results; commit c892c01)
+
+Predictions 1 and 3 above failed.
+- **Prediction 1 (shared size profiles).** CP models with 1 to 6 shared size profiles leave residuals of 578 to 15.5
+  times what seed noise produces. The procedure recovers one to three profiles correctly on synthetic data with the
+  same noise, so the failure is not a matter of power.
+- **Prediction 3 (breadth).** True reversals are not rarer on narrow sets: 3.8% on narrow sets against 3.3% on broad
+  ones, with an exact permutation p = 0.62.
+- Predictions 2 and 4 were not tested separately, because both depend on a low-rank fit that does not hold.
+
+What survives from part 2 is qualitative:
+- reversals specific to the evaluation set (G6, G7);
+- the exponent illusion (G8);
+- the drift of the optimal composition (G9).
+
+The compact quantitative form of G5, a few saturating domains, does not describe DataDecide at its precision.
