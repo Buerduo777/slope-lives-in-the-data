@@ -9,12 +9,15 @@
 - `code/sparse_parity.py`: multitask sparse parity experiment (many MLPs trained in parallel on one GPU). Checkpoints are selected on a validation set; test error is reported at the selected checkpoint, with final-checkpoint and test-selected errors recorded for comparison.
 - `code/make_figures.py`: builds all figures and `results/summary.json`
 - `code/make_bbl.py`: legacy fallback that writes `main.bbl` without BibTeX (superseded; use `bibtex`)
-- `datadecide/`: six pre-registered analyses of public DataDecide runs (Section 7 and Appendix B); analyses 1--3 are described here first. Each has a plan committed before its quantities were computed (`PREREGISTRATION.md`, `_2.md`, `_3.md`), the analysis (`analysis.py`, `analysis2.py`, `analysis3.py`), a calibration on synthetic losses (`selftest.py`, `selftest2.py`; analysis 3 has a built-in direction check) and outputs (`results.json`, `results2.json`, `results3.json`). `exploratory.py` (floor sensitivity of analysis 1) is not pre-registered. Analysis 4 (`PREREGISTRATION_4.md`, `analysis4.py`, `results4.json`) repeats analysis 2 on downstream accuracy and failed its own calibration; `calibration4_extra.py` (not pre-registered) shows why. Analyses 5 and 6 were planned together (`PREREGISTRATION_5.md`, `_6.md`) and share `revtest.py`: a self-calibrating test of rank invariance (closest rank-invariant configuration + parametric bootstrap; `analysis5.py`, calibration `selftest5.py` -> `calibration5.json`, output `results5.json`) and a shared-shape test plus within-run reversals (`analysis6.py`, `selftest6.py` -> `calibration6.json`, `results6.json`). `exploratory6.py` (not pre-registered) compares the departure from a shared shape with the exponent-difference signature and decomposes filter pairs into floor and exponent. The data files are not redistributed; see the commands below.
+- `requirements.txt`: exact package versions used (Python 3.14; scipy >= 1.12 is required by the DataDecide tests)
+- `anc_README.md`: the README shipped as `anc/README.md` in the arXiv bundle
+- `make_bundles.sh`: rebuilds `arxiv_submission.tar.gz` and the Overleaf zip from tracked files
+- `datadecide/`: six pre-registered analyses of public DataDecide runs (Section 7 and Appendix B); analyses 1--3 are described here first. Each has a plan committed before its quantities were computed (`PREREGISTRATION.md`, `_2.md`, `_3.md`), the analysis (`analysis.py`, `analysis2.py`, `analysis3.py`), a calibration on synthetic losses (`selftest.py`, `selftest2.py`; analysis 3 has a built-in direction check) and outputs (`results.json`, `results2.json`, `results3.json`). `exploratory.py` (floor sensitivity of analysis 1) is not pre-registered. Analysis 4 (`PREREGISTRATION_4.md`, `analysis4.py`, `results4.json`) repeats analysis 2 on downstream accuracy and failed its own calibration; `calibration4_extra.py` (not pre-registered) shows why. Analyses 5 and 6 were planned together (`PREREGISTRATION_5.md`, `_6.md`) and share `revtest.py`: a self-calibrating test of rank invariance (closest rank-invariant configuration + parametric bootstrap; `analysis5.py`, calibration `selftest5.py` -> `calibration5.json`, output `results5.json`) and a shared-shape test plus within-run reversals (`analysis6.py`, `selftest6.py` -> `calibration6.json`, `results6.json`). `exploratory6.py` (not pre-registered) compares the departure from a shared shape with the exponent-difference signature and decomposes filter pairs into floor and exponent. `PROVENANCE.md` lists, in order, the commits of each plan, its code and calibration, and its results (the hashes are cited in Appendix B). The data files are not redistributed; see the commands below (SHA-256 of the files used: `ppl.parquet` dda83054c20f9a378db63d48baf094b1d73ad5fa4b3af5e30768bff0ccd00886, `macro_avg.parquet` b5012e963952ba2b5814bc07c260f8389c288db0ad7558e312db49fa1ab57fdf).
 - `results/`: raw JSON outputs (`exp_v2.json`: all 205 main and cap-sweep models; `diag_v2_*.json`: width, steps and weight-decay diagnostics; `theory.json`; `summary.json`). `results/archive_v1/` holds superseded first-round runs (test-set checkpoint selection).
 
 ## Reproduce (about 70 minutes on one 8 GB laptop GPU)
 ```bash
-python -m venv .venv && .venv/bin/pip install numpy scipy matplotlib torch pandas pyarrow
+python -m venv .venv && .venv/bin/pip install -r requirements.txt
 PY=.venv/bin/python
 $PY code/theory_sim.py results/theory.json                       # CPU, a few minutes
 # main experiment: 5 conditions x 7 sizes x 5 seeds, plus the cap sweep at D=128k (205 models, ~50 min)
@@ -46,7 +49,7 @@ $PY code/make_figures.py .                          # adds the DataDecide figure
 
 ## Compile / preview the PDF
 - Easiest: upload `arxiv_submission.tar.gz` to Overleaf (New Project → Upload Project) and compile with pdfLaTeX.
-- Locally: `pdflatex main && bibtex main && pdflatex main && pdflatex main` (or `latexmk -pdf main.tex`). Copy the resulting `main.bbl` next to `main.tex` before rebuilding `arxiv_submission.tar.gz`.
+- Locally: `pdflatex main && bibtex main && pdflatex main && pdflatex main` (or `latexmk -pdf main.tex`), then `./make_bundles.sh` to rebuild both bundles with the fresh `main.bbl`.
 - `overleaf_The_Slope_Lives_in_the_Data.zip`: Overleaf bundle (no `.bbl`; Overleaf runs BibTeX itself).
 
 ## Before submitting to arXiv
@@ -54,4 +57,4 @@ $PY code/make_figures.py .                          # adds the DataDecide figure
 2. Compile once (Overleaf or locally) and read the PDF end to end.
 3. Upload `arxiv_submission.tar.gz`. Suggested primary category: cs.LG (cross-list: stat.ML, cs.CL).
 4. arXiv policy: AI tools cannot be authors; AI assistance is disclosed in the Acknowledgments. First-time submitters to cs.LG may need an endorsement.
-5. Consider releasing `code/` and `results/` publicly (e.g. GitHub) and adding the link to the paper.
+5. Consider making this repository public before submitting (e.g. on GitHub). Appendix B cites the commit hashes of the pre-registered plans, which readers can then check. Do not rewrite the git history afterwards, or the hashes will no longer match.

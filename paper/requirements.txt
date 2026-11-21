@@ -1,0 +1,9 @@
+# Exact versions used for the paper (Python 3.14).
+# DataDecide analyses: numpy, scipy (>= 1.12 is required for scipy.optimize.isotonic_regression), pandas, pyarrow.
+# Figures: matplotlib. Sparse-parity experiments only: torch (a CUDA GPU is assumed).
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.1
+pyarrow==26.0.1
+matplotlib==3.11.2
+torch==2.15.0

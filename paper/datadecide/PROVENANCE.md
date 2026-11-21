@@ -1,0 +1,45 @@
+# Provenance of the DataDecide analyses
+
+"Pre-registered" in the paper means: each analysis plan was committed to this project's git repository before the
+quantities it defines were computed on real data, and was never edited afterwards. The times below are the author's
+own git commit times (UTC+8). They are not certified by a third party; if the repository is made public, the hashes
+let anyone check that the plans, code and results shown here are the committed versions.
+
+| Analysis | Plan committed | Code (and calibration) committed | Results committed |
+|---|---|---|---|
+| 1 Exponents below the decision scale | `0c824c4` 01:15 | `b18529b` 01:28 | `0e2f57f` 01:37 |
+| 2 True reversals and the scale gap | `bcaaaa5` 02:10 | `16e6e09` 02:11 | `efbc2fb` 02:14 |
+| 3 Direction of filter reversals | `b5a0e73` 02:14 | `4db2641` 02:15 | `1e00425` 02:17 |
+| 4 Downstream accuracy | `37d3bb1` 02:27 | `eeb982a` 02:28 | `6ed8634` 02:30 (calibration failed) |
+| 5 and 6 Rank invariance; shared shape and within-run | `c0f49f3` 11:48 | `64eff1a` 11:51, calibrations `b837d4a` 11:51 | `b099398` 11:52 (5), `0bdbbe3` 11:54 (6) |
+
+All times are on 2026-11-21. Each plan commit contains only the plan file(s): `git show --stat <hash>`.
+Each plan file has exactly one commit: `git log -- paper/datadecide/PREREGISTRATION*.md`.
+
+Not pre-registered: `exploratory.py` (floor sensitivity; added with the analysis 1 results, `0e2f57f`),
+`calibration4_extra.py` (why analysis 4 failed; added with its results, `6ed8634`) and `exploratory6.py` (after
+analysis 6; `c942aa4` 11:59, later extended with the floor/exponent noise correlation without changing its other
+outputs).
+
+## Every commit that touched `paper/datadecide/`, in order
+
+| Commit | Time | Message |
+|---|---|---|
+| `0c824c4` | 2026-11-21 01:15 | Pre-register the DataDecide test of Prediction 6 (before any analysis) |
+| `b18529b` | 2026-11-21 01:28 | Add DataDecide analysis code and its calibration check (before running on real data) |
+| `0e2f57f` | 2026-11-21 01:37 | Run the pre-registered DataDecide test of Prediction 6 and report it |
+| `bcaaaa5` | 2026-11-21 02:10 | Pre-register analysis 2: do true rank reversals grow with the log scale gap? (before computing it) |
+| `16e6e09` | 2026-11-21 02:11 | Add analysis 2 code and calibration (before running on real data) |
+| `efbc2fb` | 2026-11-21 02:14 | Analysis 2 results: true reversals grow with the scale gap (H1 supported); small-scale forecast fails (H2) |
+| `b5a0e73` | 2026-11-21 02:14 | Pre-register analysis 3: does stronger filtering win early and lose late? (before computing it) |
+| `4db2641` | 2026-11-21 02:15 | Add analysis 3 code with a direction unit check (before running on real data) |
+| `1e00425` | 2026-11-21 02:17 | Analysis 3 results: within-family reversals all go the predicted way (33/0), but too few pairs to conclude |
+| `37d3bb1` | 2026-11-21 02:27 | Pre-register analysis 4: replication of analysis 2 on downstream accuracy (before computing it) |
+| `eeb982a` | 2026-11-21 02:28 | Add analysis 4 code (calibration runs first; before running on real data) |
+| `6ed8634` | 2026-11-21 02:30 | Analysis 4 (downstream replication) is not interpretable: its calibration failed |
+| `c0f49f3` | 2026-11-21 11:48 | Pre-register analyses 5 and 6 (before computing them on real data) |
+| `64eff1a` | 2026-11-21 11:51 | Add code for analyses 5 and 6 and their calibrations (before running on real data) |
+| `b837d4a` | 2026-11-21 11:51 | Calibrations of analyses 5 and 6 pass (run before the real analyses) |
+| `b099398` | 2026-11-21 11:52 | Analysis 5 results: downstream accuracy rankings change beyond noise (H5 supported) |
+| `0bdbbe3` | 2026-11-21 11:54 | Analysis 6 results: recipes do not share one curve shape; rankings change within a single 1B run |
+| `c942aa4` | 2026-11-21 11:59 | Exploratory: the departure from a shared shape is exponent-shaped; stronger filters steeper with higher floors |
