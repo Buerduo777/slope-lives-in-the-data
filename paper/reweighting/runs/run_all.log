@@ -1,0 +1,19 @@
+start natural seed=0 21:37
+end natural seed=0 exit 0 22:12
+start flat seed=0 22:12
+end flat seed=0 exit 0 22:48
+start conc seed=0 22:48
+end conc seed=0 exit 0 23:24
+start natural seed=1 23:24
+end natural seed=1 exit 0 23:59
+start flat seed=1 23:59
+end flat seed=1 exit 0 00:35
+start conc seed=1 00:35
+end conc seed=1 exit 0 01:11
+start natural seed=2 01:11
+end natural seed=2 exit 0 01:46
+start flat seed=2 01:46
+end flat seed=2 exit 0 02:22
+start conc seed=2 02:22
+end conc seed=2 exit 0 02:58
+ALL DONE 02:58

@@ -1,0 +1,8 @@
+/home/bob/Workspace/scalinglaw-research/.venv/lib/python3.14/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+{"loss": 5.7579, "D": 5000000, "steps": 406, "train_loss_last_100": 5.8107, "minutes": 1.2092}
+{"loss": 5.2501, "D": 10000000, "steps": 813, "train_loss_last_100": 5.2683, "minutes": 2.5671}
+{"loss": 4.6459, "D": 20000000, "steps": 1627, "train_loss_last_100": 4.5964, "minutes": 4.9916}
+{"loss": 3.8464, "D": 40000000, "steps": 3255, "train_loss_last_100": 3.7512, "minutes": 9.5353}
+{"loss": 3.4744, "D": 80000000, "steps": 6510, "train_loss_last_100": 3.398, "minutes": 18.3241}
+{"loss": 3.2506, "D": 160000000, "steps": 13020, "train_loss_last_100": 3.1711, "minutes": 35.5945}
