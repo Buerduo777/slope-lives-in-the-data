@@ -52,3 +52,14 @@ outputs), and `exploratory7.py` (after analysis 7: what the filters change, set 
 | `174fa36` | 2026-11-21 18:46 | Analysis 7, amendment 1: add a same-size test before touching real data |
 | `c398cd1` | 2026-11-21 18:51 | Analysis 7: code and calibration (calibrated; run before the real analysis) |
 | `858c334` | 2026-11-21 18:55 | Analysis 7 results: quality filters change what is learned, not only how fast |
+
+## Corrections to commit messages
+
+Commit messages cannot be changed without rewriting the history that the hashes above refer to, so corrections are
+recorded here.
+
+- `f7d1ddd` says that 11 of the 14 variants are better than their parent on some sets and worse on others, beyond
+  2 SE. `exploratory7.json` gives 10 of 14: 3 of 6 in F_DCLM, 4 of 4 in F_Falcon and 3 of 4 in F_Dolma, so 7 of the 10
+  quality-filter variants. The same message says that a quality filter changes what is learned "about as much as
+  removing all code". The spreads across sets are 0.066–0.121 nats, against 0.132 for removing code, so "up to about
+  as much" is accurate.
