@@ -26,15 +26,50 @@ A single-scale comparison sees one column of this plot.*
 **Who this is for:** anyone who picks pretraining data or mixtures with small proxy models, or fits scaling laws on a
 fixed corpus.
 
-## Main results
+## If you choose data with small models
+
+**The usual playbook.** Train a small model on each candidate corpus or mixture, keep the one with the lowest loss,
+and scale it up. This assumes that the recipe that wins small also wins big. That is true for one kind of data gain,
+an intercept shift, and false for the other, a change of slope. One small run cannot tell you which one you have.
+
+**What we found when we checked.**
+
+1. **Small models agree with each other, not with the large one.** In DataDecide, models of 4M–20M parameters rank
+   25 corpora almost identically: at most 0.7% of pairs swap between any two of these sizes. Yet about one in ten of
+   the pairs they order is reversed at 1B. Agreement among proxies looks like confirmation; it is not.
+2. **The mistake has a direction.** Recipes that concentrate the data win small and lose big. In our controlled
+   experiment, the recipe a small-scale ablation would pick finished last. In DataDecide, all 33 reversals between
+   quality filters of different strength have the stronger filter ahead at the smaller scale, though they come from
+   only three filter pairs.
+3. **Some winners are invisible at small scale.** Capping how often each skill appears was within 1.1% of the
+   baseline at small sizes and ended with 38% lower error. A small ablation does not reject such a recipe, but gives
+   no reason to pick it either.
+4. **It is not just the hyperparameters.** Rankings also change within a single 1B training run, where the model
+   and its settings are fixed: 22 reversals against 3 expected from noise.
+5. **"Better" depends on what you measure.** The 11 evaluation sets disagree about which corpus is better, even
+   among the quality filters of one corpus.
+
+**Why it matters.** +0.01 in a scaling exponent is worth 1.3–1.4× compute. A slope gain that looks like nothing at
+small scale overtakes a fixed 3× intercept gain near 3×10²² FLOPs.
+
+**What to do instead** (Section 9 of the paper):
+
+1. Fix the target first: an external evaluation set that is never filtered. Report its parts, not only the average.
+2. Train each candidate at three or more scales, the largest you can afford, with at least two seeds at the top.
+   If the largest run is the one you would have run anyway, the two smaller ones add about 21% of base training
+   compute. Keep the smallest scale past the early-training transition.
+3. Look for rank reversals between your largest scales, tested against seed noise. That is where they occur:
+   reversals per e-fold of scale are about ten times more frequent above 150M than below 20M.
+4. Do not fit loss floors or exponents on small models alone; small models do not pin down the floor.
+5. Treat recipes tuned at small scale, especially aggressive filters, as provisional until a larger run confirms them.
+
+## The framework
 
 | | Result |
 |---|---|
 | **Criterion** | An intervention changes the exponent if and only if its exchange rate between raw and useful data varies with scale. Intercept effects never change rankings at any scale, so a rank reversal beyond noise is a signature of a scale-dependent effect that needs no fit and no loss floor. |
 | **Price** | On both published Chinchilla fits, +0.01 in either exponent is worth **1.3–1.4× compute** between 10¹⁸ and 10²⁶ FLOPs. |
 | **Ceiling** | In a quanta model with decoupled training and test distributions, no allocation of data can raise the data exponent above the skill-frequency exponent α, and the optimal Zipf-shaped training distribution never becomes more concentrated as the budget grows (mean-count approximation). |
-| **Public runs** | In DataDecide (25 corpora, 4M–1B parameters, 3 seeds), models of 4M–20M rank the corpora almost identically, yet **9.8–11.5%** of the pairs they order are reversed at 1B. Downstream accuracy reverses too (**60** reversals at 90M–1B, 9 expected from noise), and so do rankings **within a single 1B run** at fixed model and hyperparameters (**22** against 3). |
-| **Target** | The 11 evaluation sets do not order the models the same way, even among the quality filters of one corpus: filters change *what* is learned, not only how fast. At the aggregate level, the slope lives in the match between data and target. |
 
 ## What this does and does not show
 
