@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "The Slope Lives in the Data: code, results and pre-registered analyses"
+authors:
+  - family-names: Hu
+    given-names: Ziyin
+type: software
+version: "1.0"
+license: MIT
+repository-code: "https://github.com/Buerduo777/slope-lives-in-the-data"
+keywords:
+  - scaling laws
+  - data curation
+  - pretraining
+  - language models
+  - pre-registration
+preferred-citation:
+  type: unpublished
+  title: "The Slope Lives in the Data: How the Training Distribution, Not Data Cleanliness, Sets the Exponent of Neural Scaling Laws"
+  authors:
+    - family-names: Hu
+      given-names: Ziyin
+  year: 2026
+  notes: "Preprint"
