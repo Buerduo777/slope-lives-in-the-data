@@ -126,6 +126,33 @@ The paper cites commit hashes from the author's original repository. This reposi
 author's e-mail address replaced, which changes every commit hash but no file; [`COMMIT_MAP.md`](COMMIT_MAP.md) maps
 each original hash to its public counterpart and shows that the trees and dates are identical.
 
+## Collaborate: the large-scale test
+
+This paper reaches as far as one laptop GPU and public runs allow. Its central open question needs more than that,
+and I am looking for collaborators to settle it, with a joint paper as the goal.
+
+**Open questions.**
+
+1. **Does reweighting within one domain change the exponent?** The quanta model says yes; universality says no. Our
+   test at 25M parameters could not tell them apart, and Section 8 of the paper spells out what a decisive test
+   needs: clusters that sort skills by frequency (one run of natural sampling checks this), sizes that span at least
+   a decade past the early-training transition, a model that capacity does not limit, and a few times more text than
+   our Wikipedia pool. My rough estimate is a 125M-parameter model, about 2B tokens per run, and roughly 40 A100-hours.
+2. **Do rankings of data recipes reverse beyond 1B?** In DataDecide, reversals become more frequent with scale, and
+   1B is where the data ends. The protocol in Section 9 can be run on any family of recipes at three or more scales.
+3. **Existing multi-scale runs.** If you have losses or evaluation scores of several data recipes at several scales,
+   our tests can be run on them without training anything new.
+
+**What I bring:** the theory, the pre-registered protocol, calibrated tests and analysis code, and the full pipeline
+of the Wikipedia experiment.
+
+**What would help:** compute, larger or more diverse corpora, or runs that already exist.
+
+**How we would work:** the plan is written and committed before anything is computed, and the results are reported
+whatever they turn out to be. Substantial contributions mean co-authorship.
+
+To get in touch, open an issue in this repository or use the contact details on my GitHub profile.
+
 ## Citation
 
 ```bibtex
