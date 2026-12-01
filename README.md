@@ -168,9 +168,13 @@ To get in touch, open an issue in this repository or use the contact details on 
 ## License
 
 Code: [MIT](LICENSE). Paper text, figures and results: [CC BY 4.0](LICENSE-PAPER.md). The DataDecide and Wikipedia
-data are not redistributed here and keep their own licenses.
+data are not redistributed here and keep their own licenses; the public runs analysed here are from DataDecide
+(Magnusson et al., 2025).
 
-## Acknowledgments
+## AI usage statement
 
-The author used Claude (Anthropic), an AI assistant, for literature search, derivations, experiment code and
-drafting, and reviewed all content. The public runs analysed here are from DataDecide (Magnusson et al., 2025).
+This repository and the paper were developed with the help of an AI assistant, Claude (Anthropic). It was used for
+literature search, mathematical derivations, experiment and analysis code, documentation and drafting the paper. The
+author set the research direction, made the research decisions, reviewed all content and takes full responsibility
+for it. The results of our own analyses and experiments come from the code and raw outputs in this repository and
+can be checked by rerunning them.
