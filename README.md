@@ -123,7 +123,8 @@ after the plan, and exploratory analyses are labelled as such. [`paper/datadecid
 commit dates and are not certified by a third party.
 
 The paper cites commit hashes from the author's original repository. This repository holds the same history with the
-author's e-mail address replaced, which changes every commit hash but no file; [`COMMIT_MAP.md`](COMMIT_MAP.md) maps
+author's e-mail address replaced and a tool-attribution line removed from each commit message, which changes every
+commit hash but no file; [`COMMIT_MAP.md`](COMMIT_MAP.md) maps
 each original hash to its public counterpart and shows that the trees and dates are identical.
 
 ## Collaborate: the large-scale test
@@ -173,8 +174,5 @@ data are not redistributed here and keep their own licenses; the public runs ana
 
 ## AI usage statement
 
-This repository and the paper were developed with the help of an AI assistant, Claude (Anthropic). It was used for
-literature search, mathematical derivations, experiment and analysis code, and documentation. The
-author set the research direction, made the research decisions, reviewed all content and takes full responsibility
-for it. The results of our own analyses and experiments come from the code and raw outputs in this repository and
-can be checked by rerunning them.
+AI tools were used as assistants in this project. The choice of topic, the ideas, the research design and the paper
+are the author's, who takes full responsibility for all content.
