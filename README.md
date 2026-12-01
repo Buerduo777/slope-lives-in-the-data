@@ -174,7 +174,7 @@ data are not redistributed here and keep their own licenses; the public runs ana
 ## AI usage statement
 
 This repository and the paper were developed with the help of an AI assistant, Claude (Anthropic). It was used for
-literature search, mathematical derivations, experiment and analysis code, documentation and drafting the paper. The
+literature search, mathematical derivations, experiment and analysis code, and documentation. The
 author set the research direction, made the research decisions, reviewed all content and takes full responsibility
 for it. The results of our own analyses and experiments come from the code and raw outputs in this repository and
 can be checked by rerunning them.
